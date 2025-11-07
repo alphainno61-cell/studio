@@ -1,3 +1,43 @@
+import { properties } from "@/lib/data";
+import PropertyCard from "@/components/properties/PropertyCard";
+import SearchFilters from "@/components/properties/SearchFilters";
+import { Button } from "@/components/ui/button";
+
 export default function Home() {
-  return <></>;
+  const featuredProperties = properties.slice(0, 6);
+
+  return (
+    <>
+      <section className="relative bg-primary/10 py-20 md:py-32">
+        <div className="container mx-auto px-4 text-center">
+          <h1 className="font-headline text-4xl md:text-6xl font-bold text-primary-foreground mb-4">
+            Find Your Dream Home
+          </h1>
+          <p className="text-lg md:text-xl text-primary-foreground/80 max-w-3xl mx-auto mb-8">
+            CityScape BD is the easiest way to find your next property. Search from thousands of listings for sale and rent.
+          </p>
+          <SearchFilters />
+        </div>
+      </section>
+
+      <section className="py-16 md:py-24 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="font-headline text-3xl md:text-4xl font-semibold">Featured Properties</h2>
+            <p className="text-muted-foreground mt-2">Handpicked properties you might be interested in.</p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {featuredProperties.map((property) => (
+              <PropertyCard key={property.id} property={property} />
+            ))}
+          </div>
+
+          <div className="text-center mt-16">
+            <Button size="lg">Explore More Properties</Button>
+          </div>
+        </div>
+      </section>
+    </>
+  );
 }

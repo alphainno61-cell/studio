@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "prop1",
+      "description": "Modern apartment living room",
+      "imageUrl": "https://images.unsplash.com/photo-1624204386084-dd8c05e32226?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtb2Rlcm4lMjBhcGFydG1lbnR8ZW58MHx8fHwxNzYyNTU4NjM4fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "modern apartment"
+    },
+    {
+      "id": "prop2",
+      "description": "Spacious family house exterior",
+      "imageUrl": "https://images.unsplash.com/photo-1476703993599-0035a21b17a9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxmYW1pbHklMjBob3VzZXxlbnwwfHx8fDE3NjI0Nzk2MzJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "family house"
+    },
+    {
+      "id": "prop3",
+      "description": "Cozy downtown condo with a view",
+      "imageUrl": "https://images.unsplash.com/photo-1641289426957-1748d0b5de04?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjaXR5JTIwY29uZG98ZW58MHx8fHwxNzYyNTQxNTI5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "city condo"
+    },
+    {
+      "id": "prop4",
+      "description": "Luxury villa with a swimming pool",
+      "imageUrl": "https://images.unsplash.com/photo-1591474200742-8e512e6f98f8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxsdXh1cnklMjB2aWxsYXxlbnwwfHx8fDE3NjI0NzAyNzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "luxury villa"
+    },
+    {
+      "id": "prop5",
+      "description": "Suburban home with a large garden",
+      "imageUrl": "https://images.unsplash.com/photo-1642804663678-0d9876b1f3d8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxzdWJ1cmJhbiUyMGhvbWV8ZW58MHx8fHwxNzYyNDg1MTY5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "suburban home"
+    },
+    {
+      "id": "prop6",
+      "description": "Commercial office space in a business district",
+      "imageUrl": "https://images.unsplash.com/photo-1556761175-4b46a572b786?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxvZmZpY2UlMjBzcGFjZXxlbnwwfHx8fDE3NjI1MzMxMTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "office space"
+    },
+    {
+      "id": "prop1_int1",
+      "description": "Modern apartment kitchen",
+      "imageUrl": "https://images.unsplash.com/photo-1630699294157-554177f5b940?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YXBhcnRtZW50JTIwa2l0Y2hlbnxlbnwwfHx8fDE3NjI1MzUzMzF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "apartment kitchen"
+    },
+    {
+      "id": "prop1_int2",
+      "description": "Modern apartment bedroom",
+      "imageUrl": "https://images.unsplash.com/photo-1652882861012-95f3263cab63?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxhcGFydG1lbnQlMjBiZWRyb29tfGVufDB8fHx8MTc2MjUzNTMzMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "apartment bedroom"
+    }
+  ]
 }

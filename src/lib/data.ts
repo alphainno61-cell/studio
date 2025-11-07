@@ -1,0 +1,193 @@
+export type Property = {
+  id: string;
+  title: string;
+  description: string;
+  price: number;
+  location: {
+    address: string;
+    city: string;
+    position: {
+      lat: number;
+      lng: number;
+    };
+  };
+  type: 'Apartment' | 'House' | 'Condo' | 'Villa' | 'Commercial';
+  status: 'For Sale' | 'For Rent';
+  specs: {
+    bedrooms: number;
+    bathrooms: number;
+    area: number; // in sqft
+  };
+  amenities: string[];
+  images: {
+    id: string;
+    url: string;
+    alt: string;
+    hint: string;
+  }[];
+  agent: {
+    name: string;
+    avatarUrl: string;
+  };
+};
+
+export const properties: Property[] = [
+  {
+    id: '1',
+    title: 'Modern Apartment in Gulshan',
+    description: 'A stunning and spacious 3-bedroom apartment located in the heart of Gulshan. Enjoy modern amenities, a beautiful city view, and a serene environment. Perfect for families looking for comfort and luxury.',
+    price: 25000000,
+    location: {
+      address: 'House 12, Road 2, Gulshan 1',
+      city: 'Dhaka',
+      position: { lat: 23.7937, lng: 90.4069 }
+    },
+    type: 'Apartment',
+    status: 'For Sale',
+    specs: {
+      bedrooms: 3,
+      bathrooms: 3,
+      area: 2200,
+    },
+    amenities: ['Swimming Pool', 'Gym', '24/7 Security', 'Parking', 'Elevator', 'Generator'],
+    images: [
+      { id: 'prop1', url: 'https://picsum.photos/seed/prop1/800/600', alt: 'Modern apartment living room', hint: 'modern apartment' },
+      { id: 'prop1_int1', url: 'https://picsum.photos/seed/prop1int1/800/600', alt: 'Modern apartment kitchen', hint: 'apartment kitchen' },
+      { id: 'prop1_int2', url: 'https://picsum.photos/seed/prop1int2/800/600', alt: 'Modern apartment bedroom', hint: 'apartment bedroom' }
+    ],
+    agent: {
+      name: 'Mr. Rahim',
+      avatarUrl: 'https://i.pravatar.cc/150?u=agent1',
+    },
+  },
+  {
+    id: '2',
+    title: 'Spacious Family House in Dhanmondi',
+    description: 'A beautiful family house with a large garden in the peaceful residential area of Dhanmondi. Features 4 bedrooms, a large living space, and close proximity to schools and hospitals.',
+    price: 80000,
+    location: {
+      address: 'Road 5, Dhanmondi',
+      city: 'Dhaka',
+      position: { lat: 23.7465, lng: 90.3760 }
+    },
+    type: 'House',
+    status: 'For Rent',
+    specs: {
+      bedrooms: 4,
+      bathrooms: 4,
+      area: 3000,
+    },
+    amenities: ['Garden', 'Parking', 'Servant Quarters', 'Security'],
+    images: [
+        { id: 'prop2', url: 'https://picsum.photos/seed/prop2/800/600', alt: 'Spacious family house exterior', hint: 'family house' }
+    ],
+    agent: {
+      name: 'Mrs. Sonia',
+      avatarUrl: 'https://i.pravatar.cc/150?u=agent2',
+    },
+  },
+  {
+    id: '3',
+    title: 'Cozy Condo with City View',
+    description: 'A cozy 2-bedroom condo in a high-rise building, offering breathtaking views of the city skyline. Comes fully furnished with modern interior design. Ideal for young professionals or couples.',
+    price: 15000000,
+    location: {
+      address: 'Banani Super Market Area',
+      city: 'Dhaka',
+      position: { lat: 23.7925, lng: 90.4078 }
+    },
+    type: 'Condo',
+    status: 'For Sale',
+    specs: {
+      bedrooms: 2,
+      bathrooms: 2,
+      area: 1500,
+    },
+    amenities: ['Gym', 'Rooftop Garden', 'Community Hall', '24/7 Security'],
+    images: [
+        { id: 'prop3', url: 'https://picsum.photos/seed/prop3/800/600', alt: 'Cozy downtown condo with a view', hint: 'city condo' }
+    ],
+    agent: {
+      name: 'Mr. Kamal',
+      avatarUrl: 'https://i.pravatar.cc/150?u=agent3',
+    },
+  },
+  {
+    id: '4',
+    title: 'Luxury Villa in Bashundhara R/A',
+    description: 'An exquisite luxury villa featuring a private swimming pool, home theater, and beautifully landscaped gardens. This is the pinnacle of luxury living in a highly secure and prestigious neighborhood.',
+    price: 500000,
+    location: {
+      address: 'Block C, Bashundhara R/A',
+      city: 'Dhaka',
+      position: { lat: 23.8153, lng: 90.4255 }
+    },
+    type: 'Villa',
+    status: 'For Rent',
+    specs: {
+      bedrooms: 5,
+      bathrooms: 6,
+      area: 5500,
+    },
+    amenities: ['Private Pool', 'Home Theater', 'Landscaped Garden', 'Gym', 'Parking'],
+    images: [
+        { id: 'prop4', url: 'https://picsum.photos/seed/prop4/800/600', alt: 'Luxury villa with a swimming pool', hint: 'luxury villa' }
+    ],
+    agent: {
+      name: 'Mr. Abdullah',
+      avatarUrl: 'https://i.pravatar.cc/150?u=agent4',
+    },
+  },
+  {
+    id: '5',
+    title: 'Suburban Home in Uttara',
+    description: 'A charming home in the quiet suburbs of Uttara, perfect for those who prefer peace and quiet. Features a large front yard and is close to parks and the airport.',
+    price: 18000000,
+    location: {
+      address: 'Sector 11, Uttara',
+      city: 'Dhaka',
+      position: { lat: 23.8759, lng: 90.3907 }
+    },
+    type: 'House',
+    status: 'For Sale',
+    specs: {
+      bedrooms: 3,
+      bathrooms: 3,
+      area: 2500,
+    },
+    amenities: ['Front Yard', 'Parking', 'Quiet Neighborhood'],
+    images: [
+        { id: 'prop5', url: 'https://picsum.photos/seed/prop5/800/600', alt: 'Suburban home with a large garden', hint: 'suburban home' }
+    ],
+    agent: {
+      name: 'Mrs. Fatima',
+      avatarUrl: 'https://i.pravatar.cc/150?u=agent5',
+    },
+  },
+  {
+    id: '6',
+    title: 'Modern Office Space in Motijheel',
+    description: 'Prime commercial office space in the bustling business district of Motijheel. Fully equipped with high-speed internet, conference rooms, and a professional environment.',
+    price: 120000,
+    location: {
+      address: 'Motijheel C/A',
+      city: 'Dhaka',
+      position: { lat: 23.7268, lng: 90.4220 }
+    },
+    type: 'Commercial',
+    status: 'For Rent',
+    specs: {
+      bedrooms: 0,
+      bathrooms: 2,
+      area: 4000,
+    },
+    amenities: ['High-Speed Internet', 'Conference Rooms', 'Reception', 'Parking'],
+    images: [
+        { id: 'prop6', url: 'https://picsum.photos/seed/prop6/800/600', alt: 'Commercial office space in a business district', hint: 'office space' }
+    ],
+    agent: {
+      name: 'Mr. Enterprise',
+      avatarUrl: 'https://i.pravatar.cc/150?u=agent6',
+    },
+  },
+];
