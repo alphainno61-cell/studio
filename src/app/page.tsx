@@ -18,7 +18,7 @@ export default function Home() {
             Spaceengineering
           </h1>
           <p className="text-lg md:text-xl max-w-3xl mx-auto mb-8">
-            CityScape BD is the easiest way to find your next property. Search from thousands of listings for sale and rent.
+            Your premier partner in Bangladeshi real estate. Discover exceptional properties and seamless solutions with Spaceengineering.
           </p>
           <SearchFilters />
         </div>
