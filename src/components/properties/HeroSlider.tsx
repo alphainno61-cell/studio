@@ -5,7 +5,7 @@ export default function HeroSlider() {
     <div className="absolute inset-0 w-full h-full">
       <video
         className="w-full h-full object-cover"
-        src="https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4"
+        src="https://videos.pexels.com/video-files/8325126/8325126-hd_1920_1080_30fps.mp4"
         autoPlay
         loop
         muted
