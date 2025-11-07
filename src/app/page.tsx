@@ -2,18 +2,22 @@ import { properties } from "@/lib/data";
 import PropertyCard from "@/components/properties/PropertyCard";
 import SearchFilters from "@/components/properties/SearchFilters";
 import { Button } from "@/components/ui/button";
+import HeroSlider from "@/components/properties/HeroSlider";
 
 export default function Home() {
   const featuredProperties = properties.slice(0, 6);
 
   return (
     <>
-      <section className="relative bg-primary/10 py-20 md:py-32">
-        <div className="container mx-auto px-4 text-center">
-          <h1 className="font-headline text-4xl md:text-6xl font-bold text-primary-foreground mb-4">
+      <section className="relative py-20 md:py-32 text-white">
+        <div className="absolute inset-0">
+            <HeroSlider />
+        </div>
+        <div className="relative container mx-auto px-4 text-center">
+          <h1 className="font-headline text-4xl md:text-6xl font-bold mb-4">
             Find Your Dream Home
           </h1>
-          <p className="text-lg md:text-xl text-primary-foreground/80 max-w-3xl mx-auto mb-8">
+          <p className="text-lg md:text-xl max-w-3xl mx-auto mb-8">
             CityScape BD is the easiest way to find your next property. Search from thousands of listings for sale and rent.
           </p>
           <SearchFilters />
