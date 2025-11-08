@@ -73,7 +73,7 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {portfolioProperties.map((property) => (
-              <ProjectCard key={property.id} property={property} className="h-96" />
+              <ProjectCard key={property.id} property={property} />
             ))}
           </div>
           <div className="text-center mt-16">
