@@ -1,7 +1,7 @@
 
 'use client';
 
-import React, { useState, useRef } from 'react';
+import React, { useState } from 'react';
 import {
   Carousel,
   CarouselContent,
@@ -27,6 +27,8 @@ export default function HeroSlider() {
   const handleNextClick = () => {
     if (!showSlider) {
       setShowSlider(true);
+      // Use a timeout to ensure the api is ready after the state change
+      setTimeout(() => api?.scrollNext(), 0);
     } else {
         api?.scrollNext();
     }
@@ -35,6 +37,7 @@ export default function HeroSlider() {
   const handlePrevClick = () => {
     if (!showSlider) {
         setShowSlider(true);
+        setTimeout(() => api?.scrollPrev(), 0);
     } else {
         api?.scrollPrev();
     }
@@ -50,23 +53,23 @@ export default function HeroSlider() {
             }}
             setApi={setApi}
             >
-            {!showSlider && (
-                <div className="w-full h-full">
-                <video
-                    className="w-full h-full object-cover"
-                    src={defaultVideo}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                />
-                <div className="absolute inset-0 bg-black/50" />
-                </div>
-            )}
-            
-            {showSlider && (
-                <CarouselContent>
-                    {sliderImages.map((image) => (
+            <CarouselContent>
+                {!showSlider ? (
+                     <CarouselItem>
+                        <div className="w-full h-full">
+                            <video
+                                className="w-full h-full object-cover"
+                                src={defaultVideo}
+                                autoPlay
+                                loop
+                                muted
+                                playsInline
+                            />
+                            <div className="absolute inset-0 bg-black/50" />
+                        </div>
+                    </CarouselItem>
+                ) : (
+                    sliderImages.map((image) => (
                         <CarouselItem key={image.id}>
                             <div className="w-full h-full">
                                 <Image
@@ -79,17 +82,18 @@ export default function HeroSlider() {
                                 <div className="absolute inset-0 bg-black/50" />
                             </div>
                         </CarouselItem>
-                    ))}
-                </CarouselContent>
-            )}
+                    ))
+                )}
+            </CarouselContent>
+            
 
             <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex gap-4">
                 <CarouselPrevious 
-                    className="relative left-0 top-0 translate-y-0 static"
+                    className="relative left-0 top-0 translate-y-0 static rounded-full h-12 w-12"
                     onClick={handlePrevClick}
                 />
                 <CarouselNext 
-                    className="relative right-0 top-0 translate-y-0 static" 
+                    className="relative right-0 top-0 translate-y-0 static rounded-full h-12 w-12" 
                     onClick={handleNextClick}
                 />
             </div>
