@@ -52,10 +52,10 @@ export default function Home() {
           <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
             <div className="rounded-lg overflow-hidden">
               <Image 
-                src="https://picsum.photos/seed/poolside/800/600"
+                src="https://picsum.photos/seed/poolside/600/400"
                 alt="Luxury poolside"
-                width={800}
-                height={600}
+                width={600}
+                height={400}
                 className="w-full h-auto object-cover"
                 data-ai-hint="luxury poolside"
               />
@@ -78,10 +78,10 @@ export default function Home() {
             </div>
             <div className="rounded-lg overflow-hidden order-1 md:order-2">
               <Image 
-                src="https://picsum.photos/seed/greenbuilding/800/600"
+                src="https://picsum.photos/seed/greenbuilding/600/400"
                 alt="Modern building with greenery"
-                width={800}
-                height={600}
+                width={600}
+                height={400}
                 className="w-full h-auto object-cover"
                 data-ai-hint="modern building"
               />
@@ -91,10 +91,10 @@ export default function Home() {
           <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
             <div className="rounded-lg overflow-hidden">
               <Image 
-                src="https://picsum.photos/seed/interior/800/600"
+                src="https://picsum.photos/seed/interior/600/400"
                 alt="Modern interior design"
-                width={800}
-                height={600}
+                width={600}
+                height={400}
                 className="w-full h-auto object-cover"
                 data-ai-hint="modern interior"
               />
@@ -116,10 +116,10 @@ export default function Home() {
             </div>
             <div className="rounded-lg overflow-hidden order-1 md:order-2">
               <Image 
-                src="https://picsum.photos/seed/community/800/600"
+                src="https://picsum.photos/seed/community/600/400"
                 alt="Green community space"
-                width={800}
-                height={600}
+                width={600}
+                height={400}
                 className="w-full h-auto object-cover"
                 data-ai-hint="green community"
               />
