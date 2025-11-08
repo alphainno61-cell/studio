@@ -32,6 +32,7 @@ export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const navLinks = [
+    { href: "/", label: "Home" },
     { href: "/properties", label: "Properties" },
     { href: "/agents", label: "Agents" },
     { href: "/blog", label: "Blog" },
@@ -72,10 +73,11 @@ export function Header() {
               <span className="font-bold text-lg font-headline">Spaceengineering</span>
             </Link>
             
-            <div className="flex flex-1 items-center justify-end gap-6">
-                <nav className="hidden md:flex items-center gap-6 text-sm">
-                  {navLinks.map(link => <NavLink key={link.href} href={link.href}>{link.label}</NavLink>)}
-                </nav>
+            <nav className="hidden md:flex items-center gap-6 text-sm ml-auto">
+              {navLinks.map(link => <NavLink key={link.href} href={link.href}>{link.label}</NavLink>)}
+            </nav>
+
+            <div className="flex flex-1 items-center justify-end gap-2">
                 <div className="hidden md:flex items-center gap-2">
                     <Button variant="ghost" asChild>
                         <Link href="/login">Login</Link>
