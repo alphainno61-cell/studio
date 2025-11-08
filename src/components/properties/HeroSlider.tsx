@@ -89,11 +89,11 @@ export default function HeroSlider() {
 
             <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex gap-4">
                 <CarouselPrevious 
-                    className="relative left-0 top-0 translate-y-0 static rounded-full h-12 w-12"
+                    className="relative left-0 top-0 translate-y-0 static"
                     onClick={handlePrevClick}
                 />
                 <CarouselNext 
-                    className="relative right-0 top-0 translate-y-0 static rounded-full h-12 w-12" 
+                    className="relative right-0 top-0 translate-y-0 static" 
                     onClick={handleNextClick}
                 />
             </div>
