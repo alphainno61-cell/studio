@@ -28,7 +28,6 @@ export default function PortfolioCard({ property, className }: PortfolioCardProp
           <h3 className="font-headline text-lg font-semibold leading-tight truncate group-hover:text-primary transition-colors">
             {property.title}
           </h3>
-          <p className="text-sm text-muted-foreground mt-1 truncate">{property.location.city}</p>
         </CardContent>
       </Card>
     </Link>
