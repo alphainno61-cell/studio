@@ -8,7 +8,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 export default function Home() {
-  const featuredProperties = properties.slice(0, 4);
+  const featuredProperties = properties.slice(0, 8);
   const portfolioProperties = properties.slice(0, 8);
 
   return (
@@ -73,7 +73,7 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {portfolioProperties.map((property) => (
-              <ProjectCard key={property.id} property={property} />
+              <ProjectCard key={property.id} property={property} className="h-96" />
             ))}
           </div>
           <div className="text-center mt-16">
