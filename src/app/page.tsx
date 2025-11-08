@@ -1,6 +1,5 @@
 import { properties } from "@/lib/data";
 import PropertyCard from "@/components/properties/PropertyCard";
-import SearchFilters from "@/components/properties/SearchFilters";
 import { Button } from "@/components/ui/button";
 import HeroSlider from "@/components/properties/HeroSlider";
 
@@ -9,7 +8,7 @@ export default function Home() {
 
   return (
     <>
-      <section className="relative py-20 md:py-32 text-white">
+      <section className="relative h-[60vh] md:h-[80vh] flex items-center justify-center text-white">
         <div className="absolute inset-0">
             <HeroSlider />
         </div>
