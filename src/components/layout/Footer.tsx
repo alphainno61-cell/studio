@@ -26,8 +26,8 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="flex flex-col">
             <Link href="/" className="flex items-center gap-2 mb-4">
-              <Logo className="h-8 w-8 text-primary" />
-              <span className="font-bold text-lg font-headline">Spaceengineering</span>
+              <Logo className="h-12 w-auto" />
+              <span className="sr-only">Spaceengineering</span>
             </Link>
             <p className="text-muted-foreground text-sm">
               Your partner in finding the perfect property.

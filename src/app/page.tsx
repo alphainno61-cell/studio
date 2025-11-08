@@ -17,10 +17,10 @@ export default function Home() {
       <section className="relative h-[60vh] md:h-[80vh] flex items-center justify-center text-white">
         <HeroSlider />
         <div className="relative container mx-auto px-4 text-center">
-          <h1 className="font-headline text-4xl md:text-6xl font-bold mb-4">
+          <h1 className="font-headline text-4xl md:text-6xl font-bold mb-4 sr-only">
             Spaceengineering
           </h1>
-          <p className="text-lg md:text-xl max-w-3xl mx-auto mb-8">
+          <p className="text-lg md:text-xl max-w-3xl mx-auto mb-8 sr-only">
             Your premier partner in Bangladeshi real estate. Discover exceptional properties and seamless solutions with Spaceengineering.
           </p>
         </div>

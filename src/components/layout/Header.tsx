@@ -128,8 +128,8 @@ export function Header() {
         <header className="w-full border-b border-t bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
           <div className="container flex h-16 items-center">
             <Link href="/" className="flex items-center gap-2 mr-4">
-              <Logo className="h-8 w-8 text-primary" />
-              <span className="font-bold text-lg font-headline">Spaceengineering</span>
+              <Logo className="h-10 w-auto" />
+              <span className="sr-only">Spaceengineering</span>
             </Link>
             
             <div className="flex items-center gap-2 ml-auto">
@@ -154,8 +154,8 @@ export function Header() {
                     <div className="flex flex-col h-full">
                         <div className="flex items-center justify-between pb-4 border-b">
                             <Link href="/" className="flex items-center gap-2" onClick={() => setIsMobileMenuOpen(false)}>
-                                <Logo className="h-8 w-8 text-primary" />
-                                <span className="font-bold text-lg font-headline">Spaceengineering</span>
+                                <Logo className="h-10 w-auto" />
+                                <span className="sr-only">Spaceengineering</span>
                             </Link>
                         </div>
                         <nav className="flex flex-col gap-4 py-6">
