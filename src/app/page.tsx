@@ -20,9 +20,6 @@ export default function Home() {
           <p className="text-lg md:text-xl max-w-3xl mx-auto mb-8">
             Your premier partner in Bangladeshi real estate. Discover exceptional properties and seamless solutions with Spaceengineering.
           </p>
-          <div className="mt-20">
-            <SearchFilters />
-          </div>
         </div>
       </section>
 
