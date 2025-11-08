@@ -33,9 +33,10 @@ export function Header() {
 
   const navLinks = [
     { href: "/", label: "Home" },
-    { href: "/projects", label: "Projects" },
-    { href: "/agents", label: "Agents" },
-    { href: "/blog", label: "Blog" },
+    { href: "/about", label: "About Us" },
+    { href: "/portfolio", label: "Portfolio" },
+    { href: "/projects", label: "Project" },
+    { href: "/articles", label: "Articles" },
     { href: "/contact", label: "Contact Us" },
   ];
 
@@ -68,17 +69,17 @@ export function Header() {
         </div>
         <header className="w-full border-b border-t bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
           <div className="container flex h-16 items-center">
-            <Link href="/" className="flex items-center gap-2 mr-6">
+            <Link href="/" className="flex items-center gap-2 mr-auto">
               <Home className="h-6 w-6 text-primary" />
               <span className="font-bold text-lg font-headline">Spaceengineering</span>
             </Link>
             
-            <div className="flex flex-1 items-center justify-end gap-2">
-                <nav className="hidden md:flex items-center gap-6 text-sm mr-4">
+            <div className="flex items-center gap-2">
+                <nav className="hidden md:flex items-center gap-6 text-sm">
                   {navLinks.map(link => <NavLink key={link.href} href={link.href}>{link.label}</NavLink>)}
                 </nav>
 
-                <div className="hidden md:flex items-center gap-2">
+                <div className="hidden md:flex items-center gap-2 ml-4">
                     <Button variant="ghost" asChild>
                         <Link href="/login">Login</Link>
                     </Button>
