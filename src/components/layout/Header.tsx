@@ -107,9 +107,9 @@ export function Header() {
                       <Phone className="h-4 w-4" />
                       <span>+8801234567890</span>
                   </a>
-                  <a href="mailto:info@spaceengineering.com" className="flex items-center gap-2 hover:text-primary">
+                  <a href="mailto:infospaceing@gmail.com" className="flex items-center gap-2 hover:text-primary">
                       <Mail className="h-4 w-4" />
-                      <span>info@spaceengineering.com</span>
+                      <span>infospaceing@gmail.com</span>
                   </a>
               </div>
               <div className="flex items-center gap-4">
