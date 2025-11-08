@@ -83,9 +83,6 @@ export function Header() {
                     <Button asChild>
                         <Link href="/booking">Booking Now</Link>
                     </Button>
-                    <Button variant="ghost" asChild>
-                        <Link href="/login">Login</Link>
-                    </Button>
                 </div>
                 
                 <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
@@ -113,9 +110,6 @@ export function Header() {
                         <div className="mt-auto border-t pt-6 flex flex-col gap-2">
                             <Button asChild>
                                 <Link href="/booking" onClick={() => setIsMobileMenuOpen(false)}>Booking Now</Link>
-                            </Button>
-                            <Button variant="outline" asChild>
-                                <Link href="/login" onClick={() => setIsMobileMenuOpen(false)}>Login</Link>
                             </Button>
                         </div>
                     </div>
