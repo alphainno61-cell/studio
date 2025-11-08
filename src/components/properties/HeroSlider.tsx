@@ -1,52 +1,99 @@
 
 'use client';
 
-import React from 'react';
+import React, { useState, useRef } from 'react';
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
+  type CarouselApi,
 } from '@/components/ui/carousel';
+import Image from 'next/image';
 
-const videos = [
-  'https://videos.pexels.com/video-files/8245258/8245258-hd_1920_1080_30fps.mp4',
-  'https://videos.pexels.com/video-files/8245252/8245252-hd_1920_1080_30fps.mp4',
-  'https://videos.pexels.com/video-files/5495893/5495893-hd_1920_1080_25fps.mp4',
+const defaultVideo = 'https://videos.pexels.com/video-files/8245258/8245258-hd_1920_1080_30fps.mp4';
+
+const sliderImages = [
+  { id: 'slide1', url: 'https://picsum.photos/seed/slide1/1920/1080', alt: 'Modern real estate property', hint: 'modern estate' },
+  { id: 'slide2', url: 'https://picsum.photos/seed/slide2/1920/1080', alt: 'Luxury villa exterior', hint: 'luxury villa' },
+  { id: 'slide3', url: 'https://picsum.photos/seed/slide3/1920/1080', alt: 'Apartment building facade', hint: 'apartment building' },
 ];
 
 export default function HeroSlider() {
+  const [showSlider, setShowSlider] = useState(false);
+  const [api, setApi] = React.useState<CarouselApi>()
+
+  const handleNextClick = () => {
+    if (!showSlider) {
+      setShowSlider(true);
+    } else {
+        api?.scrollNext();
+    }
+  };
+
+  const handlePrevClick = () => {
+    if (!showSlider) {
+        setShowSlider(true);
+    } else {
+        api?.scrollPrev();
+    }
+  };
+
+
   return (
     <div className="absolute inset-0 w-full h-full">
-      <Carousel
-        className="w-full h-full"
-        opts={{
-          loop: true,
-        }}
-      >
-        <CarouselContent>
-          {videos.map((videoSrc, index) => (
-            <CarouselItem key={index}>
-              <div className="w-full h-full">
-                <video
-                  className="w-full h-full object-cover"
-                  src={videoSrc}
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
+        {!showSlider && (
+            <div className="w-full h-full">
+            <video
+                className="w-full h-full object-cover"
+                src={defaultVideo}
+                autoPlay
+                loop
+                muted
+                playsInline
+            />
+            <div className="absolute inset-0 bg-black/50" />
+            </div>
+        )}
+        <Carousel
+            className="w-full h-full"
+            opts={{
+                loop: true,
+            }}
+            setApi={setApi}
+            >
+            {showSlider && (
+                <CarouselContent>
+                    {sliderImages.map((image) => (
+                        <CarouselItem key={image.id}>
+                            <div className="w-full h-full">
+                                <Image
+                                    src={image.url}
+                                    alt={image.alt}
+                                    fill
+                                    className="object-cover"
+                                    data-ai-hint={image.hint}
+                                />
+                            </div>
+                        </CarouselItem>
+                    ))}
+                </CarouselContent>
+            )}
+            
+            {showSlider && <div className="absolute inset-0 bg-black/50" />}
+
+            <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex gap-4">
+                <CarouselPrevious 
+                    className="relative left-0 top-0 translate-y-0 static"
+                    onClick={handlePrevClick}
                 />
-              </div>
-            </CarouselItem>
-          ))}
-        </CarouselContent>
-        <div className="absolute inset-0 bg-black/50" />
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex gap-4">
-            <CarouselPrevious className="relative left-0 top-0 translate-y-0 static" />
-            <CarouselNext className="relative right-0 top-0 translate-y-0 static" />
-        </div>
-      </Carousel>
+                <CarouselNext 
+                    className="relative right-0 top-0 translate-y-0 static" 
+                    onClick={handleNextClick}
+                />
+            </div>
+        </Carousel>
     </div>
   );
 }
