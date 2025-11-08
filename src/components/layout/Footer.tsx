@@ -2,6 +2,22 @@ import Link from 'next/link';
 import { Home, Twitter, Facebook, Instagram } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
+function SocialLinks() {
+  return (
+    <div className="flex items-center gap-2">
+      <Button variant="ghost" size="icon" asChild>
+        <a href="#" aria-label="Facebook"><Facebook className="h-5 w-5" /></a>
+      </Button>
+      <Button variant="ghost" size="icon" asChild>
+        <a href="#" aria-label="Twitter"><Twitter className="h-5 w-5" /></a>
+      </Button>
+      <Button variant="ghost" size="icon" asChild>
+        <a href="#" aria-label="Instagram"><Instagram className="h-5 w-5" /></a>
+      </Button>
+    </div>
+  );
+}
+
 export function Footer() {
   return (
     <footer className="bg-primary/5 border-t">
@@ -34,17 +50,7 @@ export function Footer() {
           </div>
           <div>
             <h3 className="font-headline font-semibold mb-4">Follow Us</h3>
-            <div className="flex items-center gap-2">
-              <Button variant="ghost" size="icon" asChild>
-                <a href="#" aria-label="Facebook"><Facebook className="h-5 w-5" /></a>
-              </Button>
-              <Button variant="ghost" size="icon" asChild>
-                <a href="#" aria-label="Twitter"><Twitter className="h-5 w-5" /></a>
-              </Button>
-              <Button variant="ghost" size="icon" asChild>
-                <a href="#" aria-label="Instagram"><Instagram className="h-5 w-5" /></a>
-              </Button>
-            </div>
+            <SocialLinks />
           </div>
         </div>
         <div className="mt-8 border-t pt-6 text-center text-sm text-muted-foreground">
