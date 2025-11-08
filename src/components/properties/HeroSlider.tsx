@@ -3,7 +3,6 @@
 
 import Image from 'next/image';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
-import Autoplay from "embla-carousel-autoplay";
 
 const slideImages = [
   {
@@ -32,12 +31,6 @@ export default function HeroSlider() {
       <Carousel
         className="w-full h-full"
         opts={{ loop: true }}
-        plugins={[
-          Autoplay({
-            delay: 5000,
-            stopOnInteraction: true,
-          }),
-        ]}
       >
         <CarouselContent>
           {slideImages.map((image) => (
