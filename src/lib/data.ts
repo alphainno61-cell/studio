@@ -1,3 +1,4 @@
+
 export type Property = {
   id: string;
   title: string;
@@ -51,7 +52,7 @@ export const properties: Property[] = [
     },
     amenities: ['Swimming Pool', 'Gym', '24/7 Security', 'Parking', 'Elevator', 'Generator'],
     images: [
-      { id: 'prop1', url: 'https://picsum.photos/seed/building10/800/600', alt: 'Modern real estate building', hint: 'real estate' },
+      { id: 'prop1', url: 'https://picsum.photos/seed/building1/800/600', alt: 'Modern real estate building', hint: 'real estate' },
       { id: 'prop1_int1', url: 'https://picsum.photos/seed/prop1int1/800/600', alt: 'Modern apartment kitchen', hint: 'apartment kitchen' },
       { id: 'prop1_int2', url: 'https://picsum.photos/seed/prop1int2/800/600', alt: 'Modern apartment bedroom', hint: 'apartment bedroom' }
     ],
@@ -79,7 +80,7 @@ export const properties: Property[] = [
     },
     amenities: ['Garden', 'Parking', 'Servant Quarters', 'Security'],
     images: [
-        { id: 'prop2', url: 'https://picsum.photos/seed/building11/800/600', alt: 'Real estate building exterior', hint: 'building exterior' }
+        { id: 'prop2', url: 'https://picsum.photos/seed/building2/800/600', alt: 'Real estate building exterior', hint: 'building exterior' }
     ],
     agent: {
       name: 'Mrs. Sonia',
@@ -105,7 +106,7 @@ export const properties: Property[] = [
     },
     amenities: ['Gym', 'Rooftop Garden', 'Community Hall', '24/7 Security'],
     images: [
-        { id: 'prop3', url: 'https://picsum.photos/seed/building12/800/600', alt: 'High-rise real estate building', hint: 'high-rise building' }
+        { id: 'prop3', url: 'https://picsum.photos/seed/building3/800/600', alt: 'High-rise real estate building', hint: 'high-rise building' }
     ],
     agent: {
       name: 'Mr. Kamal',
@@ -131,7 +132,7 @@ export const properties: Property[] = [
     },
     amenities: ['Private Pool', 'Home Theater', 'Landscaped Garden', 'Gym', 'Parking'],
     images: [
-        { id: 'prop4', url: 'https://picsum.photos/seed/building13/800/600', alt: 'Luxury real estate villa building', hint: 'luxury villa' }
+        { id: 'prop4', url: 'https://picsum.photos/seed/building4/800/600', alt: 'Luxury real estate villa building', hint: 'luxury villa' }
     ],
     agent: {
       name: 'Mr. Abdullah',
