@@ -39,10 +39,7 @@ export default function DashboardLayout({
       <Sidebar>
         <SidebarHeader>
           <div className="flex items-center gap-2">
-            <Logo className="h-8 w-auto text-sidebar-primary" />
-            <span className="text-lg font-semibold text-sidebar-foreground">
-              Dashboard
-            </span>
+            <Logo className="h-8 w-auto" />
           </div>
         </SidebarHeader>
         <SidebarContent className="p-0">
