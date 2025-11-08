@@ -1,3 +1,4 @@
+
 import { properties } from "@/lib/data";
 import PropertyCard from "@/components/properties/PropertyCard";
 import { Button } from "@/components/ui/button";
@@ -23,8 +24,8 @@ export default function Home() {
       <section className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="font-headline text-3xl md:text-4xl font-semibold">Projects</h2>
-            <p className="text-muted-foreground mt-2">Handpicked projects you might be interested in.</p>
+            <h2 className="font-headline text-3xl md:text-4xl font-semibold">Our Signature Projects</h2>
+            <p className="text-muted-foreground mt-2">Explore a selection of our finest real estate developments.</p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
