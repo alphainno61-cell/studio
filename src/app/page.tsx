@@ -9,7 +9,6 @@ import Image from "next/image";
 
 export default function Home() {
   const featuredProperties = properties.slice(0, 8);
-  const portfolioProperties = properties.slice(0, 8);
 
   return (
     <>
@@ -43,18 +42,50 @@ export default function Home() {
           </div>
         </div>
       </section>
+      
+      <section className="py-16 md:py-24 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="rounded-lg overflow-hidden">
+              <Image 
+                src="https://picsum.photos/seed/poolside/800/600"
+                alt="Luxury poolside"
+                width={800}
+                height={600}
+                className="w-full h-auto object-cover"
+                data-ai-hint="luxury poolside"
+              />
+            </div>
+            <div className="text-left">
+              <h2 className="font-headline text-2xl md:text-3xl font-semibold uppercase tracking-wider mb-4">Develop Lifelong Partnerships<br/>With The Spaceengineering Team</h2>
+              <p className="text-muted-foreground mb-6 leading-relaxed">
+                Till date, over 5,000 families have chosen our properties. The sale is the beginning of a lifelong partnership between Spaceengineering and its apartment owners. Our apartment owners get lifelong after-sales service, free of cost.
+              </p>
+              <Button variant="outline" size="lg">Customer Support</Button>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section className="py-16 md:py-24 bg-primary/5">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="font-headline text-3xl md:text-4xl font-semibold">Our Portfolio</h2>
-            <p className="text-muted-foreground mt-2">A selection of our finest properties and developments.</p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {portfolioProperties.map((property) => (
-              <ProjectCard key={property.id} property={property} />
-            ))}
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="text-left order-2 md:order-1">
+              <h2 className="font-headline text-2xl md:text-3xl font-semibold uppercase tracking-wider mb-4">Land Owners Value Our<br/>High Degree of Commitment</h2>
+              <p className="text-muted-foreground mb-6 leading-relaxed">
+                Our landowners and apartment buyers have always received their projects on time. So they feel confident in referring us to their friends and relatives. Many of our projects were brought to us by our satisfied clients.
+              </p>
+            </div>
+            <div className="rounded-lg overflow-hidden order-1 md:order-2">
+              <Image 
+                src="https://picsum.photos/seed/greenbuilding/800/600"
+                alt="Modern building with greenery"
+                width={800}
+                height={600}
+                className="w-full h-auto object-cover"
+                data-ai-hint="modern building"
+              />
+            </div>
           </div>
         </div>
       </section>
