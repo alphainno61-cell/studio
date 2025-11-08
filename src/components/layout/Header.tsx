@@ -103,9 +103,9 @@ export function Header() {
         <div className="bg-primary/10 text-xs text-foreground/80">
           <div className="container flex h-10 items-center justify-between">
               <div className="flex items-center gap-4">
-                  <a href="tel:+8801234567890" className="flex items-center gap-2 hover:text-primary">
+                  <a href="tel:+8801521248366" className="flex items-center gap-2 hover:text-primary">
                       <Phone className="h-4 w-4" />
-                      <span>+8801234567890</span>
+                      <span>+8801521248366</span>
                   </a>
                   <a href="mailto:infospaceing@gmail.com" className="flex items-center gap-2 hover:text-primary">
                       <Mail className="h-4 w-4" />
