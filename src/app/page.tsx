@@ -1,9 +1,9 @@
 
 
+
 import { properties } from "@/lib/data";
 import ProjectCard from "@/components/properties/ProjectCard";
 import { Button } from "@/components/ui/button";
-import HeroSlider from "@/components/properties/HeroSlider";
 import Link from "next/link";
 import Image from "next/image";
 import PortfolioCard from "@/components/properties/PortfolioCard";
@@ -14,13 +14,24 @@ export default function Home() {
 
   return (
     <>
-      <section className="relative h-[60vh] md:h-[80vh] flex items-center justify-center text-white">
-        <HeroSlider />
+      <section className="relative h-[60vh] md:h-[80vh] flex items-center justify-center text-white overflow-hidden">
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="absolute top-1/2 left-1/2 w-full h-full object-cover -translate-x-1/2 -translate-y-1/2"
+        >
+          {/* Using a placeholder video. Replace with your own video file. */}
+          <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+        <div className="absolute inset-0 bg-black/50" />
         <div className="relative container mx-auto px-4 text-center">
-          <h1 className="font-headline text-4xl md:text-6xl font-bold mb-4 sr-only">
+          <h1 className="font-headline text-4xl md:text-6xl font-bold mb-4 text-white drop-shadow-lg">
             Spaceengineering
           </h1>
-          <p className="text-lg md:text-xl max-w-3xl mx-auto mb-8 sr-only">
+          <p className="text-lg md:text-xl max-w-3xl mx-auto mb-8 text-white/90 drop-shadow-md">
             Your premier partner in Bangladeshi real estate. Discover exceptional properties and seamless solutions with Spaceengineering.
           </p>
         </div>
