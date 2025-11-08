@@ -1,4 +1,3 @@
-
 'use client';
 
 import Image from 'next/image';
@@ -47,8 +46,8 @@ export default function HeroSlider() {
           ))}
         </CarouselContent>
         <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex gap-4">
-            <CarouselPrevious className="relative left-0 top-0 -translate-y-0 z-10 hidden md:flex" />
-            <CarouselNext className="relative right-0 top-0 -translate-y-0 z-10 hidden md:flex" />
+            <CarouselPrevious className="relative left-0 top-0 -translate-y-0 z-10 flex" />
+            <CarouselNext className="relative right-0 top-0 -translate-y-0 z-10 flex" />
         </div>
       </Carousel>
       <div className="absolute inset-0 bg-black/50" />
