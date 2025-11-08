@@ -6,7 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: "CityScape BD - Your Next Home Awaits",
+  title: "Spaceengineering - Your Next Home Awaits",
   description: "Find the best properties for rent or sale in Bangladesh.",
 };
 

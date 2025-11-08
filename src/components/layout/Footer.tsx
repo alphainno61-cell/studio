@@ -26,7 +26,7 @@ export function Footer() {
           <div className="flex flex-col">
             <Link href="/" className="flex items-center gap-2 mb-4">
               <Home className="h-6 w-6 text-primary" />
-              <span className="font-bold text-lg font-headline">CityScape BD</span>
+              <span className="font-bold text-lg font-headline">Spaceengineering</span>
             </Link>
             <p className="text-muted-foreground text-sm">
               Your partner in finding the perfect property.
@@ -54,7 +54,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-8 border-t pt-6 text-center text-sm text-muted-foreground">
-          <p>&copy; {new Date().getFullYear()} CityScape BD. All rights reserved.</p>
+          <p>&copy; {new Date().getFullYear()} Spaceengineering. All rights reserved.</p>
         </div>
       </div>
     </footer>

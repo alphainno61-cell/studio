@@ -10,7 +10,7 @@ export default function SignupPage() {
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
           <CardTitle className="font-headline text-2xl">Create an Account</CardTitle>
-          <CardDescription>Join CityScape BD to save properties and get recommendations.</CardDescription>
+          <CardDescription>Join Spaceengineering to save properties and get recommendations.</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="space-y-2">

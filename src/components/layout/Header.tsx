@@ -69,7 +69,7 @@ export function Header() {
           <div className="container flex h-16 items-center">
             <Link href="/" className="flex items-center gap-2 mr-6">
               <Home className="h-6 w-6 text-primary" />
-              <span className="font-bold text-lg font-headline">CityScape BD</span>
+              <span className="font-bold text-lg font-headline">Spaceengineering</span>
             </Link>
             
             <nav className="hidden md:flex items-center gap-6 text-sm">
@@ -104,7 +104,7 @@ export function Header() {
                         <div className="flex items-center justify-between pb-4 border-b">
                             <Link href="/" className="flex items-center gap-2" onClick={() => setIsMobileMenuOpen(false)}>
                                 <Home className="h-6 w-6 text-primary" />
-                                <span className="font-bold text-lg font-headline">CityScape BD</span>
+                                <span className="font-bold text-lg font-headline">Spaceengineering</span>
                             </Link>
                         </div>
                         <nav className="flex flex-col gap-4 py-6">
