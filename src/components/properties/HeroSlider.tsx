@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import Autoplay from "embla-carousel-autoplay";
+import React from 'react';
 
 const slideImages = [
   {
@@ -26,29 +27,32 @@ const slideImages = [
 ];
 
 export default function HeroSlider() {
+  const plugin = React.useRef(
+    Autoplay({ delay: 5000, stopOnInteraction: true })
+  );
+
   return (
     <div className="absolute inset-0 w-full h-full">
       <Carousel
         className="w-full h-full"
         opts={{ loop: true }}
-        plugins={[
-            Autoplay({
-              delay: 5000,
-              stopOnInteraction: true,
-            }),
-        ]}
+        plugins={[plugin.current]}
+        onMouseEnter={plugin.current.stop}
+        onMouseLeave={plugin.current.reset}
       >
         <CarouselContent>
-          {slideImages.map((image) => (
+          {slideImages.map((image, index) => (
             <CarouselItem key={image.id}>
-              <Image
-                src={image.url}
-                alt={image.alt}
-                fill
-                className="object-cover"
-                data-ai-hint={image.hint}
-                priority={image.id === 'slide1'}
-              />
+              <div className="h-full w-full relative">
+                <Image
+                  src={image.url}
+                  alt={image.alt}
+                  fill
+                  className="object-cover"
+                  data-ai-hint={image.hint}
+                  priority={index === 0}
+                />
+              </div>
             </CarouselItem>
           ))}
         </CarouselContent>
