@@ -16,7 +16,7 @@ export default function ProjectCard({ property, className }: ProjectCardProps) {
   return (
     <Link href={`/properties/${property.id}`} className="block group">
       <Card className={cn("overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1", className)}>
-        <div className="relative h-96">
+        <div className="relative h-80">
           <Image
             src={property.images[0].url}
             alt={property.images[0].alt}
@@ -25,12 +25,13 @@ export default function ProjectCard({ property, className }: ProjectCardProps) {
             data-ai-hint={property.images[0].hint}
           />
         </div>
+        <CardContent className="p-4 text-center">
+          <h3 className="font-headline text-lg font-semibold leading-tight truncate group-hover:text-primary transition-colors">
+            {property.title}
+          </h3>
+          <p className="text-sm text-muted-foreground mt-1 truncate">{property.location.city}</p>
+        </CardContent>
       </Card>
-      <div className="p-4 text-center">
-        <h3 className="font-headline text-lg font-semibold leading-tight truncate group-hover:text-primary transition-colors">
-          {property.title}
-        </h3>
-      </div>
     </Link>
   );
 }
