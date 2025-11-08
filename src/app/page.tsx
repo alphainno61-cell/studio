@@ -1,11 +1,12 @@
 
+
 import { properties } from "@/lib/data";
-import PropertyCard from "@/components/properties/PropertyCard";
+import ProjectCard from "@/components/properties/ProjectCard";
 import { Button } from "@/components/ui/button";
 import HeroSlider from "@/components/properties/HeroSlider";
 
 export default function Home() {
-  const featuredProperties = properties.slice(0, 6);
+  const featuredProperties = properties.slice(0, 4);
 
   return (
     <>
@@ -28,9 +29,9 @@ export default function Home() {
             <p className="text-muted-foreground mt-2">Discover the landmark properties that define our commitment to excellence.</p>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {featuredProperties.map((property) => (
-              <PropertyCard key={property.id} property={property} />
+              <ProjectCard key={property.id} property={property} />
             ))}
           </div>
 
