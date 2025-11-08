@@ -22,7 +22,7 @@ export default function ProjectCard({ property, className }: ProjectCardProps) {
                 alt={property.images[0].alt}
                 width={800}
                 height={600}
-                className="w-full h-96 object-cover transition-transform duration-300 group-hover:scale-105"
+                className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                 data-ai-hint={property.images[0].hint}
                 />
             </div>
