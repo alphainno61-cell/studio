@@ -9,9 +9,7 @@ export default function Home() {
   return (
     <>
       <section className="relative h-[60vh] md:h-[80vh] flex items-center justify-center text-white">
-        <div className="absolute inset-0">
-            <HeroSlider />
-        </div>
+        <HeroSlider />
         <div className="relative container mx-auto px-4 text-center">
           <h1 className="font-headline text-4xl md:text-6xl font-bold mb-4">
             Spaceengineering
