@@ -23,8 +23,8 @@ export default function Home() {
       <section className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="font-headline text-3xl md:text-4xl font-semibold">Featured Properties</h2>
-            <p className="text-muted-foreground mt-2">Handpicked properties you might be interested in.</p>
+            <h2 className="font-headline text-3xl md:text-4xl font-semibold">Projects</h2>
+            <p className="text-muted-foreground mt-2">Handpicked projects you might be interested in.</p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -34,7 +34,7 @@ export default function Home() {
           </div>
 
           <div className="text-center mt-16">
-            <Button size="lg">Explore More Properties</Button>
+            <Button size="lg">Explore More Projects</Button>
           </div>
         </div>
       </section>
