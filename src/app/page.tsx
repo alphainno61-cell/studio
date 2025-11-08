@@ -9,7 +9,7 @@ import Image from "next/image";
 
 export default function Home() {
   const featuredProperties = properties.slice(0, 4);
-  const portfolioProperties = properties.slice(4, 8);
+  const portfolioProperties = properties.slice(0, 8);
 
   return (
     <>
