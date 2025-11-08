@@ -5,7 +5,6 @@ import Link from "next/link";
 import { Menu, Home, User, X, Facebook, Twitter, Instagram, Clock, Phone, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { cn } from "@/lib/utils";
 
 const NavLink = ({ href, children }: { href: string, children: React.ReactNode }) => (
     <Link href={href} className="transition-colors text-foreground/80 hover:text-foreground font-medium">
