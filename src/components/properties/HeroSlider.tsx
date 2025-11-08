@@ -2,7 +2,6 @@
 'use client';
 
 import React from 'react';
-import Autoplay from 'embla-carousel-autoplay';
 import {
   Carousel,
   CarouselContent,
@@ -12,8 +11,8 @@ import {
 } from '@/components/ui/carousel';
 
 const videos = [
-  'https://videos.pexels.com/video-files/853877/853877-hd_1920_1080_25fps.mp4',
-  'https://videos.pexels.com/video-files/5993211/5993211-hd_1920_1080_25fps.mp4',
+  'https://videos.pexels.com/video-files/8245258/8245258-hd_1920_1080_30fps.mp4',
+  'https://videos.pexels.com/video-files/8245252/8245252-hd_1920_1080_30fps.mp4',
   'https://videos.pexels.com/video-files/5495893/5495893-hd_1920_1080_25fps.mp4',
 ];
 
@@ -22,11 +21,6 @@ export default function HeroSlider() {
     <div className="absolute inset-0 w-full h-full">
       <Carousel
         className="w-full h-full"
-        plugins={[
-          Autoplay({
-            delay: 5000,
-          }),
-        ]}
         opts={{
           loop: true,
         }}
