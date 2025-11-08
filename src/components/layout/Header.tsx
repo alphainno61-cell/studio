@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Menu, Home, User, X, Facebook, Twitter, Instagram, Clock, Phone, Mail } from "lucide-react";
+import { Menu, Home, X, Facebook, Twitter, Instagram, Clock, Phone, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 
@@ -83,15 +83,6 @@ export function Header() {
                     <Button variant="ghost" asChild>
                         <Link href="/login">Login</Link>
                     </Button>
-                    <Button asChild>
-                        <Link href="/signup">Sign Up</Link>
-                    </Button>
-                    <Button variant="secondary" size="icon" asChild>
-                        <Link href="/dashboard">
-                            <User className="h-4 w-4" />
-                            <span className="sr-only">Dashboard</span>
-                        </Link>
-                    </Button>
                 </div>
                 
                 <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
@@ -119,9 +110,6 @@ export function Header() {
                         <div className="mt-auto border-t pt-6 flex flex-col gap-2">
                             <Button variant="outline" asChild>
                                 <Link href="/login" onClick={() => setIsMobileMenuOpen(false)}>Login</Link>
-                            </Button>
-                            <Button asChild>
-                                <Link href="/signup" onClick={() => setIsMobileMenuOpen(false)}>Sign Up</Link>
                             </Button>
                             <Button variant="secondary" asChild>
                                 <Link href="/dashboard" onClick={() => setIsMobileMenuOpen(false)}>My Dashboard</Link>
