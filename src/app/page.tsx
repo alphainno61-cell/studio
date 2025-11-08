@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import HeroSlider from "@/components/properties/HeroSlider";
 
 export default function Home() {
-  const featuredProperties = properties.slice(0, 4);
+  const featuredProperties = properties.slice(0, 8);
 
   return (
     <>

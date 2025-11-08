@@ -158,7 +158,7 @@ export const properties: Property[] = [
     },
     amenities: ['Front Yard', 'Parking', 'Quiet Neighborhood'],
     images: [
-        { id: 'prop5', url: 'https://picsum.photos/seed/prop5/800/600', alt: 'Suburban home with a large garden', hint: 'suburban home' }
+        { id: 'prop5', url: 'https://picsum.photos/seed/building5/800/600', alt: 'Suburban home with a large garden', hint: 'suburban home' }
     ],
     agent: {
       name: 'Mrs. Fatima',
@@ -184,11 +184,63 @@ export const properties: Property[] = [
     },
     amenities: ['High-Speed Internet', 'Conference Rooms', 'Reception', 'Parking'],
     images: [
-        { id: 'prop6', url: 'https://picsum.photos/seed/prop6/800/600', alt: 'Commercial office space in a business district', hint: 'office space' }
+        { id: 'prop6', url: 'https://picsum.photos/seed/building6/800/600', alt: 'Commercial office space in a business district', hint: 'office space' }
     ],
     agent: {
       name: 'Mr. Enterprise',
       avatarUrl: 'https://i.pravatar.cc/150?u=agent6',
     },
   },
+  {
+    id: '7',
+    title: 'Riverside Apartment in Baridhara',
+    description: 'Enjoy tranquil mornings by the river in this elegant 3-bedroom apartment in Baridhara. Features a wrap-around balcony and premium fittings.',
+    price: 32000000,
+    location: {
+      address: 'Baridhara Diplomatic Zone',
+      city: 'Dhaka',
+      position: { lat: 23.8039, lng: 90.4214 }
+    },
+    type: 'Apartment',
+    status: 'For Sale',
+    specs: {
+      bedrooms: 3,
+      bathrooms: 4,
+      area: 2800,
+    },
+    amenities: ['River View', 'Balcony', 'Gym', '24/7 Security', 'Elevator'],
+    images: [
+      { id: 'prop7', url: 'https://picsum.photos/seed/building7/800/600', alt: 'Riverside apartment building', hint: 'apartment building' }
+    ],
+    agent: {
+      name: 'Mr. Rahim',
+      avatarUrl: 'https://i.pravatar.cc/150?u=agent1',
+    },
+  },
+  {
+    id: '8',
+    title: 'Penthouse with Rooftop Terrace',
+    description: 'Exclusive penthouse in Banani with a private rooftop terrace, offering panoramic views of Dhaka city. The ultimate urban sanctuary.',
+    price: 200000,
+    location: {
+      address: 'Road 11, Banani',
+      city: 'Dhaka',
+      position: { lat: 23.7925, lng: 90.4078 }
+    },
+    type: 'Apartment',
+    status: 'For Rent',
+    specs: {
+      bedrooms: 4,
+      bathrooms: 5,
+      area: 4500,
+    },
+    amenities: ['Rooftop Terrace', 'Jacuzzi', 'City View', 'Smart Home System', 'Parking'],
+    images: [
+      { id: 'prop8', url: 'https://picsum.photos/seed/building8/800/600', alt: 'Luxury penthouse exterior', hint: 'luxury penthouse' }
+    ],
+    agent: {
+      name: 'Mrs. Sonia',
+      avatarUrl: 'https://i.pravatar.cc/150?u=agent2',
+    },
+  }
 ];
