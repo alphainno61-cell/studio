@@ -2,43 +2,35 @@
 
 import Image from 'next/image';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
-import Autoplay from "embla-carousel-autoplay";
 import React from 'react';
 
 const slideImages = [
   {
     id: 'slide1',
-    url: 'https://picsum.photos/seed/hero-home-1/1920/1080',
-    alt: 'Modern real estate property',
-    hint: 'modern estate',
+    url: 'https://picsum.photos/seed/building1/1920/1080',
+    alt: 'Modern apartment building',
+    hint: 'apartment building',
   },
   {
     id: 'slide2',
-    url: 'https://picsum.photos/seed/hero-home-2/1920/1080',
-    alt: 'Luxurious living room',
-    hint: 'luxurious living',
+    url: 'https://picsum.photos/seed/building2/1920/1080',
+    alt: 'Skyscraper in a city',
+    hint: 'city skyscraper',
   },
   {
     id: 'slide3',
-    url: 'https://picsum.photos/seed/hero-home-3/1920/1080',
-    alt: 'Elegant kitchen and dining area',
-    hint: 'elegant kitchen',
+    url: 'https://picsum.photos/seed/building3/1920/1080',
+    alt: 'Suburban office building',
+    hint: 'office building',
   },
 ];
 
 export default function HeroSlider() {
-  const plugin = React.useRef(
-    Autoplay({ delay: 5000, stopOnInteraction: true })
-  );
-
   return (
     <div className="absolute inset-0 w-full h-full">
       <Carousel
         className="w-full h-full"
         opts={{ loop: true }}
-        plugins={[plugin.current]}
-        onMouseEnter={plugin.current.stop}
-        onMouseLeave={plugin.current.reset}
       >
         <CarouselContent>
           {slideImages.map((image, index) => (
