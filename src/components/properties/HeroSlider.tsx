@@ -55,8 +55,8 @@ export default function HeroSlider() {
           ))}
         </CarouselContent>
         <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex gap-4 z-10">
-            <CarouselPrevious className="relative left-0 top-0 translate-y-0 bg-green-500 hover:bg-green-600 text-white border-green-500" />
-            <CarouselNext className="relative right-0 top-0 translate-y-0 bg-green-500 hover:bg-green-600 text-white border-green-500" />
+            <CarouselPrevious className="relative left-0 top-0 translate-y-0" />
+            <CarouselNext className="relative right-0 top-0 translate-y-0" />
         </div>
       </Carousel>
       <div className="absolute inset-0 bg-black/50" />
