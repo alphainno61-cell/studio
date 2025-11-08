@@ -25,7 +25,7 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="font-headline text-3xl md:text-4xl font-semibold">Our Signature Projects</h2>
-            <p className="text-muted-foreground mt-2">Explore a selection of our finest real estate developments.</p>
+            <p className="text-muted-foreground mt-2">Discover the landmark properties that define our commitment to excellence.</p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
