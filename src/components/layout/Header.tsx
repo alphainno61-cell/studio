@@ -2,15 +2,47 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Menu, Home, X, Facebook, Twitter, Instagram, Clock, Phone, Mail } from "lucide-react";
+import { Menu, Home, X, Facebook, Twitter, Instagram, Clock, Phone, Mail, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { cn } from "@/lib/utils";
 
 const NavLink = ({ href, children }: { href: string, children: React.ReactNode }) => (
     <Link href={href} className="transition-colors text-foreground/80 hover:text-foreground font-medium">
         {children}
     </Link>
 );
+
+const NavItem = ({ link, closeMobileMenu }: { link: NavLinkItem, closeMobileMenu: () => void }) => {
+  if (link.subLinks) {
+    return (
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="ghost" className="px-3 py-2 flex items-center gap-1 text-sm font-medium text-foreground/80 hover:text-foreground hover:bg-transparent">
+            {link.label}
+            <ChevronDown className="h-4 w-4" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent>
+          {link.subLinks.map(subLink => (
+            <DropdownMenuItem key={subLink.href} asChild>
+              <Link href={subLink.href}>{subLink.label}</Link>
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    );
+  }
+
+  return <NavLink href={link.href}>{link.label}</NavLink>;
+}
+
 
 function SocialLinks() {
   return (
@@ -28,14 +60,39 @@ function SocialLinks() {
   );
 }
 
+type NavLinkItem = {
+  href: string;
+  label: string;
+  subLinks?: { href: string; label: string }[];
+};
+
 export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  const navLinks = [
+  const navLinks: NavLinkItem[] = [
     { href: "/", label: "Home" },
     { href: "/about", label: "About Us" },
-    { href: "/portfolio", label: "Portfolio" },
-    { href: "/projects", label: "Project" },
+    { 
+      href: "/portfolio", 
+      label: "Portfolio",
+      subLinks: [
+        { href: "/portfolio/commercial", label: "Commercial Building" },
+        { href: "/portfolio/residential", label: "Residential Building" },
+        { href: "/portfolio/hotel", label: "Hotel & Resort" },
+        { href: "/portfolio/interior", label: "Interior Design" },
+        { href: "/portfolio/landscaping", label: "Landscaping" },
+      ]
+    },
+    { 
+      href: "/projects", 
+      label: "Project",
+      subLinks: [
+        { href: "/projects/construction", label: "Construction" },
+        { href: "/projects/developer", label: "Developer" },
+        { href: "/projects/interior-installation", label: "Interior installation" },
+        { href: "/projects/flat-for-sale", label: "Flat for sale" },
+      ]
+    },
     { href: "/articles", label: "Articles" },
     { href: "/contact", label: "Contact Us" },
   ];
@@ -69,14 +126,14 @@ export function Header() {
         </div>
         <header className="w-full border-b border-t bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
           <div className="container flex h-16 items-center">
-            <Link href="/" className="flex items-center gap-2 mr-auto">
+            <Link href="/" className="flex items-center gap-2 mr-4">
               <Home className="h-6 w-6 text-primary" />
               <span className="font-bold text-lg font-headline">Spaceengineering</span>
             </Link>
             
-            <div className="flex items-center gap-2">
-                <nav className="hidden md:flex items-center gap-6 text-sm">
-                  {navLinks.map(link => <NavLink key={link.href} href={link.href}>{link.label}</NavLink>)}
+            <div className="flex items-center gap-2 ml-auto">
+                <nav className="hidden md:flex items-center gap-2 text-sm">
+                  {navLinks.map(link => <NavItem key={link.href} link={link} closeMobileMenu={() => setIsMobileMenuOpen(false)} />)}
                 </nav>
 
                 <div className="hidden md:flex items-center gap-2 ml-4">
