@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Card } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import type { Property } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
@@ -24,12 +24,13 @@ export default function PortfolioCard({ property, className }: PortfolioCardProp
             data-ai-hint={property.images[0].hint}
           />
         </div>
+        <CardContent className="p-4 text-left">
+          <h3 className="font-headline text-lg font-semibold leading-tight truncate group-hover:text-primary transition-colors">
+            {property.title}
+          </h3>
+          <p className="text-sm text-muted-foreground mt-1 truncate">{property.location.city}</p>
+        </CardContent>
       </Card>
-      <div className="p-4 text-center">
-        <h3 className="font-headline text-lg font-semibold leading-tight truncate group-hover:text-primary transition-colors">
-          {property.title}
-        </h3>
-      </div>
     </Link>
   );
 }
