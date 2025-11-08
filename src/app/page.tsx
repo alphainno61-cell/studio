@@ -43,13 +43,13 @@ export default function Home() {
         </div>
       </section>
       
-      <section className="py-16 md:py-24 bg-background">
+      <section className="py-16 md:py-24 bg-primary/5">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="font-headline text-3xl md:text-4xl font-semibold">Portfolio</h2>
             <p className="text-muted-foreground mt-2">A glimpse into our commitment to quality and partnership.</p>
           </div>
-          <div className="grid md:grid-cols-2 gap-12 items-center">
+          <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
             <div className="rounded-lg overflow-hidden">
               <Image 
                 src="https://picsum.photos/seed/poolside/800/600"
@@ -68,12 +68,8 @@ export default function Home() {
               <Button variant="outline" size="lg">Customer Support</Button>
             </div>
           </div>
-        </div>
-      </section>
 
-      <section className="py-16 md:py-24 bg-primary/5">
-        <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
+          <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
             <div className="text-left order-2 md:order-1">
               <h2 className="font-headline text-2xl md:text-3xl font-semibold uppercase tracking-wider mb-4">Land Owners Value Our<br/>High Degree of Commitment</h2>
               <p className="text-muted-foreground mb-6 leading-relaxed">
@@ -88,6 +84,44 @@ export default function Home() {
                 height={600}
                 className="w-full h-auto object-cover"
                 data-ai-hint="modern building"
+              />
+            </div>
+          </div>
+          
+          <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
+            <div className="rounded-lg overflow-hidden">
+              <Image 
+                src="https://picsum.photos/seed/interior/800/600"
+                alt="Modern interior design"
+                width={800}
+                height={600}
+                className="w-full h-auto object-cover"
+                data-ai-hint="modern interior"
+              />
+            </div>
+            <div className="text-left">
+              <h2 className="font-headline text-2xl md:text-3xl font-semibold uppercase tracking-wider mb-4">Innovative Design &<br/>Superior Craftsmanship</h2>
+              <p className="text-muted-foreground mb-6 leading-relaxed">
+                We take pride in our architectural innovation and the quality of our construction. Each project is a testament to our dedication to creating spaces that are not only beautiful but also functional and enduring.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="text-left order-2 md:order-1">
+              <h2 className="font-headline text-2xl md:text-3xl font-semibold uppercase tracking-wider mb-4">A Commitment to<br/>Sustainable Communities</h2>
+              <p className="text-muted-foreground mb-6 leading-relaxed">
+                Our vision extends beyond construction. We aim to build sustainable communities with green spaces, eco-friendly materials, and energy-efficient designs, ensuring a better future for generations to come.
+              </p>
+            </div>
+            <div className="rounded-lg overflow-hidden order-1 md:order-2">
+              <Image 
+                src="https://picsum.photos/seed/community/800/600"
+                alt="Green community space"
+                width={800}
+                height={600}
+                className="w-full h-auto object-cover"
+                data-ai-hint="green community"
               />
             </div>
           </div>
