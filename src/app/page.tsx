@@ -9,6 +9,7 @@ import Image from "next/image";
 
 export default function Home() {
   const featuredProperties = properties.slice(0, 8);
+  const portfolioProperties = properties.slice(0, 8);
 
   return (
     <>
@@ -39,6 +40,21 @@ export default function Home() {
 
           <div className="text-center mt-16">
             <Button size="lg">Explore More Projects</Button>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 md:py-24 bg-primary/5">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="font-headline text-3xl md:text-4xl font-semibold">Our Portfolio</h2>
+            <p className="text-muted-foreground mt-2">A selection of our finest properties and developments.</p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {portfolioProperties.map((property) => (
+              <ProjectCard key={property.id} property={property} />
+            ))}
           </div>
         </div>
       </section>
