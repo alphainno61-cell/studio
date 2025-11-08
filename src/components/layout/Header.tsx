@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { Menu, Home, User, X, Facebook, Twitter, Instagram, Clock } from "lucide-react";
+import { Menu, Home, User, X, Facebook, Twitter, Instagram, Clock, Phone, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
@@ -43,13 +43,25 @@ export function Header() {
     <div className="sticky top-0 z-50 w-full">
       <div className="bg-primary/10 text-xs text-foreground/80">
         <div className="container flex h-10 items-center justify-between">
-            <div className="hidden md:flex items-center gap-2">
-                <Clock className="h-4 w-4" />
-                <span>Office Time: Sun - Thu, 10AM - 6PM</span>
+            <div className="hidden md:flex items-center gap-4">
+                <a href="tel:+8801234567890" className="flex items-center gap-2 hover:text-primary">
+                    <Phone className="h-4 w-4" />
+                    <span>+8801234567890</span>
+                </a>
+                <a href="mailto:info@spaceengineering.com" className="flex items-center gap-2 hover:text-primary">
+                    <Mail className="h-4 w-4" />
+                    <span>info@spaceengineering.com</span>
+                </a>
             </div>
             <div className="flex items-center gap-4">
-               <span>Follow Us:</span>
+                <div className="hidden md:flex items-center gap-2">
+                    <Clock className="h-4 w-4" />
+                    <span>Office Time: Sun - Thu, 10AM - 6PM</span>
+                </div>
+               <div className="flex items-center gap-2">
+                <span>Follow Us:</span>
                 <SocialLinks />
+               </div>
             </div>
         </div>
       </div>
@@ -70,7 +82,7 @@ export function Header() {
                       <Link href="/login">Login</Link>
                   </Button>
                   <Button asChild>
-                      <Link href="/signup">Sign Up</Link>
+                      <Link href="/signup">Sign Up</Button>
                   </Button>
                   <Button variant="secondary" size="icon" asChild>
                       <Link href="/dashboard">
