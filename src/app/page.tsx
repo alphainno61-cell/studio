@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import HeroSlider from "@/components/properties/HeroSlider";
 import Link from "next/link";
 import Image from "next/image";
+import PortfolioCard from "@/components/properties/PortfolioCard";
 
 export default function Home() {
   const featuredProperties = properties.slice(0, 8);
@@ -73,7 +74,12 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {portfolioProperties.map((property) => (
-              <ProjectCard key={property.id} property={property} />
+              <PortfolioCard key={property.id} property={property} />
+            ))}
+          </div>
+           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mt-8">
+            {portfolioProperties.map((property) => (
+              <PortfolioCard key={property.id} property={property} />
             ))}
           </div>
           <div className="text-center mt-16">
