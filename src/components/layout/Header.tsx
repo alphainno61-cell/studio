@@ -80,6 +80,9 @@ export function Header() {
                 </nav>
 
                 <div className="hidden md:flex items-center gap-2 ml-4">
+                    <Button asChild>
+                        <Link href="/booking">Booking Now</Link>
+                    </Button>
                     <Button variant="ghost" asChild>
                         <Link href="/login">Login</Link>
                     </Button>
@@ -108,11 +111,11 @@ export function Header() {
                             ))}
                         </nav>
                         <div className="mt-auto border-t pt-6 flex flex-col gap-2">
+                            <Button asChild>
+                                <Link href="/booking" onClick={() => setIsMobileMenuOpen(false)}>Booking Now</Link>
+                            </Button>
                             <Button variant="outline" asChild>
                                 <Link href="/login" onClick={() => setIsMobileMenuOpen(false)}>Login</Link>
-                            </Button>
-                            <Button variant="secondary" asChild>
-                                <Link href="/dashboard" onClick={() => setIsMobileMenuOpen(false)}>My Dashboard</Link>
                             </Button>
                         </div>
                     </div>
