@@ -43,19 +43,6 @@ export default function HeroSlider() {
 
   return (
     <div className="absolute inset-0 w-full h-full">
-        {!showSlider && (
-            <div className="w-full h-full">
-            <video
-                className="w-full h-full object-cover"
-                src={defaultVideo}
-                autoPlay
-                loop
-                muted
-                playsInline
-            />
-            <div className="absolute inset-0 bg-black/50" />
-            </div>
-        )}
         <Carousel
             className="w-full h-full"
             opts={{
@@ -63,6 +50,20 @@ export default function HeroSlider() {
             }}
             setApi={setApi}
             >
+            {!showSlider && (
+                <div className="w-full h-full">
+                <video
+                    className="w-full h-full object-cover"
+                    src={defaultVideo}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                />
+                <div className="absolute inset-0 bg-black/50" />
+                </div>
+            )}
+            
             {showSlider && (
                 <CarouselContent>
                     {sliderImages.map((image) => (
@@ -75,13 +76,12 @@ export default function HeroSlider() {
                                     className="object-cover"
                                     data-ai-hint={image.hint}
                                 />
+                                <div className="absolute inset-0 bg-black/50" />
                             </div>
                         </CarouselItem>
                     ))}
                 </CarouselContent>
             )}
-            
-            {showSlider && <div className="absolute inset-0 bg-black/50" />}
 
             <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex gap-4">
                 <CarouselPrevious 
