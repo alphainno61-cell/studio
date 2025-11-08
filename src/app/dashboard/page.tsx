@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { properties, Property } from "@/lib/data";
 import PropertyCard from "@/components/properties/PropertyCard";
 import { getRecommendedProperties } from "@/ai/flows/recommendations";
@@ -47,7 +47,7 @@ function RecommendationsTab() {
                     <Skeleton className="h-6 w-3/4" />
                     <Skeleton className="h-4 w-1/2" />
                 </CardHeader>
-                <CardContent className="space-y-2">
+                <CardContent className="space-y-2 p-6 pt-0">
                     <Skeleton className="h-4 w-full" />
                     <Skeleton className="h-4 w-5/6" />
                 </CardContent>
