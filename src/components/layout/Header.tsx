@@ -12,6 +12,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
+import { Logo } from "@/components/icons/Logo";
 
 const NavLink = ({ href, children }: { href: string, children: React.ReactNode }) => (
     <Link href={href} className="transition-colors text-foreground/80 hover:text-foreground font-medium">
@@ -127,7 +128,7 @@ export function Header() {
         <header className="w-full border-b border-t bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
           <div className="container flex h-16 items-center">
             <Link href="/" className="flex items-center gap-2 mr-4">
-              <Home className="h-6 w-6 text-primary" />
+              <Logo className="h-8 w-8 text-primary" />
               <span className="font-bold text-lg font-headline">Spaceengineering</span>
             </Link>
             
@@ -153,7 +154,7 @@ export function Header() {
                     <div className="flex flex-col h-full">
                         <div className="flex items-center justify-between pb-4 border-b">
                             <Link href="/" className="flex items-center gap-2" onClick={() => setIsMobileMenuOpen(false)}>
-                                <Home className="h-6 w-6 text-primary" />
+                                <Logo className="h-8 w-8 text-primary" />
                                 <span className="font-bold text-lg font-headline">Spaceengineering</span>
                             </Link>
                         </div>

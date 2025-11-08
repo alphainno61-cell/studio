@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Home, Twitter, Facebook, Instagram } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Logo } from '../icons/Logo';
 
 function SocialLinks() {
   return (
@@ -25,7 +26,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="flex flex-col">
             <Link href="/" className="flex items-center gap-2 mb-4">
-              <Home className="h-6 w-6 text-primary" />
+              <Logo className="h-8 w-8 text-primary" />
               <span className="font-bold text-lg font-headline">Spaceengineering</span>
             </Link>
             <p className="text-muted-foreground text-sm">
