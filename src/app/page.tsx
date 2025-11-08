@@ -8,7 +8,8 @@ import Link from "next/link";
 import Image from "next/image";
 
 export default function Home() {
-  const featuredProperties = properties.slice(0, 8);
+  const featuredProperties = properties.slice(0, 4);
+  const portfolioProperties = properties.slice(4, 8);
 
   return (
     <>
@@ -37,9 +38,6 @@ export default function Home() {
             ))}
           </div>
 
-          <div className="text-center mt-16">
-            <Button size="lg">Explore More Projects</Button>
-          </div>
         </div>
       </section>
 
@@ -73,81 +71,13 @@ export default function Home() {
             <h2 className="font-headline text-3xl md:text-4xl font-semibold">Portfolio</h2>
             <p className="text-muted-foreground mt-2">A glimpse into our commitment to quality and partnership.</p>
           </div>
-          <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
-            <div className="rounded-lg overflow-hidden">
-              <Image 
-                src="https://picsum.photos/seed/poolside/500/350"
-                alt="Luxury poolside"
-                width={500}
-                height={350}
-                className="w-full h-auto object-cover"
-                data-ai-hint="luxury poolside"
-              />
-            </div>
-            <div className="text-left">
-              <h3 className="font-headline text-xl md:text-2xl font-semibold uppercase tracking-wider mb-4">Develop Lifelong Partnerships<br/>With The Spaceengineering Team</h3>
-              <p className="text-muted-foreground mb-6 leading-relaxed text-sm">
-                Till date, over 5,000 families have chosen our properties. The sale is the beginning of a lifelong partnership between Spaceengineering and its apartment owners. Our apartment owners get lifelong after-sales service, free of cost.
-              </p>
-              <Button variant="outline">Customer Support</Button>
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {portfolioProperties.map((property) => (
+              <ProjectCard key={property.id} property={property} />
+            ))}
           </div>
-
-          <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
-            <div className="text-left order-2 md:order-1">
-              <h3 className="font-headline text-xl md:text-2xl font-semibold uppercase tracking-wider mb-4">Land Owners Value Our<br/>High Degree of Commitment</h3>
-              <p className="text-muted-foreground mb-6 leading-relaxed text-sm">
-                Our landowners and apartment buyers have always received their projects on time. So they feel confident in referring us to their friends and relatives. Many of our projects were brought to us by our satisfied clients.
-              </p>
-            </div>
-            <div className="rounded-lg overflow-hidden order-1 md:order-2">
-              <Image 
-                src="https://picsum.photos/seed/greenbuilding/500/350"
-                alt="Modern building with greenery"
-                width={500}
-                height={350}
-                className="w-full h-auto object-cover"
-                data-ai-hint="modern building"
-              />
-            </div>
-          </div>
-          
-          <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
-            <div className="rounded-lg overflow-hidden">
-              <Image 
-                src="https://picsum.photos/seed/interior/500/350"
-                alt="Modern interior design"
-                width={500}
-                height={350}
-                className="w-full h-auto object-cover"
-                data-ai-hint="modern interior"
-              />
-            </div>
-            <div className="text-left">
-              <h3 className="font-headline text-xl md:text-2xl font-semibold uppercase tracking-wider mb-4">Innovative Design &<br/>Superior Craftsmanship</h3>
-              <p className="text-muted-foreground mb-6 leading-relaxed text-sm">
-                We take pride in our architectural innovation and the quality of our construction. Each project is a testament to our dedication to creating spaces that are not only beautiful but also functional and enduring.
-              </p>
-            </div>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="text-left order-2 md:order-1">
-              <h3 className="font-headline text-xl md:text-2xl font-semibold uppercase tracking-wider mb-4">A Commitment to<br/>Sustainable Communities</h3>
-              <p className="text-muted-foreground mb-6 leading-relaxed text-sm">
-                Our vision extends beyond construction. We aim to build sustainable communities with green spaces, eco-friendly materials, and energy-efficient designs, ensuring a better future for generations to come.
-              </p>
-            </div>
-            <div className="rounded-lg overflow-hidden order-1 md:order-2">
-              <Image 
-                src="https://picsum.photos/seed/community/500/350"
-                alt="Green community space"
-                width={500}
-                height={350}
-                className="w-full h-auto object-cover"
-                data-ai-hint="green community"
-              />
-            </div>
+          <div className="text-center mt-16">
+            <Button size="lg">Explore More Projects</Button>
           </div>
         </div>
       </section>
