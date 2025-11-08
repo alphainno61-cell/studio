@@ -45,6 +45,10 @@ export default function Home() {
       
       <section className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="font-headline text-3xl md:text-4xl font-semibold">Portfolio</h2>
+            <p className="text-muted-foreground mt-2">A glimpse into our commitment to quality and partnership.</p>
+          </div>
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div className="rounded-lg overflow-hidden">
               <Image 
