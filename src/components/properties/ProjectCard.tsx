@@ -25,7 +25,7 @@ export default function ProjectCard({ property, className }: ProjectCardProps) {
             data-ai-hint={property.images[0].hint}
           />
         </div>
-        <CardContent className="p-4 text-center">
+        <CardContent className="p-4 text-left">
           <h3 className="font-headline text-lg font-semibold leading-tight truncate group-hover:text-primary transition-colors">
             {property.title}
           </h3>
