@@ -77,7 +77,7 @@ export default function Home() {
             ))}
           </div>
           <div className="text-center mt-16">
-            <Button size="lg">Explore More Projects</Button>
+            <Button size="lg">Explore More Portfolio</Button>
           </div>
         </div>
       </section>
