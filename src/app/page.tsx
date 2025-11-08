@@ -4,6 +4,8 @@ import { properties } from "@/lib/data";
 import ProjectCard from "@/components/properties/ProjectCard";
 import { Button } from "@/components/ui/button";
 import HeroSlider from "@/components/properties/HeroSlider";
+import Link from "next/link";
+import Image from "next/image";
 
 export default function Home() {
   const featuredProperties = properties.slice(0, 8);
@@ -38,6 +40,30 @@ export default function Home() {
           <div className="text-center mt-16">
             <Button size="lg">Explore More Projects</Button>
           </div>
+        </div>
+      </section>
+
+      <section className="relative py-20 md:py-32 bg-primary/10">
+        <div className="absolute inset-0">
+            <Image 
+                src="https://picsum.photos/seed/citybg/1920/400" 
+                alt="City background" 
+                fill 
+                className="object-cover"
+                data-ai-hint="city background"
+            />
+            <div className="absolute inset-0 bg-black/60"></div>
+        </div>
+        <div className="relative container mx-auto px-4 text-center text-white">
+          <h2 className="font-headline text-3xl md:text-4xl font-bold">
+            Let's Find Your Next Property
+          </h2>
+          <p className="mt-4 mb-8 text-lg max-w-2xl mx-auto text-white/90">
+            Our expert agents are here to guide you through every step of the process, from searching to signing.
+          </p>
+          <Button size="lg" asChild>
+            <Link href="/contact">Get in Touch</Link>
+          </Button>
         </div>
       </section>
     </>
