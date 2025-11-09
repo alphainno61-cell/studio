@@ -1,8 +1,10 @@
+
 import type { Metadata } from "next";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { Toaster } from "@/components/ui/toaster";
 import { HeaderVisibility } from "@/components/layout/HeaderVisibility";
+import { FooterVisibility } from "@/components/layout/FooterVisibility";
 
 export const metadata: Metadata = {
   title: "CityScape BD - Your Next Home Awaits",
@@ -29,6 +31,7 @@ export default function RootLayout({
         <div className="relative flex min-h-screen flex-col">
           <HeaderVisibility />
           <main className="flex-1">{children}</main>
+          <FooterVisibility />
         </div>
         <Toaster />
       </body>
