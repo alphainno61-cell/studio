@@ -132,31 +132,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Meet The Team Section */}
-      <section className="py-16 md:py-24 bg-primary/5">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="font-headline text-3xl md:text-4xl font-bold">Meet Our Experts</h2>
-            <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">The talented individuals driving Space Engineering forward.</p>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {teamMembers.map((member, index) => (
-              <Card key={index} className="text-center overflow-hidden border-0 shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1">
-                <div className="p-6">
-                  <Avatar className="w-24 h-24 mx-auto mb-4 border-4 border-primary/20">
-                    <AvatarImage src={member.avatar} alt={member.name} />
-                    <AvatarFallback>{member.name.charAt(0)}</AvatarFallback>
-                  </Avatar>
-                  <h3 className="font-headline text-lg font-semibold">{member.name}</h3>
-                  <p className="text-primary font-medium text-sm">{member.role}</p>
-                  <p className="text-muted-foreground text-sm mt-2">{member.description}</p>
-                </div>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* CTA Section */}
       <section className="py-20 text-center">
         <div className="container mx-auto px-4">
