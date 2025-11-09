@@ -248,7 +248,7 @@ export default function PropertyDetailPage() {
       </section>
 
       <Dialog open={!!selectedImage} onOpenChange={() => setSelectedImage(null)}>
-        <DialogContent className="max-w-4xl max-h-[90vh] p-0 bg-transparent border-0 flex flex-col items-center justify-center">
+        <DialogContent className="max-w-5xl max-h-[90vh] p-0 bg-transparent border-0 flex flex-col items-center justify-center">
           {selectedImage && (
             <div className="relative">
               <Image
