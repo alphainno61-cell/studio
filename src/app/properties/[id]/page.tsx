@@ -59,16 +59,15 @@ export default async function PropertyDetailPage({ params }: { params: { id: str
                 />
             </div>
             <div>
-                <h2 className="font-headline text-3xl font-bold">{property.title}</h2>
-                <p className="mt-4 text-muted-foreground">A stunning and spacious 3-bedroom apartment located in the heart of Gulshan. Enjoy modern amenities, a beautiful city view, and a serene environment. Perfect for families looking for comfort and luxury.</p>
-
-                <div className="mt-6 flex gap-4 text-center">
+                <div className="flex gap-4 text-center mb-6">
                   <div className="bg-muted p-4 rounded-full">
                     <div className="bg-muted-foreground/10 h-16 w-16 rounded-full flex items-center justify-center mx-auto">
                       <Home className="w-8 h-8 text-primary" strokeWidth={1.5} />
                     </div>
                   </div>
                 </div>
+                <h2 className="font-headline text-3xl font-bold">{property.title}</h2>
+                <p className="mt-4 text-muted-foreground">A stunning and spacious 3-bedroom apartment located in the heart of Gulshan. Enjoy modern amenities, a beautiful city view, and a serene environment. Perfect for families looking for comfort and luxury.</p>
 
                 <Button asChild size="lg" className="mt-6">
                     <Link href="/booking">Book Now</Link>
