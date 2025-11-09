@@ -15,9 +15,6 @@ export default function Footer() {
             <Link href="/" className="mb-4 inline-block">
               <Logo className="h-10" />
             </Link>
-            <p className="text-sm text-muted-foreground mt-2">
-              &copy; {new Date().getFullYear()} All rights reserved.
-            </p>
             <h3 className="font-headline text-lg font-semibold mt-6 mb-2">Space Engineering.</h3>
             <p className="text-sm text-muted-foreground">
               Space Engineering is a Bangladeshi real estate company that focuses on development, design, and construction. The company works on creating residential and commercial spaces with careful planning and quality construction.
@@ -89,7 +86,11 @@ export default function Footer() {
           <div className="md:col-span-3">
           </div>
         </div>
-
+        <div className="border-t mt-8 pt-8 text-center">
+            <p className="text-sm text-muted-foreground">
+              &copy; {new Date().getFullYear()} All rights reserved.
+            </p>
+        </div>
       </div>
     </footer>
   );
