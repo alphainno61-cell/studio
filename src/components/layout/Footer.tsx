@@ -95,7 +95,7 @@ export default function Footer() {
         </div>
         <div className="border-t mt-8 pt-8 text-center">
             <p className="text-sm text-muted-foreground">
-              &copy; {new Date().getFullYear()} All rights reserved.
+              &copy; {new Date().getFullYear()} Space Engineering. All rights reserved. | Designed & Developed by <a href="#" target="_blank" rel="noopener noreferrer" className="hover:text-primary">Alphainno</a>
             </p>
         </div>
       </div>
