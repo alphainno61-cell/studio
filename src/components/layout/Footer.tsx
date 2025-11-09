@@ -25,8 +25,8 @@ export default function Footer() {
               </div>
           </div>
 
-          {/* Services Section */}
-          <div className="md:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-8">
+          {/* Services & Contact Section */}
+          <div className="md:col-span-9 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
             <div>
               <h3 className="font-headline text-lg font-semibold mb-4">SERVICES</h3>
               <div className='text-sm space-y-2 text-muted-foreground'>
@@ -74,10 +74,10 @@ export default function Footer() {
                 </ul>
               </div>
             </div>
-          </div>
-         
-          {/* Contact Info */}
-          <div className="md:col-span-3">
+             <div>
+               <h3 className="font-headline text-lg font-semibold mb-4">CONTACT</h3>
+               {/* Contact content will go here */}
+            </div>
           </div>
         </div>
         <div className="border-t mt-8 pt-8 text-center">
