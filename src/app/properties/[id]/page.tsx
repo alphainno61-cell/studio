@@ -6,10 +6,8 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { BedDouble, Bath, Maximize, CheckCircle, Mail, Phone, MessageSquare, Building, AreaChart, Layers, Warehouse, Car, Trees, MapPin } from 'lucide-react';
+import { BedDouble, Bath, Building, AreaChart, Layers, Car, Trees, MapPin, CheckCircle, Mail } from 'lucide-react';
 import { PropertyMap } from '@/components/properties/PropertyMap';
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 import { Separator } from '@/components/ui/separator';
 
 async function getProperty(id: string): Promise<Property | undefined> {
@@ -65,7 +63,7 @@ export default async function PropertyDetailPage({ params }: { params: { id: str
                 <h2 className="font-headline text-3xl font-bold mb-4">Gallery</h2>
                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {otherImages.map(image => (
-                    <div key={image.id} className="aspect-w-16 aspect-h-9 overflow-hidden rounded-lg">
+                    <div key={image.id} className="relative aspect-video overflow-hidden rounded-lg">
                       <Image
                         src={image.url}
                         alt={image.alt}
@@ -169,5 +167,3 @@ export default async function PropertyDetailPage({ params }: { params: { id: str
     </div>
   );
 }
-
-    
