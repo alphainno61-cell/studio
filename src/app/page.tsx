@@ -5,6 +5,7 @@ import SearchFilters from "@/components/properties/SearchFilters";
 import Link from "next/link";
 import ProjectCard from "@/components/properties/ProjectCard";
 import PortfolioCard from "@/components/properties/PortfolioCard";
+import { QrCode } from "lucide-react";
 
 export default function Home() {
   const featuredProperties = properties.slice(0, 8);
@@ -47,8 +48,30 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Portfolio Section */}
+      {/* Booking Banner Section */}
       <section className="py-16 md:py-24 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="bg-card rounded-lg shadow-lg p-8 md:p-12 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+            <div className="flex flex-col items-center justify-center text-center">
+              <QrCode className="w-48 h-48 text-primary mb-4" />
+              <h3 className="font-headline text-xl font-semibold">Scan to Book</h3>
+              <p className="text-muted-foreground mt-2">Use your phone to scan the QR code and instantly book a viewing or consultation.</p>
+            </div>
+            <div className="text-center md:text-left">
+              <h2 className="font-headline text-3xl md:text-4xl font-bold">Ready to Find Your Space?</h2>
+              <p className="text-muted-foreground mt-4 max-w-lg mx-auto md:mx-0">Schedule a consultation with one of our expert agents to discuss your real estate needs, or book a viewing for a property you're interested in.</p>
+              <div className="mt-6">
+                <Button size="lg" asChild>
+                  <Link href="/booking">Book Now</Link>
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Portfolio Section */}
+      <section className="py-16 md:py-24 bg-primary/5">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="font-headline text-3xl md:text-4xl font-bold">Our Portfolio</h2>
@@ -68,7 +91,7 @@ export default function Home() {
       </section>
 
       {/* Our Services Section */}
-      <section className="py-16 md:py-24 bg-primary/5">
+      <section className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="font-headline text-3xl md:text-4xl font-bold">Our Services</h2>
@@ -92,7 +115,7 @@ export default function Home() {
       </section>
 
       {/* Recent Projects Section */}
-       <section className="py-16 md:py-24 bg-background">
+       <section className="py-16 md:py-24 bg-primary/5">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="font-headline text-3xl md:text-4xl font-bold">Our Recent Projects</h2>
