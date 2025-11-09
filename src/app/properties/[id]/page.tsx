@@ -6,15 +6,22 @@ import { notFound, useParams } from 'next/navigation';
 import { properties, Property } from '@/lib/data';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Dialog, DialogContent, DialogClose } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogClose, DialogDescription } from '@/components/ui/dialog';
 import { Layers, Home, CheckCircle, MapPin, X } from 'lucide-react';
 import Link from 'next/link';
+
+type GalleryImage = {
+    id: string;
+    url: string;
+    alt: string;
+    hint: string;
+};
 
 export default function PropertyDetailPage() {
   const params = useParams();
   const [property, setProperty] = useState<Property | null>(null);
   const [loading, setLoading] = useState(true);
-  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const [selectedImage, setSelectedImage] = useState<GalleryImage | null>(null);
 
   useEffect(() => {
     const fetchProperty = () => {
@@ -216,7 +223,7 @@ export default function PropertyDetailPage() {
               <div 
                 key={`${image.id}-${index}`} 
                 className="relative aspect-video w-full rounded-lg overflow-hidden shadow-lg group cursor-pointer"
-                onClick={() => setSelectedImage(image.url)}
+                onClick={() => setSelectedImage(image)}
               >
                 <Image
                   src={image.url}
@@ -236,15 +243,15 @@ export default function PropertyDetailPage() {
       </section>
 
       <Dialog open={!!selectedImage} onOpenChange={() => setSelectedImage(null)}>
-        <DialogContent className="max-w-4xl max-h-[90vh] p-0 bg-transparent border-0">
+        <DialogContent className="max-w-4xl max-h-[90vh] p-0 bg-transparent border-0 flex flex-col items-center justify-center">
           {selectedImage && (
-            <div className="relative w-full h-full">
+            <div className="relative">
               <Image
-                src={selectedImage}
-                alt="Enlarged gallery view"
+                src={selectedImage.url}
+                alt={selectedImage.alt}
                 width={1920}
                 height={1080}
-                className="w-full h-auto object-contain max-h-[90vh] rounded-lg"
+                className="w-full h-auto object-contain max-h-[80vh] rounded-lg"
               />
                <DialogClose asChild>
                 <Button
@@ -258,8 +265,12 @@ export default function PropertyDetailPage() {
               </DialogClose>
             </div>
           )}
+           {selectedImage && (
+            <DialogDescription className="mt-2 text-center text-white bg-black/50 rounded-md px-2 py-1">
+              {selectedImage.alt}
+            </DialogDescription>
+          )}
         </DialogContent>
       </Dialog>
     </div>
   );
-}
