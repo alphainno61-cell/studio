@@ -81,7 +81,6 @@ export default function Footer() {
                   <div className="flex items-start gap-3">
                     <Phone className="w-4 h-4 mt-1 shrink-0 text-primary" />
                     <div>
-                      <a href="tel:+8801521248366" className="hover:text-primary">+8801521248366</a><br />
                       <a href="tel:+8801716955035" className="hover:text-primary">+8801716955035</a>
                     </div>
                   </div>
