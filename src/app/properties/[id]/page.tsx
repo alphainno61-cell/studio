@@ -23,7 +23,13 @@ export default async function PropertyDetailPage({ params }: { params: { id:stri
     notFound();
   }
 
-  const otherImages = property.images.slice(1);
+  const galleryImages = [
+    ...property.images.slice(1),
+    ...property.images.slice(1),
+    ...property.images.slice(1),
+    ...property.images.slice(1),
+    ...property.images.slice(1),
+  ].slice(0, 9);
 
   return (
     <div className="bg-background">
@@ -189,8 +195,8 @@ export default async function PropertyDetailPage({ params }: { params: { id:stri
         <div className="container mx-auto px-4">
           <h2 className="font-headline text-3xl font-bold text-center mb-8">Gallery</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-            {otherImages.map(image => (
-              <div key={image.id} className="relative aspect-video w-full rounded-lg overflow-hidden shadow-lg group">
+            {galleryImages.map((image, index) => (
+              <div key={`${image.id}-${index}`} className="relative aspect-video w-full rounded-lg overflow-hidden shadow-lg group">
                 <Image
                   src={image.url}
                   alt={image.alt}
@@ -201,7 +207,7 @@ export default async function PropertyDetailPage({ params }: { params: { id:stri
                 <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity" />
               </div>
             ))}
-            {otherImages.length === 0 && (
+            {galleryImages.length === 0 && (
                 <p className='text-center col-span-full'>No additional images available.</p>
             )}
           </div>
