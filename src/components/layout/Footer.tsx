@@ -11,7 +11,7 @@ export default function Footer() {
       <div className="container mx-auto px-4 py-12 md:py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
           {/* About Section */}
-          <div className="md:col-span-4">
+          <div className="md:col-span-3">
             <Link href="/" className="mb-4 inline-block">
               <Logo className="h-10" />
             </Link>
@@ -35,7 +35,7 @@ export default function Footer() {
           </div>
 
           {/* Services Section */}
-          <div className="md:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-8">
+          <div className="md:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-8">
             <div>
               <h3 className="font-headline text-lg font-semibold mb-4">SERVICE:</h3>
               <div className='text-sm space-y-2 text-muted-foreground'>
@@ -66,6 +66,15 @@ export default function Footer() {
                   <li>Construction</li>
                   <li>Rooftop water and heat proofing</li>
                   <li>Site Supervission</li>
+                </ul>
+              </div>
+            </div>
+            <div>
+               <div className='text-sm space-y-2 text-muted-foreground sm:pt-11'>
+                <p className='font-semibold text-card-foreground'>Portfolio</p>
+                 <ul className='space-y-1 pl-2'>
+                  <li><Link href="/projects" className='hover:text-primary'>Projects</Link></li>
+                  <li><Link href="/portfolio" className='hover:text-primary'>Sold Projects</Link></li>
                 </ul>
               </div>
             </div>
