@@ -62,7 +62,7 @@ export default function Header() {
                 <DropdownMenu key={link.href}>
                   <DropdownMenuTrigger asChild>
                     <Button variant="ghost" className={cn(
-                      'transition-colors hover:text-foreground/80 flex items-center gap-1',
+                      'transition-colors hover:bg-transparent hover:text-foreground/80 flex items-center gap-1',
                       pathname.startsWith(link.href) ? 'text-foreground' : 'text-foreground/60'
                     )}>
                       {link.label}
