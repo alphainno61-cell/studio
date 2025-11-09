@@ -6,33 +6,6 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Award, Building, Heart, Target, Users } from 'lucide-react';
 
-const teamMembers = [
-  {
-    name: 'John Doe',
-    role: 'CEO & Founder',
-    avatar: 'https://i.pravatar.cc/150?u=john-doe',
-    description: 'Visionary leader with 20+ years in real estate, driving the company towards new horizons.',
-  },
-  {
-    name: 'Jane Smith',
-    role: 'Head of Architecture',
-    avatar: 'https://i.pravatar.cc/150?u=jane-smith',
-    description: 'Award-winning architect known for innovative and sustainable designs that inspire.',
-  },
-  {
-    name: 'Mike Johnson',
-    role: 'Lead Engineer',
-    avatar: 'https://i.pravatar.cc/150?u=mike-johnson',
-    description: 'Expert in structural engineering, ensuring every project is built to last with utmost quality.',
-  },
-  {
-    name: 'Emily Davis',
-    role: 'Client Relations Manager',
-    avatar: 'https://i.pravatar.cc/150?u=emily-davis',
-    description: 'Dedicated to providing exceptional service and building lasting relationships with our clients.',
-  },
-];
-
 const values = [
   {
     icon: <Award className="h-10 w-10 text-primary" />,
@@ -133,7 +106,7 @@ export default function AboutPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 text-center">
+      <section className="py-20 text-center bg-primary/5">
         <div className="container mx-auto px-4">
           <h2 className="font-headline text-3xl md:text-4xl font-bold">Ready to Start Your Journey?</h2>
           <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
