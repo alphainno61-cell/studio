@@ -51,7 +51,7 @@ export default function Home() {
       <section className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
           <div className="bg-card rounded-lg shadow-lg p-8 md:p-12 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-            <div className="flex flex-col items-center justify-center text-center md:text-left md:items-start">
+            <div className="flex flex-col items-center justify-center text-center">
               <QrCode className="w-48 h-48 text-primary mb-4" />
               <h3 className="font-headline text-xl font-semibold">Join Now</h3>
               <p className="text-muted-foreground mt-2">Scan the QR code to join our official Facebook page and stay updated with our latest projects and offers.</p>
