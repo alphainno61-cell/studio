@@ -11,10 +11,11 @@ import { Logo } from '../icons/Logo';
 
 const navLinks = [
   { href: '/', label: 'Home' },
-  { href: '/projects', label: 'Properties' },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
-  { href: '/dashboard', label: 'Dashboard' },
+  { href: '/about', label: 'About Us' },
+  { href: '/portfolio', label: 'Portfolio' },
+  { href: '/projects', label: 'Projects' },
+  { href: '/articles', label: 'Articles' },
+  { href: '/contact', label: 'Contact Us' },
 ];
 
 export default function Header() {
