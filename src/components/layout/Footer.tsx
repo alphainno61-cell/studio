@@ -47,12 +47,6 @@ export default function Footer() {
                   <li>&gt;&gt; Plumbing design</li>
                   <li>&gt;&gt; Interior Design</li>
                 </ul>
-                <p className='font-semibold text-card-foreground pt-2'>Plan -</p>
-                 <ul className='space-y-1 pl-2'>
-                  <li>&gt;&gt; Rajuk Plan Pass</li>
-                  <li>&gt;&gt; Municipality Plan Pass</li>
-                  <li>&gt;&gt; Cantonment board Plan Pass</li>
-                </ul>
                 <p className='font-semibold text-card-foreground pt-2'>Building Construction-</p>
                  <ul className='space-y-1 pl-2'>
                   <li>&gt;&gt; Stamatimating</li>
@@ -66,13 +60,12 @@ export default function Footer() {
               </div>
             </div>
              <div>
-              <h3 className="font-headline text-lg font-semibold mb-4">Projects</h3>
-              <ul className="space-y-2 text-sm">
-                <li><Link href="#" className="text-muted-foreground hover:text-primary transition-colors">Construction</Link></li>
-                <li><Link href="#" className="text-muted-foreground hover:text-primary transition-colors">Developer</Link></li>
-                <li><Link href="#" className="text-muted-foreground hover:text-primary transition-colors">Interior installation</Link></li>
-                <li><Link href="#" className="text-muted-foreground hover:text-primary transition-colors">Flat for sale</Link></li>
-              </ul>
+                <h3 className="font-headline text-lg font-semibold mb-4">Plan</h3>
+                <ul className='space-y-1 pl-2 text-sm text-muted-foreground'>
+                  <li>&gt;&gt; Rajuk Plan Pass</li>
+                  <li>&gt;&gt; Municipality Plan Pass</li>
+                  <li>&gt;&gt; Cantonment board Plan Pass</li>
+                </ul>
             </div>
           </div>
          
