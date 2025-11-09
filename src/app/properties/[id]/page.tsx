@@ -127,6 +127,39 @@ export default async function PropertyDetailPage({ params }: { params: { id:stri
                 </Button>
             </div>
         </div>
+
+        {/* Project Information Section */}
+        <section>
+          <h2 className="font-headline text-3xl font-bold text-center mb-8">Project Information</h2>
+          <Card className="shadow-lg">
+            <CardContent className="p-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div className="space-y-4">
+                <h3 className="font-headline text-xl font-semibold">Details</h3>
+                <ul className="space-y-2 text-muted-foreground">
+                  <li className="flex items-center gap-3"><Layers className="h-5 w-5 text-primary" /><span>Status: {property.status}</span></li>
+                  <li className="flex items-center gap-3"><Building className="h-5 w-5 text-primary" /><span>Type: {property.type}</span></li>
+                </ul>
+              </div>
+              <div className="space-y-4">
+                <h3 className="font-headline text-xl font-semibold">Specifications</h3>
+                <ul className="space-y-2 text-muted-foreground">
+                  <li className="flex items-center gap-3"><BedDouble className="h-5 w-5 text-primary" /><span>{property.specs.bedrooms} Bedrooms</span></li>
+                  <li className="flex items-center gap-3"><Bath className="h-5 w-5 text-primary" /><span>{property.specs.bathrooms} Bathrooms</span></li>
+                  <li className="flex items-center gap-3"><Maximize className="h-5 w-5 text-primary" /><span>{property.specs.area.toLocaleString()} sqft</span></li>
+                </ul>
+              </div>
+              <div className="space-y-4">
+                <h3 className="font-headline text-xl font-semibold">Amenities</h3>
+                <ul className="space-y-2 text-muted-foreground">
+                  {property.amenities.map(amenity => (
+                    <li key={amenity} className="flex items-center gap-3"><CheckCircle className="h-5 w-5 text-primary" /><span>{amenity}</span></li>
+                  ))}
+                </ul>
+              </div>
+            </CardContent>
+          </Card>
+        </section>
+
       </div>
     </div>
   );
