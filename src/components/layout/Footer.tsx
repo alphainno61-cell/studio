@@ -19,10 +19,6 @@ export default function Footer() {
             <p className="text-sm text-muted-foreground">
               Space Engineering is a Bangladeshi real estate company that focuses on development, design, and construction. The company works on creating residential and commercial spaces with careful planning and quality construction.
             </p>
-             <div className="flex items-start gap-3 mt-4 text-sm">
-                <Mail className="w-4 h-4 mt-1 shrink-0 text-primary" />
-                <a href="mailto:infospaceing@gmail.com" className="text-muted-foreground hover:text-primary transition-colors">infospaceing@gmail.com</a>
-              </div>
               <div className="flex items-start gap-3 mt-4 text-sm">
                 <Phone className="w-4 h-4 mt-1 shrink-0 text-primary" />
                 <a href="tel:+8801521248366" className="text-muted-foreground hover:text-primary transition-colors">+8801521248366</a>
