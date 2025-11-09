@@ -63,13 +63,13 @@ export const properties: Property[] = [
   },
   {
     id: '2',
-    title: 'Spacious Family House in Dhanmondi',
-    description: 'A beautiful family house with a large garden in the peaceful residential area of Dhanmondi. Features 4 bedrooms, a large living space, and close proximity to schools and hospitals.',
+    title: 'Spacious Family House in Agrabad',
+    description: 'A beautiful family house with a large garden in the peaceful residential area of Agrabad. Features 4 bedrooms, a large living space, and close proximity to schools and hospitals.',
     price: 80000,
     location: {
-      address: 'Road 5, Dhanmondi',
-      city: 'Dhaka',
-      position: { lat: 23.7465, lng: 90.3760 }
+      address: 'Road 5, Agrabad',
+      city: 'Chittagong',
+      position: { lat: 22.3323, lng: 91.8101 }
     },
     type: 'House',
     status: 'For Rent',
@@ -89,13 +89,13 @@ export const properties: Property[] = [
   },
   {
     id: '3',
-    title: 'Cozy Condo with City View',
-    description: 'A cozy 2-bedroom condo in a high-rise building, offering breathtaking views of the city skyline. Comes fully furnished with modern interior design. Ideal for young professionals or couples.',
+    title: 'Cozy Condo with Lake View',
+    description: 'A cozy 2-bedroom condo in a high-rise building, offering breathtaking views of the lake. Comes fully furnished with modern interior design. Ideal for young professionals or couples.',
     price: 15000000,
     location: {
-      address: 'Banani Super Market Area',
-      city: 'Dhaka',
-      position: { lat: 23.7925, lng: 90.4078 }
+      address: 'Uposhohor',
+      city: 'Sylhet',
+      position: { lat: 24.8993, lng: 91.8727 }
     },
     type: 'Condo',
     status: 'For Sale',
@@ -115,13 +115,13 @@ export const properties: Property[] = [
   },
   {
     id: '4',
-    title: 'Luxury Villa in Bashundhara R/A',
+    title: 'Luxury Villa in Nirala',
     description: 'An exquisite luxury villa featuring a private swimming pool, home theater, and beautifully landscaped gardens. This is the pinnacle of luxury living in a highly secure and prestigious neighborhood.',
     price: 500000,
     location: {
-      address: 'Block C, Bashundhara R/A',
-      city: 'Dhaka',
-      position: { lat: 23.8153, lng: 90.4255 }
+      address: 'Nirala R/A',
+      city: 'Khulna',
+      position: { lat: 22.8087, lng: 89.5532 }
     },
     type: 'Villa',
     status: 'For Rent',
