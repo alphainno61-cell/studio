@@ -39,33 +39,33 @@ export default function Footer() {
             <div>
               <h3 className="font-headline text-lg font-semibold mb-4">SERVICE:</h3>
               <div className='text-sm space-y-2 text-muted-foreground'>
-                <p className='font-semibold text-card-foreground'>Design -&gt;&gt;</p>
+                <p className='font-semibold text-card-foreground'>Design</p>
                 <ul className='space-y-1 pl-2'>
-                  <li>&gt;&gt; Architectural design</li>
-                  <li>&gt;&gt; Structural design</li>
-                  <li>&gt;&gt; Electrical design</li>
-                  <li>&gt;&gt; Plumbing design</li>
-                  <li>&gt;&gt; Interior Design</li>
+                  <li>Architectural design</li>
+                  <li>Structural design</li>
+                  <li>Electrical design</li>
+                  <li>Plumbing design</li>
+                  <li>Interior Design</li>
                 </ul>
-                 <p className='font-semibold text-card-foreground pt-2'>Plan -&gt;&gt;</p>
+                 <p className='font-semibold text-card-foreground pt-2'>Plan</p>
                  <ul className='space-y-1 pl-2'>
-                  <li>&gt;&gt; Rajuk Plan Pass</li>
-                  <li>&gt;&gt; Municipality Plan Pass</li>
-                  <li>&gt;&gt; Cantonment board Plan Pass</li>
+                  <li>Rajuk Plan Pass</li>
+                  <li>Municipality Plan Pass</li>
+                  <li>Cantonment board Plan Pass</li>
                 </ul>
               </div>
             </div>
             <div>
               <div className='text-sm space-y-2 text-muted-foreground sm:pt-11'>
-                <p className='font-semibold text-card-foreground'>Building Construction -&gt;&gt;</p>
+                <p className='font-semibold text-card-foreground'>Building Construction</p>
                  <ul className='space-y-1 pl-2'>
-                  <li>&gt;&gt; Stamating</li>
-                  <li>&gt;&gt; Digital Survay</li>
-                  <li>&gt;&gt; Soil Test</li>
-                  <li>&gt;&gt; Pailing</li>
-                  <li>&gt;&gt; Construction</li>
-                  <li>&gt;&gt; Rooftop water and heat proofing</li>
-                  <li>&gt;&gt; Site Supervission</li>
+                  <li>Stamating</li>
+                  <li>Digital Survay</li>
+                  <li>Soil Test</li>
+                  <li>Pailing</li>
+                  <li>Construction</li>
+                  <li>Rooftop water and heat proofing</li>
+                  <li>Site Supervission</li>
                 </ul>
               </div>
             </div>
