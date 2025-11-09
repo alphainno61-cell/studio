@@ -66,17 +66,6 @@ export default function Footer() {
              <div>
                <h3 className="font-headline text-lg font-semibold mb-4">CONTACT</h3>
                <div className="space-y-3 text-sm text-muted-foreground">
-                  <div className="mb-4">
-                    <Image
-                      src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.facebook.com"
-                      alt="Facebook QR Code"
-                      width={150}
-                      height={150}
-                      className="rounded-md"
-                      data-ai-hint="QR code"
-                    />
-                     <p className="text-muted-foreground text-xs mt-2">Scan to visit our Facebook page</p>
-                  </div>
                   <div className="flex items-start gap-3">
                     <Phone className="w-4 h-4 mt-1 shrink-0 text-primary" />
                     <div>
@@ -88,6 +77,17 @@ export default function Footer() {
                     <div>
                       <a href="mailto:infospaceing@gmail.com" className="hover:text-primary">infospaceing@gmail.com</a>
                     </div>
+                  </div>
+                  <div className="mt-4">
+                    <Image
+                      src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.facebook.com"
+                      alt="Facebook QR Code"
+                      width={150}
+                      height={150}
+                      className="rounded-md"
+                      data-ai-hint="QR code"
+                    />
+                     <p className="text-muted-foreground text-xs mt-2">Scan to visit our Facebook page</p>
                   </div>
                 </div>
             </div>
