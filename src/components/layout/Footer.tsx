@@ -35,7 +35,7 @@ export default function Footer() {
           </div>
 
           {/* Services, Projects, Portfolio */}
-          <div className="md:col-span-5 grid grid-cols-1 sm:grid-cols-3 gap-8">
+          <div className="md:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-8">
             <div>
               <h3 className="font-headline text-lg font-semibold mb-4">SERVICE:</h3>
               <div className='text-sm space-y-2 text-muted-foreground'>
@@ -72,16 +72,6 @@ export default function Footer() {
                 <li><Link href="#" className="text-muted-foreground hover:text-primary transition-colors">Developer</Link></li>
                 <li><Link href="#" className="text-muted-foreground hover:text-primary transition-colors">Interior installation</Link></li>
                 <li><Link href="#" className="text-muted-foreground hover:text-primary transition-colors">Flat for sale</Link></li>
-              </ul>
-            </div>
-            <div>
-              <h3 className="font-headline text-lg font-semibold mb-4">Portfolio</h3>
-              <ul className="space-y-2 text-sm">
-                <li><Link href="#" className="text-muted-foreground hover:text-primary transition-colors">Commercial Building</Link></li>
-                <li><Link href="#" className="text-muted-foreground hover:text-primary transition-colors">Residential Building</Link></li>
-                <li><Link href="#" className="text-muted-foreground hover:text-primary transition-colors">Hotel & Resort</Link></li>
-                <li><Link href="#" className="text-muted-foreground hover:text-primary transition-colors">Interior Design</Link></li>
-                <li><Link href="#" className="text-muted-foreground hover:text-primary transition-colors">Landscaping</Link></li>
               </ul>
             </div>
           </div>
