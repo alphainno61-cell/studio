@@ -54,7 +54,7 @@ export default function Home() {
             <div className="flex flex-col items-center justify-center text-center">
               <QrCode className="w-48 h-48 text-primary mb-4" />
               <h3 className="font-headline text-xl font-semibold">Join Now</h3>
-              <p className="text-muted-foreground mt-2">Use your phone to scan the QR code to join our official Facebook page and stay updated with our latest projects and offers.</p>
+              <p className="text-muted-foreground mt-2">Scan the QR code to join our official Facebook page and stay updated with our latest projects and offers.</p>
             </div>
             <div className="text-center md:text-left">
               <h2 className="font-headline text-3xl md:text-4xl font-bold">Ready to Find Your Space?</h2>
