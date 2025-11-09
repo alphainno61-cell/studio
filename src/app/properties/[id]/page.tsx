@@ -254,7 +254,13 @@ export default function PropertyDetailPage() {
           <h2 className="font-headline text-3xl font-bold text-center mb-8">Project Location</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
             <div className="relative aspect-video w-full rounded-lg overflow-hidden shadow-lg">
-              <PropertyMap properties={[{ position: property.location.position }]} />
+                <Image
+                    src="https://picsum.photos/seed/map/800/600"
+                    alt="Map of property location"
+                    fill
+                    className="object-cover"
+                    data-ai-hint="city map"
+                />
             </div>
             <div>
               <div className="flex items-center gap-3 mb-4">

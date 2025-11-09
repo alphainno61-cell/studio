@@ -3,6 +3,7 @@
 import { APIProvider, Map, AdvancedMarker, Pin } from "@vis.gl/react-google-maps";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Terminal } from "lucide-react";
+import Image from 'next/image';
 
 const API_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || "YOUR_GOOGLE_MAPS_API_KEY_IS_MISSING";
 
@@ -20,14 +21,15 @@ type PropertyMapProps = {
 export function PropertyMap({ properties, center, zoom = 12 }: PropertyMapProps) {
   if (API_KEY === "YOUR_GOOGLE_MAPS_API_KEY_IS_MISSING") {
     return (
-      <div className="h-full w-full bg-muted flex items-center justify-center rounded-lg p-4">
-        <Alert>
-          <Terminal className="h-4 w-4" />
-          <AlertTitle>Developer Notice</AlertTitle>
-          <AlertDescription>
-            Google Maps API Key is not configured. Please add NEXT_PUBLIC_GOOGLE_MAPS_API_KEY to your environment variables to enable map functionality.
-          </AlertDescription>
-        </Alert>
+        <div className="h-full w-full bg-muted flex items-center justify-center rounded-lg p-4">
+            <Image
+                src="https://picsum.photos/seed/map/800/600"
+                alt="Map of property location"
+                layout="fill"
+                objectFit="cover"
+                className="rounded-lg"
+                data-ai-hint="city map"
+            />
       </div>
     );
   }
