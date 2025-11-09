@@ -39,4 +39,14 @@
     {
       "id": "prop1_int1",
       "description": "Modern apartment kitchen",
-      "imageUrl": "https://images.unsplash.com/photo-1630699294157-554177f5b940?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YXBhcnRtZW50JTIwa2l0Y2hlbnxlbnwwfHx8fDE3NjI1MzUzMzF8MA&ixlib
+      "imageUrl": "https://images.unsplash.com/photo-1630699294157-554177f5b940?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8YXBhcnRtZW50JTIwa2l0Y2hlbnxlbnwwfHx8fDE3NjI1MzUzMzF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "apartment kitchen"
+    },
+    {
+      "id": "map-image",
+      "description": "Map of property location",
+      "imageUrl": "https://images.unsplash.com/photo-1717700299581-c2fc3fad4ee8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjaXR5JTIwbWFwfGVufDB8fHx8MTc2MjcxNDkzMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "city map"
+    }
+  ]
+}
