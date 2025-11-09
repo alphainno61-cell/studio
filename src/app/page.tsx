@@ -6,7 +6,7 @@ import Link from "next/link";
 import ProjectCard from "@/components/properties/ProjectCard";
 
 export default function Home() {
-  const featuredProperties = properties.slice(0, 4);
+  const featuredProperties = properties.slice(0, 8);
   const recentProjects = properties.slice(4, 7);
 
   return (
