@@ -36,7 +36,7 @@ export default function Footer() {
           {/* Services Section */}
           <div className="md:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-8">
             <div>
-              <h3 className="font-headline text-lg font-semibold mb-4">Services</h3>
+              <h3 className="font-headline text-lg font-semibold mb-4">SERVICES</h3>
               <div className='text-sm space-y-2 text-muted-foreground'>
                 <p className='font-semibold text-card-foreground'>Design</p>
                 <ul className='space-y-1 pl-2'>
