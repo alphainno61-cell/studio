@@ -31,7 +31,7 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="font-headline text-3xl md:text-4xl font-bold">Our Projects</h2>
-            <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">Discover our portfolio of exceptional real estate developments, showcasing our commitment to quality and innovation.</p>
+            <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">Discover our exceptional real estate projects, showcasing our commitment to quality and innovation.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {featuredProperties.map((property) => (
