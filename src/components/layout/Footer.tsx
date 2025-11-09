@@ -53,7 +53,11 @@ export default function Footer() {
                   <li>&gt;&gt; Municipality Plan Pass</li>
                   <li>&gt;&gt; Cantonment board Plan Pass</li>
                 </ul>
-                <p className='font-semibold text-card-foreground pt-2'>Building Construction -&gt;&gt;</p>
+              </div>
+            </div>
+            <div>
+              <div className='text-sm space-y-2 text-muted-foreground sm:pt-11'>
+                <p className='font-semibold text-card-foreground'>Building Construction -&gt;&gt;</p>
                  <ul className='space-y-1 pl-2'>
                   <li>&gt;&gt; Residential Building</li>
                   <li>&gt;&gt; Commercial Building</li>
