@@ -5,7 +5,7 @@ import Link from 'next/link';
 export default function TopBar() {
   return (
     <div className="bg-primary text-primary-foreground">
-      <div className="container mx-auto px-4 py-2 flex justify-between items-center text-sm">
+      <div className="container flex justify-between items-center text-sm py-2">
         <div className="flex items-center gap-6">
           <div className="flex items-center gap-2">
             <Clock className="w-4 h-4" />
