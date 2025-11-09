@@ -18,6 +18,7 @@ export default function LoginPage() {
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     if (email === 'example@gmail.com' && password === 'Example@password') {
+      localStorage.setItem('isLoggedIn', 'true');
       toast({
         title: 'Login Successful',
         description: 'Welcome to your dashboard.',

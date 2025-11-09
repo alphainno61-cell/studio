@@ -2,6 +2,7 @@
 
 import * as React from 'react';
 import Link from 'next/link';
+import { useRouter, usePathname } from 'next/navigation';
 import {
   SidebarProvider,
   Sidebar,
@@ -29,7 +30,6 @@ import {
 } from 'lucide-react';
 import { Logo } from '@/components/icons/Logo';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 
 export default function DashboardLayout({
@@ -38,6 +38,30 @@ export default function DashboardLayout({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const router = useRouter();
+  const [isAuthenticated, setIsAuthenticated] = React.useState<boolean | null>(null);
+
+  React.useEffect(() => {
+    const loggedIn = localStorage.getItem('isLoggedIn');
+    if (loggedIn === 'true') {
+      setIsAuthenticated(true);
+    } else {
+      router.push('/login');
+    }
+  }, [router]);
+
+  const handleLogout = () => {
+    localStorage.removeItem('isLoggedIn');
+    router.push('/login');
+  };
+
+  if (isAuthenticated === null) {
+    return (
+        <div className="flex items-center justify-center min-h-screen">
+            <p>Loading...</p>
+        </div>
+    );
+  }
 
   return (
     <SidebarProvider>
@@ -52,66 +76,44 @@ export default function DashboardLayout({
             <SidebarMenuItem>
               <SidebarMenuButton
                 asChild
-                isActive={pathname === '/'}
-              >
-                <Link href="/">
-                  <Home />
-                  <span>Home</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                asChild
-                isActive={pathname.startsWith('/about')}
-              >
-                <Link href="/about">
-                  <BookUser />
-                  <span>About</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                asChild
-                isActive={pathname.startsWith('/projects')}
-              >
-                <Link href="/projects">
-                  <Briefcase />
-                  <span>Projects</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                asChild
-                isActive={pathname.startsWith('/articles')}
-              >
-                <Link href="/articles">
-                  <PenSquare />
-                  <span>Articles</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                asChild
-                isActive={pathname.startsWith('/contact')}
-              >
-                <Link href="/contact">
-                  <Mails />
-                  <span>Contact</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                asChild
                 isActive={pathname === '/dashboard'}
               >
                 <Link href="/dashboard">
                   <LayoutDashboard />
                   <span>Dashboard</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                asChild
+                isActive={pathname.startsWith('/dashboard/properties')}
+              >
+                <Link href="#">
+                  <Building />
+                  <span>Properties</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                asChild
+                isActive={pathname.startsWith('/dashboard/agents')}
+              >
+                <Link href="#">
+                  <Users />
+                  <span>Agents</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                asChild
+                isActive={pathname.startsWith('/dashboard/articles')}
+              >
+                <Link href="#">
+                  <FileText />
+                  <span>Articles</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -131,14 +133,12 @@ export default function DashboardLayout({
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-                <Link href="/login" className='w-full'>
-                    <Button variant="outline" className='w-full justify-start gap-2 p-2 h-8 text-sm'>
-                        <LogOut />
-                        <span className="group-data-[collapsible=icon]:hidden">
-                        Logout
-                        </span>
-                    </Button>
-                </Link>
+                <Button variant="outline" className='w-full justify-start gap-2 p-2 h-8 text-sm' onClick={handleLogout}>
+                    <LogOut />
+                    <span className="group-data-[collapsible=icon]:hidden">
+                    Logout
+                    </span>
+                </Button>
             </SidebarMenuItem>
           </SidebarMenu>
           <div className="flex items-center gap-2 border-t border-sidebar-border pt-2 mt-2">
