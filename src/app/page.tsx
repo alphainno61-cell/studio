@@ -8,7 +8,7 @@ import PortfolioCard from "@/components/properties/PortfolioCard";
 
 export default function Home() {
   const featuredProperties = properties.slice(0, 8);
-  const portfolioProperties = properties.slice(2, 6);
+  const portfolioProperties = properties.slice(0, 8);
   const recentProjects = properties.slice(4, 7);
 
   return (
