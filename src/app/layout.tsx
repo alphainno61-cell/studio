@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { Toaster } from "@/components/ui/toaster";
-import Header from "@/components/layout/Header";
+import { HeaderVisibility } from "@/components/layout/HeaderVisibility";
 
 export const metadata: Metadata = {
-  title: "Spaceengineering - Your Next Home Awaits",
+  title: "CityScape BD - Your Next Home Awaits",
   description: "Find the best properties for rent or sale in Bangladesh.",
 };
 
@@ -27,7 +27,7 @@ export default function RootLayout({
         )}
       >
         <div className="relative flex min-h-screen flex-col">
-          <Header />
+          <HeaderVisibility />
           <main className="flex-1">{children}</main>
         </div>
         <Toaster />
