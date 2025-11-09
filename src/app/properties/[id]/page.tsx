@@ -47,9 +47,9 @@ export default async function PropertyDetailPage({ params }: { params: { id:stri
         </div>
       </section>
 
-      <div className="container mx-auto px-4 py-12 md:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
-            <div className="relative aspect-[4/3] w-full rounded-lg overflow-hidden shadow-lg md:w-full">
+      <div className="container mx-auto px-4 py-12 md:py-16 space-y-12 md:space-y-24">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
+            <div className="relative aspect-[4/3] w-full rounded-lg overflow-hidden shadow-lg">
                 <Image
                     src={property.images.length > 1 ? property.images[1].url : property.images[0].url}
                     alt={property.images.length > 1 ? property.images[1].alt : property.images[0].alt}
@@ -58,17 +58,49 @@ export default async function PropertyDetailPage({ params }: { params: { id:stri
                     data-ai-hint={property.images.length > 1 ? property.images[1].hint : property.images[0].hint}
                 />
             </div>
-            <div className="mt-12">
-                <div className="flex gap-4 text-center mb-6">
-                  <div className="bg-muted p-4 rounded-full">
-                    <div className="bg-muted-foreground/10 h-16 w-16 rounded-full flex items-center justify-center mx-auto">
-                      <Home className="w-8 h-8 text-primary" strokeWidth={1.5} />
-                    </div>
-                  </div>
-                </div>
-                <h2 className="font-headline text-3xl font-bold">{property.title}</h2>
-                <p className="mt-4 text-muted-foreground">A stunning and spacious 3-bedroom apartment located in the heart of Gulshan. Enjoy modern amenities, a beautiful city view, and a serene environment. Perfect for families looking for comfort and luxury.</p>
+            <div>
+                <h2 className="font-headline text-3xl font-bold">Project Story</h2>
+                <p className="mt-4 text-muted-foreground">Discover the inspiration and vision behind this exceptional property. Learn about the architectural design that blends modern aesthetics with functional living, creating a space that is both beautiful and practical. From the initial concept to the final touches, every detail has been thoughtfully crafted to offer an unparalleled living experience. The project emphasizes sustainability and innovation, ensuring a home that is not only luxurious but also environmentally conscious.</p>
+                <Button asChild size="lg" className="mt-6">
+                    <Link href="/booking">Book a Tour</Link>
+                </Button>
+            </div>
+        </div>
 
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
+            <div className="md:order-2">
+                <div className="relative aspect-[4/3] w-full rounded-lg overflow-hidden shadow-lg">
+                    <Image
+                        src={property.images.length > 2 ? property.images[2].url : (property.images.length > 1 ? property.images[0].url : property.images[0].url) }
+                        alt={property.images.length > 2 ? property.images[2].alt : (property.images.length > 1 ? property.images[0].alt : property.images[0].alt) }
+                        fill
+                        className="object-cover"
+                        data-ai-hint={property.images.length > 2 ? property.images[2].hint : (property.images.length > 1 ? property.images[0].hint : property.images[0].hint) }
+                    />
+                </div>
+            </div>
+            <div className="md:order-1">
+                <h2 className="font-headline text-3xl font-bold">Luxurious Interiors</h2>
+                <p className="mt-4 text-muted-foreground">Step inside to experience interiors that define modern luxury. The open-plan living area is bathed in natural light, creating an inviting atmosphere for both relaxation and entertaining. High-quality materials and finishes are evident throughout, from the sleek flooring to the designer fixtures. The gourmet kitchen is a chef's dream, equipped with state-of-the-art appliances and ample counter space, making it the heart of the home.</p>
+                <Button asChild size="lg" className="mt-6">
+                    <Link href="/contact">Inquire Now</Link>
+                </Button>
+            </div>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
+            <div className="relative aspect-[4/3] w-full rounded-lg overflow-hidden shadow-lg">
+                <Image
+                    src={property.images.length > 1 ? property.images[1].url : property.images[0].url}
+                    alt={property.images.length > 1 ? property.images[1].alt : property.images[0].alt}
+                    fill
+                    className="object-cover"
+                    data-ai-hint={property.images.length > 1 ? property.images[1].hint : property.images[0].hint}
+                />
+            </div>
+            <div>
+                <h2 className="font-headline text-3xl font-bold">Comfort & Serenity</h2>
+                <p className="mt-4 text-muted-foreground">The bedrooms are designed as peaceful sanctuaries, offering generous space and serene views. The master suite features a spa-like ensuite bathroom and a spacious walk-in closet. Each room is a testament to comfort and style, providing a perfect escape from the hustle and bustle of city life. Wake up to beautiful sunrises and enjoy the tranquility that this exceptional property offers, making every day feel like a retreat.</p>
                 <Button asChild size="lg" className="mt-6">
                     <Link href="/booking">Book Now</Link>
                 </Button>
