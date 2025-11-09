@@ -58,7 +58,7 @@ export default async function PropertyDetailPage({ params }: { params: { id:stri
                     data-ai-hint={property.images.length > 1 ? property.images[1].hint : property.images[0].hint}
                 />
             </div>
-            <div className="mt-24">
+            <div className="mt-12">
                 <div className="flex gap-4 text-center mb-6">
                   <div className="bg-muted p-4 rounded-full">
                     <div className="bg-muted-foreground/10 h-16 w-16 rounded-full flex items-center justify-center mx-auto">
