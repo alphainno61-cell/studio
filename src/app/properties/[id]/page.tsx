@@ -53,7 +53,12 @@ export default function PropertyDetailPage() {
     ...property.images.slice(1),
     ...property.images.slice(1),
     ...property.images.slice(1),
-  ].slice(0, 9);
+    ...property.images.slice(1),
+    ...property.images.slice(1),
+    ...property.images.slice(1),
+    ...property.images.slice(1),
+    ...property.images.slice(1),
+  ].slice(0, 18);
 
   return (
     <div className="bg-background">
@@ -274,3 +279,4 @@ export default function PropertyDetailPage() {
       </Dialog>
     </div>
   );
+}
