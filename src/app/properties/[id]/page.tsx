@@ -6,7 +6,7 @@ import { notFound, useParams } from 'next/navigation';
 import { properties, Property } from '@/lib/data';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Dialog, DialogContent } from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogClose } from '@/components/ui/dialog';
 import { Layers, Home, CheckCircle, MapPin, X } from 'lucide-react';
 import Link from 'next/link';
 
