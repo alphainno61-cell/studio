@@ -73,8 +73,11 @@ export default function Footer() {
                <div className='text-sm space-y-2 text-muted-foreground sm:pt-11'>
                 <p className='font-semibold text-card-foreground'>Portfolio</p>
                  <ul className='space-y-1 pl-2'>
-                  <li><Link href="/projects" className='hover:text-primary'>Projects</Link></li>
-                  <li><Link href="/portfolio" className='hover:text-primary'>Sold Projects</Link></li>
+                  <li>Commercial Building</li>
+                  <li>Residential Building</li>
+                  <li>Hotel & Resort</li>
+                  <li>Interior Design</li>
+                  <li>Landscaping</li>
                 </ul>
               </div>
             </div>
