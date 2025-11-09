@@ -36,9 +36,6 @@ export default function Footer() {
                 <li>Electrical design</li>
                 <li>Plumbing design</li>
                 <li>Interior Design</li>
-              </ul>
-              <p className='font-semibold text-card-foreground pt-2'>Plan</p>
-              <ul className='space-y-1 text-sm text-muted-foreground'>
                 <li>Rajuk Plan Pass</li>
                 <li>Municipality Plan Pass</li>
                 <li>Cantonment board Plan Pass</li>
@@ -46,7 +43,6 @@ export default function Footer() {
             </div>
             <div>
               <h3 className="font-headline text-lg font-semibold mb-4">SERVICES</h3>
-              <p className='font-semibold text-card-foreground'>Building Construction</p>
               <ul className='space-y-1 text-sm text-muted-foreground'>
                 <li>Stamating</li>
                 <li>Digital Survay</li>
@@ -59,7 +55,6 @@ export default function Footer() {
             </div>
             <div>
                <h3 className="font-headline text-lg font-semibold mb-4">PROJECTS</h3>
-               <p className='font-semibold text-card-foreground'>Portfolio</p>
                <ul className='space-y-1 text-sm text-muted-foreground'>
                 <li>Commercial Building</li>
                 <li>Residential Building</li>
@@ -74,8 +69,7 @@ export default function Footer() {
                   <div className="flex items-start gap-3">
                     <Phone className="w-4 h-4 mt-1 shrink-0 text-primary" />
                     <div>
-                      <a href="tel:+8801716955035" className="hover:text-primary">+8801716955035</a><br/>
-                      <a href="tel:+8801521248366" className="hover:text-primary">+8801521248366</a>
+                      <a href="tel:+8801716955035" className="hover:text-primary">+8801716955035</a>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
