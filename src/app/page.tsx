@@ -30,7 +30,7 @@ export default function Home() {
       <section className="py-16 md:py-24 bg-primary/5">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="font-headline text-3xl md:text-4xl font-bold">Featured Properties</h2>
+            <h2 className="font-headline text-3xl md:text-4xl font-bold">Our Projects</h2>
             <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">Handpicked properties by our experts that you don't want to miss.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
