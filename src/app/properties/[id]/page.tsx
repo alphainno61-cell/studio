@@ -61,7 +61,7 @@ export default async function PropertyDetailPage({ params }: { params: { id: str
             </div>
             <div>
                 <h2 className="font-headline text-3xl font-bold">{property.title}</h2>
-                <p className="mt-4 text-muted-foreground">{property.description}</p>
+                <p className="mt-4 text-muted-foreground">{property.description} This exceptional property offers a unique blend of contemporary design and timeless elegance. The open-plan living space is perfect for entertaining, while the generously sized bedrooms provide a peaceful retreat. Every detail has been carefully considered to create a home that is both beautiful and functional.</p>
                 <Button asChild size="lg" className="mt-6">
                     <Link href="/booking">Book Now</Link>
                 </Button>
