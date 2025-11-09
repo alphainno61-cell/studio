@@ -30,7 +30,6 @@ export default function Footer() {
           <div className="md:col-span-9 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
             <div>
               <h3 className="font-headline text-lg font-semibold mb-4">SERVICES</h3>
-              <p className='font-semibold text-card-foreground'>Design</p>
               <ul className='space-y-1 text-sm text-muted-foreground'>
                 <li>Architectural design</li>
                 <li>Structural design</li>
@@ -82,8 +81,7 @@ export default function Footer() {
                   <div className="flex items-start gap-3">
                     <Mail className="w-4 h-4 mt-1 shrink-0 text-primary" />
                     <div>
-                      <a href="mailto:infospaceing@gmail.com" className="hover:text-primary">infospaceing@gmail.com</a><br />
-                      <a href="mailto:spaceengineering.bd@gmail.com" className="hover:text-primary">spaceengineering.bd@gmail.com</a>
+                      <a href="mailto:infospaceing@gmail.com" className="hover:text-primary">infospaceing@gmail.com</a>
                     </div>
                   </div>
                   <div className="mt-4">
