@@ -1,7 +1,6 @@
 
 import { Button } from "@/components/ui/button";
 import { properties } from "@/lib/data";
-import PropertyCard from "@/components/properties/PropertyCard";
 import SearchFilters from "@/components/properties/SearchFilters";
 import Link from "next/link";
 import ProjectCard from "@/components/properties/ProjectCard";
@@ -35,7 +34,7 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {featuredProperties.map((property) => (
-              <PropertyCard key={property.id} property={property} />
+              <ProjectCard key={property.id} property={property} />
             ))}
           </div>
           <div className="text-center mt-12">
