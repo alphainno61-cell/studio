@@ -59,8 +59,13 @@ export default function Footer() {
               <div className='text-sm space-y-2 text-muted-foreground sm:pt-11'>
                 <p className='font-semibold text-card-foreground'>Building Construction -&gt;&gt;</p>
                  <ul className='space-y-1 pl-2'>
-                  <li>&gt;&gt; Residential Building</li>
-                  <li>&gt;&gt; Commercial Building</li>
+                  <li>&gt;&gt; Stamating</li>
+                  <li>&gt;&gt; Digital Survay</li>
+                  <li>&gt;&gt; Soil Test</li>
+                  <li>&gt;&gt; Pailing</li>
+                  <li>&gt;&gt; Construction</li>
+                  <li>&gt;&gt; Rooftop water and heat proofing</li>
+                  <li>&gt;&gt; Site Supervission</li>
                 </ul>
               </div>
             </div>
