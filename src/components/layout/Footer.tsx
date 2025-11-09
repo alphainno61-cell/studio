@@ -39,7 +39,7 @@ export default function Footer() {
               <h3 className="font-headline text-lg font-semibold mb-4">SERVICES</h3>
               <div className='text-sm space-y-2 text-muted-foreground'>
                 <p className='font-semibold text-card-foreground'>Design</p>
-                <ul className='space-y-1 pl-2'>
+                <ul className='space-y-1'>
                   <li>Architectural design</li>
                   <li>Structural design</li>
                   <li>Electrical design</li>
@@ -47,7 +47,7 @@ export default function Footer() {
                   <li>Interior Design</li>
                 </ul>
                  <p className='font-semibold text-card-foreground pt-2'>Plan</p>
-                 <ul className='space-y-1 pl-2'>
+                 <ul className='space-y-1'>
                   <li>Rajuk Plan Pass</li>
                   <li>Municipality Plan Pass</li>
                   <li>Cantonment board Plan Pass</li>
@@ -58,7 +58,7 @@ export default function Footer() {
               <h3 className="font-headline text-lg font-semibold mb-4">SERVICES</h3>
               <div className='text-sm space-y-2 text-muted-foreground'>
                 <p className='font-semibold text-card-foreground'>Building Construction</p>
-                 <ul className='space-y-1 pl-2'>
+                 <ul className='space-y-1'>
                   <li>Stamating</li>
                   <li>Digital Survay</li>
                   <li>Soil Test</li>
@@ -73,7 +73,7 @@ export default function Footer() {
                <h3 className="font-headline text-lg font-semibold mb-4">SERVICES</h3>
                <div className='text-sm space-y-2 text-muted-foreground'>
                 <p className='font-semibold text-card-foreground'>Portfolio</p>
-                 <ul className='space-y-1 pl-2'>
+                 <ul className='space-y-1'>
                   <li>Commercial Building</li>
                   <li>Residential Building</li>
                   <li>Hotel & Resort</li>
