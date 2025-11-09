@@ -16,7 +16,7 @@ async function getProperty(id: string): Promise<Property | undefined> {
   return properties.find((p) => p.id === id);
 }
 
-export default async function PropertyDetailPage({ params }: { params: { id: string } }) {
+export default async function PropertyDetailPage({ params }: { params: { id:string } }) {
   const property = await getProperty(params.id);
 
   if (!property) {
@@ -58,7 +58,7 @@ export default async function PropertyDetailPage({ params }: { params: { id: str
                     data-ai-hint={property.images.length > 1 ? property.images[1].hint : property.images[0].hint}
                 />
             </div>
-            <div>
+            <div className="mt-24">
                 <div className="flex gap-4 text-center mb-6">
                   <div className="bg-muted p-4 rounded-full">
                     <div className="bg-muted-foreground/10 h-16 w-16 rounded-full flex items-center justify-center mx-auto">
