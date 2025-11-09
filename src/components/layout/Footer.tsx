@@ -76,7 +76,22 @@ export default function Footer() {
             </div>
              <div>
                <h3 className="font-headline text-lg font-semibold mb-4">CONTACT</h3>
-               {/* Contact content will go here */}
+               <div className="space-y-3 text-sm text-muted-foreground">
+                  <div className="flex items-start gap-3">
+                    <Phone className="w-4 h-4 mt-1 shrink-0 text-primary" />
+                    <div>
+                      <a href="tel:+8801521248366" className="hover:text-primary">+8801521248366</a><br />
+                      <a href="tel:+8801716955035" className="hover:text-primary">+8801716955035</a>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <Mail className="w-4 h-4 mt-1 shrink-0 text-primary" />
+                    <div>
+                      <a href="mailto:infospaceing@gmail.com" className="hover:text-primary">infospaceing@gmail.com</a><br />
+                      <a href="mailto:spaceengineering.bd@gmail.com" className="hover:text-primary">spaceengineering.bd@gmail.com</a>
+                    </div>
+                  </div>
+                </div>
             </div>
           </div>
         </div>
