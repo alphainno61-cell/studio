@@ -47,25 +47,13 @@ export default function Footer() {
                   <li>&gt;&gt; Plumbing design</li>
                   <li>&gt;&gt; Interior Design</li>
                 </ul>
-                <p className='font-semibold text-card-foreground pt-2'>Building Construction-</p>
+                <p className='font-semibold text-card-foreground pt-2'>Plan</p>
                  <ul className='space-y-1 pl-2'>
-                  <li>&gt;&gt; Stamatimating</li>
-                  <li>&gt;&gt; Digital Survay</li>
-                  <li>&gt;&gt; Soil Test</li>
-                  <li>&gt;&gt; Pailing</li>
-                  <li>&gt;&gt; Construction</li>
-                  <li>&gt;&gt; Rooftop water and heat proofing</li>
-                  <li>&gt;&gt; Site Supervission</li>
-                </ul>
-              </div>
-            </div>
-             <div>
-                <h3 className="font-headline text-lg font-semibold mb-4">Plan</h3>
-                <ul className='space-y-1 pl-2 text-sm text-muted-foreground'>
                   <li>&gt;&gt; Rajuk Plan Pass</li>
                   <li>&gt;&gt; Municipality Plan Pass</li>
                   <li>&gt;&gt; Cantonment board Plan Pass</li>
                 </ul>
+              </div>
             </div>
           </div>
          
