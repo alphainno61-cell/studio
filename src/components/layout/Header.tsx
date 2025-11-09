@@ -78,7 +78,7 @@ export default function Header() {
         
         <div className="flex flex-1 items-center justify-end space-x-2">
            <Button asChild>
-              <Link href="#">Book now</Link>
+              <Link href="/booking">Book now</Link>
             </Button>
         </div>
       </div>
