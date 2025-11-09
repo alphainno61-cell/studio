@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogClose, DialogDescription } from '@/components/ui/dialog';
 import { Layers, Home, CheckCircle, MapPin, X } from 'lucide-react';
 import Link from 'next/link';
+import { PropertyMap } from '@/components/properties/PropertyMap';
 
 type GalleryImage = {
     id: string;
@@ -253,13 +254,7 @@ export default function PropertyDetailPage() {
           <h2 className="font-headline text-3xl font-bold text-center mb-8">Project Location</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
             <div className="relative aspect-video w-full rounded-lg overflow-hidden shadow-lg">
-              <Image
-                src="https://picsum.photos/seed/map-location/800/600"
-                alt="Project location on map"
-                fill
-                className="object-cover"
-                data-ai-hint="location map"
-              />
+              <PropertyMap properties={[{ position: property.location.position }]} />
             </div>
             <div>
               <div className="flex items-center gap-3 mb-4">
@@ -277,7 +272,7 @@ export default function PropertyDetailPage() {
       </section>
 
       <Dialog open={!!selectedImage} onOpenChange={() => setSelectedImage(null)}>
-        <DialogContent className="max-w-7xl max-h-[90vh] p-0 bg-transparent border-0 flex flex-col items-center justify-center">
+        <DialogContent className="max-w-7xl w-[90vw] max-h-[90vh] p-0 bg-transparent border-0 flex flex-col items-center justify-center">
           {selectedImage && (
             <div className="relative">
               <Image
