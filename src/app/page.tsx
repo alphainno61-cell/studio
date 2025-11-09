@@ -10,7 +10,6 @@ import { QrCode } from "lucide-react";
 export default function Home() {
   const featuredProperties = properties.slice(0, 8);
   const portfolioProperties = properties.slice(0, 8);
-  const recentProjects = properties.slice(4, 7);
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -85,50 +84,6 @@ export default function Home() {
           <div className="text-center mt-12">
             <Button asChild size="lg" variant="outline">
               <Link href="/portfolio">View Full Portfolio</Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* Our Services Section */}
-      <section className="py-16 md:py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="font-headline text-3xl md:text-4xl font-bold">Our Services</h2>
-            <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">We offer a complete suite of real estate services to meet your needs.</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-            <div className="p-6 border rounded-lg bg-card shadow-sm">
-                <h3 className="font-headline text-xl font-semibold mb-2">Property Sales</h3>
-                <p className="text-muted-foreground">Connecting buyers with their perfect homes and investments.</p>
-            </div>
-            <div className="p-6 border rounded-lg bg-card shadow-sm">
-                <h3 className="font-headline text-xl font-semibold mb-2">Property Rentals</h3>
-                <p className="text-muted-foreground">High-quality rental properties for individuals and families.</p>
-            </div>
-            <div className="p-6 border rounded-lg bg-card shadow-sm">
-                <h3 className="font-headline text-xl font-semibold mb-2">Consulting</h3>
-                <p className="text-muted-foreground">Expert advice to help you navigate the real estate market.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Recent Projects Section */}
-       <section className="py-16 md:py-24 bg-primary/5">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="font-headline text-3xl md:text-4xl font-bold">Our Recent Projects</h2>
-            <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">Take a look at some of the stunning properties we've recently developed and sold.</p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {recentProjects.map((property) => (
-              <ProjectCard key={property.id} property={property} />
-            ))}
-          </div>
-           <div className="text-center mt-12">
-            <Button asChild size="lg" variant="outline">
-              <Link href="/projects">Explore All Projects</Link>
             </Button>
           </div>
         </div>
