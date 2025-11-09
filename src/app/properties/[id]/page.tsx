@@ -1,4 +1,5 @@
 
+
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { properties, Property } from '@/lib/data';
@@ -6,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { BedDouble, Bath, Building, AreaChart, Layers, Car, Trees, MapPin, CheckCircle, Mail } from 'lucide-react';
+import { BedDouble, Bath, Building, AreaChart, Layers, Car, Trees, MapPin, CheckCircle, Mail, Maximize } from 'lucide-react';
 import { PropertyMap } from '@/components/properties/PropertyMap';
 import { Separator } from '@/components/ui/separator';
 import Link from 'next/link';
@@ -62,6 +63,28 @@ export default async function PropertyDetailPage({ params }: { params: { id: str
             <div>
                 <h2 className="font-headline text-3xl font-bold">{property.title}</h2>
                 <p className="mt-4 text-muted-foreground">{property.description}</p>
+
+                <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-4 text-center">
+                  <div className="bg-primary/10 p-4 rounded-lg">
+                    <div className="bg-primary/20 h-12 w-12 rounded-md flex items-center justify-center mx-auto">
+                      <BedDouble className="w-6 h-6 text-primary"/>
+                    </div>
+                    <p className="text-sm font-semibold mt-2">{property.specs.bedrooms} Beds</p>
+                  </div>
+                  <div className="bg-primary/10 p-4 rounded-lg">
+                    <div className="bg-primary/20 h-12 w-12 rounded-md flex items-center justify-center mx-auto">
+                      <Bath className="w-6 h-6 text-primary"/>
+                    </div>
+                    <p className="text-sm font-semibold mt-2">{property.specs.bathrooms} Baths</p>
+                  </div>
+                  <div className="bg-primary/10 p-4 rounded-lg">
+                    <div className="bg-primary/20 h-12 w-12 rounded-md flex items-center justify-center mx-auto">
+                      <Maximize className="w-6 h-6 text-primary"/>
+                    </div>
+                    <p className="text-sm font-semibold mt-2">{property.specs.area.toLocaleString()} sqft</p>
+                  </div>
+                </div>
+
                 <Button asChild size="lg" className="mt-6">
                     <Link href="/booking">Book Now</Link>
                 </Button>
