@@ -30,50 +30,44 @@ export default function Footer() {
           <div className="md:col-span-9 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8">
             <div>
               <h3 className="font-headline text-lg font-semibold mb-4">SERVICES</h3>
-              <div className='text-sm space-y-2 text-muted-foreground'>
-                <p className='font-semibold text-card-foreground'>Design</p>
-                <ul className='space-y-1'>
-                  <li>Architectural design</li>
-                  <li>Structural design</li>
-                  <li>Electrical design</li>
-                  <li>Plumbing design</li>
-                  <li>Interior Design</li>
-                </ul>
-                 <p className='font-semibold text-card-foreground pt-2'>Plan</p>
-                 <ul className='space-y-1'>
-                  <li>Rajuk Plan Pass</li>
-                  <li>Municipality Plan Pass</li>
-                  <li>Cantonment board Plan Pass</li>
-                </ul>
-              </div>
+              <p className='font-semibold text-card-foreground'>Design</p>
+              <ul className='space-y-1 text-sm text-muted-foreground'>
+                <li>Architectural design</li>
+                <li>Structural design</li>
+                <li>Electrical design</li>
+                <li>Plumbing design</li>
+                <li>Interior Design</li>
+              </ul>
+              <p className='font-semibold text-card-foreground pt-2'>Plan</p>
+              <ul className='space-y-1 text-sm text-muted-foreground'>
+                <li>Rajuk Plan Pass</li>
+                <li>Municipality Plan Pass</li>
+                <li>Cantonment board Plan Pass</li>
+              </ul>
             </div>
             <div>
               <h3 className="font-headline text-lg font-semibold mb-4">SERVICES</h3>
-              <div className='text-sm space-y-2 text-muted-foreground'>
-                <p className='font-semibold text-card-foreground'>Building Construction</p>
-                 <ul className='space-y-1'>
-                  <li>Stamating</li>
-                  <li>Digital Survay</li>
-                  <li>Soil Test</li>
-                  <li>Pailing</li>
-                  <li>Construction</li>
-                  <li>Rooftop water and heat proofing</li>
-                  <li>Site Supervission</li>
-                </ul>
-              </div>
+              <p className='font-semibold text-card-foreground'>Building Construction</p>
+              <ul className='space-y-1 text-sm text-muted-foreground'>
+                <li>Stamating</li>
+                <li>Digital Survay</li>
+                <li>Soil Test</li>
+                <li>Pailing</li>
+                <li>Construction</li>
+                <li>Rooftop water and heat proofing</li>
+                <li>Site Supervission</li>
+              </ul>
             </div>
             <div>
                <h3 className="font-headline text-lg font-semibold mb-4">PROJECTS</h3>
-               <div className='text-sm space-y-2 text-muted-foreground'>
-                <p className='font-semibold text-card-foreground'>Portfolio</p>
-                 <ul className='space-y-1'>
-                  <li>Commercial Building</li>
-                  <li>Residential Building</li>
-                  <li>Hotel & Resort</li>
-                  <li>Interior Design</li>
-                  <li>Landscaping</li>
-                </ul>
-              </div>
+               <p className='font-semibold text-card-foreground'>Portfolio</p>
+               <ul className='space-y-1 text-sm text-muted-foreground'>
+                <li>Commercial Building</li>
+                <li>Residential Building</li>
+                <li>Hotel & Resort</li>
+                <li>Interior Design</li>
+                <li>Landscaping</li>
+              </ul>
             </div>
              <div>
                <h3 className="font-headline text-lg font-semibold mb-4">CONTACT</h3>
@@ -81,7 +75,8 @@ export default function Footer() {
                   <div className="flex items-start gap-3">
                     <Phone className="w-4 h-4 mt-1 shrink-0 text-primary" />
                     <div>
-                      <a href="tel:+8801716955035" className="hover:text-primary">+8801716955035</a>
+                      <a href="tel:+8801716955035" className="hover:text-primary">+8801716955035</a><br/>
+                      <a href="tel:+8801521248366" className="hover:text-primary">+8801521248366</a>
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
