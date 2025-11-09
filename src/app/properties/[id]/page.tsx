@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogClose, DialogDescription } from '@/components/ui/dialog';
 import { Layers, Home, CheckCircle, MapPin, X } from 'lucide-react';
 import Link from 'next/link';
-import { PropertyMap } from '@/components/properties/PropertyMap';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 type GalleryImage = {
     id: string;
@@ -60,6 +60,10 @@ export default function PropertyDetailPage() {
     ...property.images.slice(1),
     ...property.images.slice(1),
   ].slice(0, 18);
+
+  const mapImageUrl = PlaceHolderImages.find(img => img.id === 'map-image')?.imageUrl || "https://picsum.photos/seed/map/800/600";
+  const mapImageAlt = PlaceHolderImages.find(img => img.id === 'map-image')?.description || "Map of property location";
+  const mapImageHint = PlaceHolderImages.find(img => img.id === 'map-image')?.imageHint || "city map";
 
   return (
     <div className="bg-background">
@@ -251,15 +255,15 @@ export default function PropertyDetailPage() {
       {/* Project Location Section */}
       <section className="py-16 md:py-24">
         <div className="container mx-auto px-4">
-          <h2 className="font-headline text-3xl font-bold text-center mb-8">Project Location</h2>
+          <h2 className="font-headline text-3xl font-bold text-center mb-8 uppercase">Project Location</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
             <div className="relative aspect-video w-full rounded-lg overflow-hidden shadow-lg">
                 <Image
-                    src="https://picsum.photos/seed/map/800/600"
-                    alt="Map of property location"
+                    src={mapImageUrl}
+                    alt={mapImageAlt}
                     fill
                     className="object-cover"
-                    data-ai-hint="city map"
+                    data-ai-hint={mapImageHint}
                 />
             </div>
             <div>
@@ -286,7 +290,7 @@ export default function PropertyDetailPage() {
                 alt={selectedImage.alt}
                 width={1920}
                 height={1080}
-                className="w-full h-auto object-contain max-h-[80vh] rounded-lg"
+                className="w-auto h-auto object-contain max-h-[85vh] max-w-[90vw] rounded-lg"
               />
                <DialogClose asChild>
                 <Button
@@ -310,3 +314,5 @@ export default function PropertyDetailPage() {
     </div>
   );
 }
+
+    
