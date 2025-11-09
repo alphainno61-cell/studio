@@ -106,6 +106,27 @@ export default async function PropertyDetailPage({ params }: { params: { id:stri
                 </Button>
             </div>
         </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
+            <div className="md:order-2">
+                <div className="relative aspect-[4/3] w-full rounded-lg overflow-hidden shadow-lg">
+                    <Image
+                        src={property.images.length > 2 ? property.images[2].url : (property.images.length > 1 ? property.images[0].url : property.images[0].url) }
+                        alt={property.images.length > 2 ? property.images[2].alt : (property.images.length > 1 ? property.images[0].alt : property.images[0].alt) }
+                        fill
+                        className="object-cover"
+                        data-ai-hint={property.images.length > 2 ? property.images[2].hint : (property.images.length > 1 ? property.images[0].hint : property.images[0].hint) }
+                    />
+                </div>
+            </div>
+            <div className="md:order-1">
+                <h2 className="font-headline text-3xl font-bold">Unmatched Amenities</h2>
+                <p className="mt-4 text-muted-foreground">This property boasts a range of world-class amenities designed for your convenience and leisure. Enjoy access to a state-of-the-art fitness center, a sparkling swimming pool, and a dedicated concierge service. The building also features secure underground parking and 24/7 surveillance, ensuring peace of mind. Experience a lifestyle of unparalleled comfort and convenience with everything you need right at your doorstep.</p>
+                <Button asChild size="lg" className="mt-6">
+                    <Link href="/contact">View Amenities</Link>
+                </Button>
+            </div>
+        </div>
       </div>
     </div>
   );
