@@ -1,26 +1,43 @@
+'use client';
 
-
+import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { notFound } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import { properties, Property } from '@/lib/data';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import { BedDouble, Bath, Building, AreaChart, Layers, Car, Trees, MapPin, CheckCircle, Mail, Maximize, Home } from 'lucide-react';
-import { PropertyMap } from '@/components/properties/PropertyMap';
-import { Separator } from '@/components/ui/separator';
+import { Dialog, DialogContent } from '@/components/ui/dialog';
+import { Layers, Home, CheckCircle, MapPin, X } from 'lucide-react';
 import Link from 'next/link';
 
-async function getProperty(id: string): Promise<Property | undefined> {
-  return properties.find((p) => p.id === id);
-}
+export default function PropertyDetailPage() {
+  const params = useParams();
+  const [property, setProperty] = useState<Property | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
-export default async function PropertyDetailPage({ params }: { params: { id:string } }) {
-  const property = await getProperty(params.id);
+  useEffect(() => {
+    const fetchProperty = () => {
+      const prop = properties.find((p) => p.id === params.id);
+      if (prop) {
+        setProperty(prop);
+      } else {
+        notFound();
+      }
+      setLoading(false);
+    };
+
+    if (params.id) {
+      fetchProperty();
+    }
+  }, [params.id]);
+
+  if (loading) {
+    return <div>Loading...</div>; // Or a proper skeleton loader
+  }
 
   if (!property) {
-    notFound();
+    return notFound();
   }
 
   const galleryImages = [
@@ -196,7 +213,11 @@ export default async function PropertyDetailPage({ params }: { params: { id:stri
           <h2 className="font-headline text-3xl font-bold text-center mb-8">Gallery</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
             {galleryImages.map((image, index) => (
-              <div key={`${image.id}-${index}`} className="relative aspect-video w-full rounded-lg overflow-hidden shadow-lg group">
+              <div 
+                key={`${image.id}-${index}`} 
+                className="relative aspect-video w-full rounded-lg overflow-hidden shadow-lg group cursor-pointer"
+                onClick={() => setSelectedImage(image.url)}
+              >
                 <Image
                   src={image.url}
                   alt={image.alt}
@@ -213,6 +234,32 @@ export default async function PropertyDetailPage({ params }: { params: { id:stri
           </div>
         </div>
       </section>
+
+      <Dialog open={!!selectedImage} onOpenChange={() => setSelectedImage(null)}>
+        <DialogContent className="max-w-4xl max-h-[90vh] p-0 bg-transparent border-0">
+          {selectedImage && (
+            <div className="relative w-full h-full">
+              <Image
+                src={selectedImage}
+                alt="Enlarged gallery view"
+                width={1920}
+                height={1080}
+                className="w-full h-auto object-contain max-h-[90vh] rounded-lg"
+              />
+               <DialogClose asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="absolute -top-2 -right-2 bg-background/50 text-white rounded-full hover:bg-background/80 hover:text-foreground"
+                  onClick={() => setSelectedImage(null)}
+                >
+                  <X className="h-6 w-6" />
+                </Button>
+              </DialogClose>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
