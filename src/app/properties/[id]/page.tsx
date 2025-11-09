@@ -183,6 +183,30 @@ export default async function PropertyDetailPage({ params }: { params: { id:stri
         </section>
 
       </div>
+      
+      {/* Gallery Section */}
+      <section className="py-16 md:py-24 bg-[#e3e3e3]">
+        <div className="container mx-auto px-4">
+          <h2 className="font-headline text-3xl font-bold text-center mb-8">Gallery</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+            {otherImages.map(image => (
+              <div key={image.id} className="relative aspect-video w-full rounded-lg overflow-hidden shadow-lg group">
+                <Image
+                  src={image.url}
+                  alt={image.alt}
+                  fill
+                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                  data-ai-hint={image.hint}
+                />
+                <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity" />
+              </div>
+            ))}
+            {otherImages.length === 0 && (
+                <p className='text-center col-span-full'>No additional images available.</p>
+            )}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
