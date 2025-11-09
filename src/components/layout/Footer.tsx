@@ -4,6 +4,7 @@ import { Logo } from '@/components/icons/Logo';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Facebook, Twitter, Instagram, Linkedin, Phone, Mail, MapPin } from 'lucide-react';
+import Image from 'next/image';
 
 export default function Footer() {
   return (
@@ -90,6 +91,17 @@ export default function Footer() {
                       <a href="mailto:infospaceing@gmail.com" className="hover:text-primary">infospaceing@gmail.com</a><br />
                       <a href="mailto:spaceengineering.bd@gmail.com" className="hover:text-primary">spaceengineering.bd@gmail.com</a>
                     </div>
+                  </div>
+                  <div className="mt-4">
+                    <Image
+                      src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.facebook.com"
+                      alt="Facebook QR Code"
+                      width={150}
+                      height={150}
+                      className="rounded-md"
+                      data-ai-hint="QR code"
+                    />
+                     <p className="text-muted-foreground text-xs mt-2">Scan to visit our Facebook page</p>
                   </div>
                 </div>
             </div>
