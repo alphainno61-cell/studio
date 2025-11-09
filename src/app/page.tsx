@@ -5,7 +5,7 @@ import SearchFilters from "@/components/properties/SearchFilters";
 import Link from "next/link";
 import ProjectCard from "@/components/properties/ProjectCard";
 import PortfolioCard from "@/components/properties/PortfolioCard";
-import { QrCode } from "lucide-react";
+import Image from "next/image";
 
 export default function Home() {
   const featuredProperties = properties.slice(0, 8);
@@ -52,7 +52,14 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="bg-card rounded-lg shadow-lg p-8 md:p-12 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
             <div className="flex flex-col items-center justify-center text-center">
-              <QrCode className="w-48 h-48 text-primary mb-4" />
+              <Image
+                src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://www.facebook.com"
+                alt="Facebook QR Code"
+                width={200}
+                height={200}
+                className="rounded-md mb-4"
+                data-ai-hint="QR code"
+              />
               <h3 className="font-headline text-xl font-semibold">Join Now</h3>
               <p className="text-muted-foreground mt-2">Scan the QR code to join our official Facebook page and stay updated with our latest projects and offers.</p>
             </div>
