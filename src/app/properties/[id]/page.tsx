@@ -131,33 +131,55 @@ export default async function PropertyDetailPage({ params }: { params: { id:stri
         {/* Project Information Section */}
         <section>
           <h2 className="font-headline text-3xl font-bold text-center mb-8">Project Information</h2>
-          <Card className="shadow-lg">
-            <CardContent className="p-6 grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div className="space-y-4">
-                <h3 className="font-headline text-xl font-semibold">Details</h3>
-                <ul className="space-y-2 text-muted-foreground">
-                  <li className="flex items-center gap-3"><Layers className="h-5 w-5 text-primary" /><span>Status: {property.status}</span></li>
-                  <li className="flex items-center gap-3"><Building className="h-5 w-5 text-primary" /><span>Type: {property.type}</span></li>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <Card className="shadow-lg">
+              <CardHeader>
+                <CardTitle className="text-xl font-semibold flex items-center gap-3">
+                  <Layers className="h-6 w-6 text-primary" />
+                  Details
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-3 text-muted-foreground">
+                  <li className="flex items-center justify-between"><span>Status:</span> <span className="font-medium text-foreground">{property.status}</span></li>
+                  <li className="flex items-center justify-between"><span>Type:</span> <span className="font-medium text-foreground">{property.type}</span></li>
                 </ul>
-              </div>
-              <div className="space-y-4">
-                <h3 className="font-headline text-xl font-semibold">Specifications</h3>
-                <ul className="space-y-2 text-muted-foreground">
-                  <li className="flex items-center gap-3"><BedDouble className="h-5 w-5 text-primary" /><span>{property.specs.bedrooms} Bedrooms</span></li>
-                  <li className="flex items-center gap-3"><Bath className="h-5 w-5 text-primary" /><span>{property.specs.bathrooms} Bathrooms</span></li>
-                  <li className="flex items-center gap-3"><Maximize className="h-5 w-5 text-primary" /><span>{property.specs.area.toLocaleString()} sqft</span></li>
+              </CardContent>
+            </Card>
+            <Card className="shadow-lg">
+              <CardHeader>
+                <CardTitle className="text-xl font-semibold flex items-center gap-3">
+                  <Home className="h-6 w-6 text-primary" />
+                  Specifications
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-3 text-muted-foreground">
+                  <li className="flex items-center justify-between"><span>Bedrooms:</span> <span className="font-medium text-foreground">{property.specs.bedrooms}</span></li>
+                  <li className="flex items-center justify-between"><span>Bathrooms:</span> <span className="font-medium text-foreground">{property.specs.bathrooms}</span></li>
+                  <li className="flex items-center justify-between"><span>Area:</span> <span className="font-medium text-foreground">{property.specs.area.toLocaleString()} sqft</span></li>
                 </ul>
-              </div>
-              <div className="space-y-4">
-                <h3 className="font-headline text-xl font-semibold">Amenities</h3>
-                <ul className="space-y-2 text-muted-foreground">
+              </CardContent>
+            </Card>
+            <Card className="shadow-lg">
+              <CardHeader>
+                <CardTitle className="text-xl font-semibold flex items-center gap-3">
+                  <CheckCircle className="h-6 w-6 text-primary" />
+                  Amenities
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ul className="grid grid-cols-2 gap-2 text-sm text-muted-foreground">
                   {property.amenities.map(amenity => (
-                    <li key={amenity} className="flex items-center gap-3"><CheckCircle className="h-5 w-5 text-primary" /><span>{amenity}</span></li>
+                    <li key={amenity} className="flex items-center gap-2">
+                      <CheckCircle className="h-4 w-4 text-green-500" />
+                      <span>{amenity}</span>
+                    </li>
                   ))}
                 </ul>
-              </div>
-            </CardContent>
-          </Card>
+              </CardContent>
+            </Card>
+          </div>
         </section>
 
       </div>
