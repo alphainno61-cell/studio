@@ -34,7 +34,7 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Services, Projects, Portfolio */}
+          {/* Services Section */}
           <div className="md:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-8">
             <div>
               <h3 className="font-headline text-lg font-semibold mb-4">SERVICE:</h3>
@@ -52,6 +52,11 @@ export default function Footer() {
                   <li>&gt;&gt; Rajuk Plan Pass</li>
                   <li>&gt;&gt; Municipality Plan Pass</li>
                   <li>&gt;&gt; Cantonment board Plan Pass</li>
+                </ul>
+                <p className='font-semibold text-card-foreground pt-2'>Building Construction -&gt;&gt;</p>
+                 <ul className='space-y-1 pl-2'>
+                  <li>&gt;&gt; Residential Building</li>
+                  <li>&gt;&gt; Commercial Building</li>
                 </ul>
               </div>
             </div>
