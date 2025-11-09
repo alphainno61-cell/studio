@@ -62,7 +62,7 @@ export default function Footer() {
               </div>
             </div>
             <div>
-               <h3 className="font-headline text-lg font-semibold mb-4">SERVICES</h3>
+               <h3 className="font-headline text-lg font-semibold mb-4">PROJECTS</h3>
                <div className='text-sm space-y-2 text-muted-foreground'>
                 <p className='font-semibold text-card-foreground'>Portfolio</p>
                  <ul className='space-y-1'>
