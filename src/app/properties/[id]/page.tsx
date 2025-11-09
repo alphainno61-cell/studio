@@ -217,6 +217,33 @@ export default function PropertyDetailPage() {
           </div>
         </section>
 
+        {/* Project Location Section */}
+        <section>
+          <h2 className="font-headline text-3xl font-bold text-center mb-8">Project Location</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
+            <div className="relative aspect-video w-full rounded-lg overflow-hidden shadow-lg">
+              <Image
+                src="https://picsum.photos/seed/map-location/800/600"
+                alt="Project location on map"
+                fill
+                className="object-cover"
+                data-ai-hint="location map"
+              />
+            </div>
+            <div>
+              <div className="flex items-center gap-3 mb-4">
+                <MapPin className="h-8 w-8 text-primary" />
+                <h3 className="font-headline text-2xl font-bold">Our Location</h3>
+              </div>
+              <p className="font-medium text-lg text-foreground">{property.location.address}, {property.location.city}</p>
+              <p className="mt-2 text-muted-foreground">The property is situated in a prime location, offering easy access to major city landmarks, business hubs, and recreational areas. Enjoy the convenience of nearby shopping centers, schools, and healthcare facilities.</p>
+              <Button asChild size="lg" className="mt-6">
+                <Link href="#">See map</Link>
+              </Button>
+            </div>
+          </div>
+        </section>
+
       </div>
       
       {/* Gallery Section */}
@@ -248,7 +275,7 @@ export default function PropertyDetailPage() {
       </section>
 
       <Dialog open={!!selectedImage} onOpenChange={() => setSelectedImage(null)}>
-        <DialogContent className="max-w-5xl max-h-[90vh] p-0 bg-transparent border-0 flex flex-col items-center justify-center">
+        <DialogContent className="max-w-7xl max-h-[90vh] p-0 bg-transparent border-0 flex flex-col items-center justify-center">
           {selectedImage && (
             <div className="relative">
               <Image
