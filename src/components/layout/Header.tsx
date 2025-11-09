@@ -5,16 +5,39 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
-import { Menu } from 'lucide-react';
+import { Menu, ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Logo } from '../icons/Logo';
 import TopBar from './TopBar';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
+
 
 const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About Us' },
   { href: '/portfolio', label: 'Portfolio' },
-  { href: '/projects', label: 'Projects' },
+  { 
+    href: '/projects', 
+    label: 'Projects',
+    submenu: [
+        { href: '/projects/commercial-building', label: 'Commercial Building' },
+        { href: '/projects/residential-building', label: 'Residential Building' },
+        { href: '/projects/hotel-resort', label: 'Hotel & Resort' },
+        { href: '/projects/interior-design', label: 'Interior Design' },
+        { href: '/projects/landscaping', label: 'Landscaping' },
+    ]
+  },
   { href: '/articles', label: 'Articles' },
   { href: '/contact', label: 'Contact Us' },
 ];
@@ -34,13 +57,32 @@ export default function Header() {
           </div>
 
           <div className="flex flex-1 items-center justify-end space-x-4">
-            <nav className="hidden md:flex items-center space-x-6 text-sm font-medium">
-              {navLinks.map((link) => (
+            <nav className="hidden md:flex items-center space-x-1 text-sm font-medium">
+              {navLinks.map((link) => link.submenu ? (
+                <DropdownMenu key={link.href}>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" className={cn(
+                      'transition-colors hover:text-foreground/80 flex items-center gap-1',
+                      pathname.startsWith(link.href) ? 'text-foreground' : 'text-foreground/60'
+                    )}>
+                      {link.label}
+                      <ChevronDown className="h-4 w-4" />
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent>
+                    {link.submenu.map((sublink) => (
+                      <DropdownMenuItem key={sublink.href} asChild>
+                        <Link href={sublink.href}>{sublink.label}</Link>
+                      </DropdownMenuItem>
+                    ))}
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              ) : (
                 <Link
                   key={link.href}
                   href={link.href}
                   className={cn(
-                    'transition-colors hover:text-foreground/80',
+                    'transition-colors hover:text-foreground/80 px-4 py-2',
                     pathname === link.href ? 'text-foreground' : 'text-foreground/60'
                   )}
                 >
@@ -64,13 +106,40 @@ export default function Header() {
                 <Link href="/" className="mr-6 flex items-center space-x-2">
                   <Logo className="h-8 w-auto" />
                 </Link>
-                <div className="mt-6 flex flex-col space-y-4">
-                  {navLinks.map((link) => (
+                <div className="mt-6 flex flex-col space-y-2">
+                  {navLinks.map((link) => link.submenu ? (
+                    <Accordion type="single" collapsible className="w-full" key={link.href}>
+                      <AccordionItem value="item-1" className="border-b-0">
+                        <AccordionTrigger className={cn(
+                          'py-2 font-medium transition-colors hover:no-underline hover:text-foreground/80',
+                          pathname.startsWith(link.href) ? 'text-foreground' : 'text-foreground/60'
+                        )}>
+                          {link.label}
+                        </AccordionTrigger>
+                        <AccordionContent className="pl-4">
+                          <div className="flex flex-col space-y-2">
+                            {link.submenu.map((sublink) => (
+                               <Link
+                                key={sublink.href}
+                                href={sublink.href}
+                                className={cn(
+                                  'transition-colors hover:text-foreground/80',
+                                  pathname === sublink.href ? 'text-foreground' : 'text-foreground/60'
+                                )}
+                              >
+                                {sublink.label}
+                              </Link>
+                            ))}
+                          </div>
+                        </AccordionContent>
+                      </AccordionItem>
+                    </Accordion>
+                  ) : (
                     <Link
                       key={link.href}
                       href={link.href}
                       className={cn(
-                        'transition-colors hover:text-foreground/80',
+                        'py-2 transition-colors hover:text-foreground/80',
                         pathname === link.href ? 'text-foreground' : 'text-foreground/60'
                       )}
                     >
