@@ -1,12 +1,21 @@
 
+'use client';
+
 import Link from 'next/link';
 import { Logo } from '@/components/icons/Logo';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Facebook, Twitter, Instagram, Linkedin, Phone, Mail, MapPin } from 'lucide-react';
 import Image from 'next/image';
+import { useState, useEffect } from 'react';
 
 export default function Footer() {
+  const [year, setYear] = useState(new Date().getFullYear());
+
+  useEffect(() => {
+    setYear(new Date().getFullYear());
+  }, []);
+
   return (
     <footer className="bg-card text-card-foreground border-t">
       <div className="container mx-auto px-4 py-12 md:py-16">
@@ -95,7 +104,7 @@ export default function Footer() {
         </div>
         <div className="border-t mt-8 pt-8 text-center">
             <p className="text-sm text-muted-foreground">
-              &copy; {new Date().getFullYear()} Space Engineering. All rights reserved. | Designed & Developed by <a href="#" target="_blank" rel="noopener noreferrer" className="hover:text-primary">Alphainno</a>
+              &copy; {year} Space Engineering. All rights reserved. | Designed & Developed by <a href="#" target="_blank" rel="noopener noreferrer" className="hover:text-primary">Alphainno</a>
             </p>
         </div>
       </div>
