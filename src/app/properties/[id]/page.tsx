@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { BedDouble, Bath, Building, AreaChart, Layers, Car, Trees, MapPin, CheckCircle, Mail, Maximize } from 'lucide-react';
+import { BedDouble, Bath, Building, AreaChart, Layers, Car, Trees, MapPin, CheckCircle, Mail, Maximize, Home } from 'lucide-react';
 import { PropertyMap } from '@/components/properties/PropertyMap';
 import { Separator } from '@/components/ui/separator';
 import Link from 'next/link';
@@ -49,39 +49,24 @@ export default async function PropertyDetailPage({ params }: { params: { id: str
 
       <div className="container mx-auto px-4 py-12 md:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
-            <div>
-                <div className="relative aspect-video w-full rounded-lg overflow-hidden shadow-lg">
-                    <Image
-                        src={property.images.length > 1 ? property.images[1].url : property.images[0].url}
-                        alt={property.images.length > 1 ? property.images[1].alt : property.images[0].alt}
-                        fill
-                        className="object-cover"
-                        data-ai-hint={property.images.length > 1 ? property.images[1].hint : property.images[0].hint}
-                    />
-                </div>
+            <div className="relative aspect-[4/3] w-full rounded-lg overflow-hidden shadow-lg md:w-3/4">
+                <Image
+                    src={property.images.length > 1 ? property.images[1].url : property.images[0].url}
+                    alt={property.images.length > 1 ? property.images[1].alt : property.images[0].alt}
+                    fill
+                    className="object-cover"
+                    data-ai-hint={property.images.length > 1 ? property.images[1].hint : property.images[0].hint}
+                />
             </div>
             <div>
                 <h2 className="font-headline text-3xl font-bold">{property.title}</h2>
-                <p className="mt-4 text-muted-foreground">{property.description}</p>
+                <p className="mt-4 text-muted-foreground">A stunning and spacious 3-bedroom apartment located in the heart of Gulshan. Enjoy modern amenities, a beautiful city view, and a serene environment. Perfect for families looking for comfort and luxury.</p>
 
-                <div className="mt-6 grid grid-cols-2 sm:grid-cols-3 gap-4 text-center">
-                  <div className="bg-primary/10 p-4 rounded-lg">
-                    <div className="bg-primary/20 h-12 w-12 rounded-md flex items-center justify-center mx-auto">
-                      <BedDouble className="w-6 h-6 text-primary"/>
+                <div className="mt-6 flex gap-4 text-center">
+                  <div className="bg-muted p-4 rounded-full">
+                    <div className="bg-muted-foreground/10 h-16 w-16 rounded-full flex items-center justify-center mx-auto">
+                      <Home className="w-8 h-8 text-primary" strokeWidth={1.5} />
                     </div>
-                    <p className="text-sm font-semibold mt-2">{property.specs.bedrooms} Beds</p>
-                  </div>
-                  <div className="bg-primary/10 p-4 rounded-lg">
-                    <div className="bg-primary/20 h-12 w-12 rounded-md flex items-center justify-center mx-auto">
-                      <Bath className="w-6 h-6 text-primary"/>
-                    </div>
-                    <p className="text-sm font-semibold mt-2">{property.specs.bathrooms} Baths</p>
-                  </div>
-                  <div className="bg-primary/10 p-4 rounded-lg">
-                    <div className="bg-primary/20 h-12 w-12 rounded-md flex items-center justify-center mx-auto">
-                      <Maximize className="w-6 h-6 text-primary"/>
-                    </div>
-                    <p className="text-sm font-semibold mt-2">{property.specs.area.toLocaleString()} sqft</p>
                   </div>
                 </div>
 
