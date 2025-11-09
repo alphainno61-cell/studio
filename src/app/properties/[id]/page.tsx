@@ -49,7 +49,7 @@ export default async function PropertyDetailPage({ params }: { params: { id: str
 
       <div className="container mx-auto px-4 py-12 md:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
-            <div className="relative aspect-[4/3] w-full rounded-lg overflow-hidden shadow-lg md:w-3/4">
+            <div className="relative aspect-[4/3] w-full rounded-lg overflow-hidden shadow-lg md:w-full">
                 <Image
                     src={property.images.length > 1 ? property.images[1].url : property.images[0].url}
                     alt={property.images.length > 1 ? property.images[1].alt : property.images[0].alt}
