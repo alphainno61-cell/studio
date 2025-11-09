@@ -23,6 +23,14 @@ export default function Footer() {
               Space Engineering is a Bangladeshi real estate company that focuses on development, design, and construction. The company works on creating residential and commercial spaces with careful planning and quality construction.
             </p>
              <div className="flex items-start gap-3 mt-4 text-sm">
+                <Mail className="w-4 h-4 mt-1 shrink-0 text-primary" />
+                <a href="mailto:infospaceing@gmail.com" className="text-muted-foreground hover:text-primary transition-colors">infospaceing@gmail.com</a>
+              </div>
+              <div className="flex items-start gap-3 mt-4 text-sm">
+                <Phone className="w-4 h-4 mt-1 shrink-0 text-primary" />
+                <a href="tel:+8801521248366" className="text-muted-foreground hover:text-primary transition-colors">+8801521248366</a>
+              </div>
+             <div className="flex items-start gap-3 mt-4 text-sm">
                 <MapPin className="w-4 h-4 mt-1 shrink-0 text-primary" />
                 <span className="text-muted-foreground">74/E, Matikata Bazar Road (Near ECB Circle), Dhaka Cantonment, Dhaka, Bangladesh</span>
               </div>
@@ -85,16 +93,6 @@ export default function Footer() {
          
           {/* Contact Info */}
           <div className="md:col-span-3">
-             <ul className="space-y-3 text-sm">
-              <li className="flex items-center gap-3">
-                <Mail className="w-4 h-4 shrink-0 text-primary" />
-                <a href="mailto:infospaceing@gmail.com" className="text-muted-foreground hover:text-primary transition-colors">infospaceing@gmail.com</a>
-              </li>
-              <li className="flex items-center gap-3">
-                <Phone className="w-4 h-4 shrink-0 text-primary" />
-                <a href="tel:+8801521248366" className="text-muted-foreground hover:text-primary transition-colors">+8801521248366</a>
-              </li>
-            </ul>
           </div>
         </div>
 
