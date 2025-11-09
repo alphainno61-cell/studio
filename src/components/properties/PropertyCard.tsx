@@ -16,7 +16,7 @@ type PropertyCardProps = {
 
 export default function PropertyCard({ property, className }: PropertyCardProps) {
   return (
-    <Card className={cn("overflow-hidden flex flex-col group transition-all duration-300 hover:shadow-xl hover:-translate-y-1", className)}>
+    <Card className={cn("overflow-hidden flex flex-col group transition-all duration-300 ease-smooth hover:shadow-xl hover:-translate-y-1", className)}>
       <CardHeader className="p-0 relative">
         <Link href={`/properties/${property.id}`} className="block">
             <Image
@@ -24,7 +24,7 @@ export default function PropertyCard({ property, className }: PropertyCardProps)
             alt={property.images[0].alt}
             width={800}
             height={600}
-            className="w-full h-56 object-cover transition-transform duration-300 group-hover:scale-105"
+            className="w-full h-56 object-cover transition-transform duration-300 ease-smooth group-hover:scale-105"
             data-ai-hint={property.images[0].hint}
             />
         </Link>

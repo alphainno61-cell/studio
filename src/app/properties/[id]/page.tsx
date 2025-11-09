@@ -239,10 +239,10 @@ export default function PropertyDetailPage() {
                   src={image.url}
                   alt={image.alt}
                   fill
-                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                  className="object-cover transition-transform duration-300 ease-smooth group-hover:scale-105"
                   data-ai-hint={image.hint}
                 />
-                <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity" />
+                <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-smooth" />
               </div>
             ))}
             {galleryImages.length === 0 && (

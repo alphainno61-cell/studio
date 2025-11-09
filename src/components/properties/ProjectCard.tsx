@@ -15,13 +15,13 @@ type ProjectCardProps = {
 export default function ProjectCard({ property, className }: ProjectCardProps) {
   return (
     <Link href={`/properties/${property.id}`} className="block group">
-      <Card className={cn("overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1", className)}>
+      <Card className={cn("overflow-hidden transition-all duration-300 ease-smooth hover:shadow-xl hover:-translate-y-1", className)}>
         <div className="relative h-80">
           <Image
             src={property.images[0].url}
             alt={property.images[0].alt}
             fill
-            className="object-cover transition-transform duration-300 group-hover:scale-105"
+            className="object-cover transition-transform duration-300 ease-smooth group-hover:scale-105"
             data-ai-hint={property.images[0].hint}
           />
         </div>
