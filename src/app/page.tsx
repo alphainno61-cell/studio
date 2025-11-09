@@ -53,7 +53,7 @@ export default function Home() {
           <div className="bg-card rounded-lg shadow-lg p-8 md:p-12 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
             <div className="flex flex-col items-center justify-center text-center">
               <QrCode className="w-48 h-48 text-primary mb-4" />
-              <h3 className="font-headline text-xl font-semibold">Scan to Book</h3>
+              <h3 className="font-headline text-xl font-semibold">Join Now</h3>
               <p className="text-muted-foreground mt-2">Use your phone to scan the QR code and instantly book a viewing or consultation.</p>
             </div>
             <div className="text-center md:text-left">
