@@ -41,7 +41,7 @@ export function Logo({ className, ...props }: React.ComponentProps<"svg">) {
       </g>
       
       <text x="110" y="48" fontFamily="Poppins, sans-serif" fontSize="38" fontWeight="bold" fill="hsl(var(--foreground))" className="group-data-[collapsible=icon]:hidden">Space</text>
-      <text x="110" y="82" fontFamily="Poppins, sans-serif" fontSize="38" fontWeight="bold" fill="hsl(var(--foreground))" className="group-data-[collapsible=icon]:hidden">Engineering</text>
+      <text x="110" y="82" fontFamily="Poppins, sans-serif" fontSize="38" fontWeight="bold" fill="#FFFFFF" className="group-data-[collapsible=icon]:hidden">Engineering</text>
     </svg>
   )
 }
