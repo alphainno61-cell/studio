@@ -133,7 +133,7 @@ export default function DashboardLayout({
               </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-                <Button variant="outline" className='w-full justify-start gap-2 p-2 h-8 text-sm' onClick={handleLogout}>
+                <Button variant="destructive" className='w-full justify-start gap-2 p-2 h-8 text-sm' onClick={handleLogout}>
                     <LogOut />
                     <span className="group-data-[collapsible=icon]:hidden">
                     Logout
