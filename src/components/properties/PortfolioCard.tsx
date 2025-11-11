@@ -26,7 +26,7 @@ export default function PortfolioCard({ property, className }: PortfolioCardProp
         </div>
         <CardContent className="p-4 text-left">
           <h3 className="font-headline text-lg font-semibold leading-tight truncate group-hover:text-primary transition-colors">
-            {property.title}
+            {property.type}
           </h3>
         </CardContent>
       </Card>
