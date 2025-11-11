@@ -35,8 +35,15 @@ export default function ContentPage() {
     return doc(firestore, 'pages', 'header');
   }, [firestore]);
   const { data: headerData, isLoading: isLoadingHeader } = useDoc(headerDocRef);
+  const [logoUrl, setLogoUrl] = useState('');
   const [bookNowText, setBookNowText] = useState('');
   const [bookNowLink, setBookNowLink] = useState('');
+  const [menuHome, setMenuHome] = useState('');
+  const [menuAbout, setMenuAbout] = useState('');
+  const [menuProjects, setMenuProjects] = useState('');
+  const [menuPortfolio, setMenuPortfolio] = useState('');
+  const [menuArticles, setMenuArticles] = useState('');
+  const [menuContact, setMenuContact] = useState('');
 
   const [isSaving, setIsSaving] = useState(false);
 
@@ -54,8 +61,15 @@ export default function ContentPage() {
 
   useEffect(() => {
     if (headerData) {
+      setLogoUrl(headerData.logoUrl || '');
       setBookNowText(headerData.bookNowText || '');
       setBookNowLink(headerData.bookNowLink || '');
+      setMenuHome(headerData.menuHome || 'Home');
+      setMenuAbout(headerData.menuAbout || 'About Us');
+      setMenuProjects(headerData.menuProjects || 'Projects');
+      setMenuPortfolio(headerData.menuPortfolio || 'Portfolio');
+      setMenuArticles(headerData.menuArticles || 'Articles');
+      setMenuContact(headerData.menuContact || 'Contact Us');
     }
   }, [headerData]);
 
@@ -84,8 +98,15 @@ export default function ContentPage() {
       }
       if (headerDocRef) {
         savePromises.push(setDoc(headerDocRef, { 
+          logoUrl,
           bookNowText,
-          bookNowLink
+          bookNowLink,
+          menuHome,
+          menuAbout,
+          menuProjects,
+          menuPortfolio,
+          menuArticles,
+          menuContact,
         }, { merge: true }));
       }
       await Promise.all(savePromises);
@@ -112,115 +133,157 @@ export default function ContentPage() {
   }
   
   return (
-    <div className="p-8">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <Card>
-          <CardHeader>
-            <CardTitle>Top Bar</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div>
-              <Label htmlFor="officeTime">Office Time</Label>
-              <Input
-                id="officeTime"
-                value={officeTime}
-                onChange={(e) => setOfficeTime(e.target.value)}
-                placeholder="e.g., 10:00 AM - 6:00 PM"
-              />
-            </div>
-            <div>
-              <Label htmlFor="phone">Phone Number</Label>
-              <Input
-                id="phone"
-                type="tel"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder="e.g., +8801716955035"
-              />
-            </div>
-            <div>
-              <Label htmlFor="email">Email</Label>
-              <Input
-                id="email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="e.g., infospaceing@gmail.com"
-              />
-            </div>
+    <div className="p-8 space-y-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <Card>
+            <CardHeader>
+                <CardTitle>Top Bar</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+                <div>
+                <Label htmlFor="officeTime">Office Time</Label>
+                <Input
+                    id="officeTime"
+                    value={officeTime}
+                    onChange={(e) => setOfficeTime(e.target.value)}
+                    placeholder="e.g., 10:00 AM - 6:00 PM"
+                />
+                </div>
+                <div>
+                <Label htmlFor="phone">Phone Number</Label>
+                <Input
+                    id="phone"
+                    type="tel"
+                    value={phone}
+                    onChange={(e) => setPhone(e.target.value)}
+                    placeholder="e.g., +8801716955035"
+                />
+                </div>
+                <div>
+                <Label htmlFor="email">Email</Label>
+                <Input
+                    id="email"
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="e.g., infospaceing@gmail.com"
+                />
+                </div>
 
-            <div className="space-y-2 pt-4">
-                <Label>Social Media Links</Label>
-                <div className="flex items-center gap-2">
-                    <Facebook className="h-5 w-5 text-muted-foreground" />
-                    <Input
-                        id="facebookUrl"
-                        value={facebookUrl}
-                        onChange={(e) => setFacebookUrl(e.target.value)}
-                        placeholder="Facebook URL"
-                    />
+                <div className="space-y-2 pt-4">
+                    <Label>Social Media Links</Label>
+                    <div className="flex items-center gap-2">
+                        <Facebook className="h-5 w-5 text-muted-foreground" />
+                        <Input
+                            id="facebookUrl"
+                            value={facebookUrl}
+                            onChange={(e) => setFacebookUrl(e.target.value)}
+                            placeholder="Facebook URL"
+                        />
+                    </div>
+                    <div className="flex items-center gap-2">
+                        <Twitter className="h-5 w-5 text-muted-foreground" />
+                        <Input
+                            id="twitterUrl"
+                            value={twitterUrl}
+                            onChange={(e) => setTwitterUrl(e.target.value)}
+                            placeholder="Twitter URL"
+                        />
+                    </div>
+                    <div className="flex items-center gap-2">
+                        <Instagram className="h-5 w-5 text-muted-foreground" />
+                        <Input
+                            id="instagramUrl"
+                            value={instagramUrl}
+                            onChange={(e) => setInstagramUrl(e.target.value)}
+                            placeholder="Instagram URL"
+                        />
+                    </div>
+                    <div className="flex items-center gap-2">
+                        <Linkedin className="h-5 w-5 text-muted-foreground" />
+                        <Input
+                            id="linkedinUrl"
+                            value={linkedinUrl}
+                            onChange={(e) => setLinkedinUrl(e.target.value)}
+                            placeholder="LinkedIn URL"
+                        />
+                    </div>
                 </div>
-                <div className="flex items-center gap-2">
-                    <Twitter className="h-5 w-5 text-muted-foreground" />
-                    <Input
-                        id="twitterUrl"
-                        value={twitterUrl}
-                        onChange={(e) => setTwitterUrl(e.target.value)}
-                        placeholder="Twitter URL"
-                    />
-                </div>
-                <div className="flex items-center gap-2">
-                    <Instagram className="h-5 w-5 text-muted-foreground" />
-                    <Input
-                        id="instagramUrl"
-                        value={instagramUrl}
-                        onChange={(e) => setInstagramUrl(e.target.value)}
-                        placeholder="Instagram URL"
-                    />
-                </div>
-                <div className="flex items-center gap-2">
-                    <Linkedin className="h-5 w-5 text-muted-foreground" />
-                    <Input
-                        id="linkedinUrl"
-                        value={linkedinUrl}
-                        onChange={(e) => setLinkedinUrl(e.target.value)}
-                        placeholder="LinkedIn URL"
-                    />
-                </div>
-            </div>
-          </CardContent>
-        </Card>
+            </CardContent>
+            </Card>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Header</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-             <div>
-              <Label htmlFor="bookNowText">Button Text</Label>
-              <Input
-                id="bookNowText"
-                value={bookNowText}
-                onChange={(e) => setBookNowText(e.target.value)}
-                placeholder="e.g., Book Now"
-              />
-            </div>
-            <div>
-              <Label htmlFor="bookNowLink">Button Link</Label>
-              <Input
-                id="bookNowLink"
-                value={bookNowLink}
-                onChange={(e) => setBookNowLink(e.target.value)}
-                placeholder="e.g., /booking"
-              />
-            </div>
-             <div className="pt-4">
-                <Label>Menu Items</Label>
-                 <p className="text-muted-foreground text-sm mt-2">Menu management coming soon.</p>
-             </div>
-          </CardContent>
-        </Card>
+            <Card>
+            <CardHeader>
+                <CardTitle>Header</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+                <div>
+                    <Label htmlFor="logoUrl">Logo Image URL</Label>
+                    <Input
+                        id="logoUrl"
+                        value={logoUrl}
+                        onChange={(e) => setLogoUrl(e.target.value)}
+                        placeholder="https://example.com/logo.png"
+                    />
+                     <p className="text-xs text-muted-foreground mt-1">Paste the URL of your hosted logo image.</p>
+                </div>
+                <div>
+                <Label htmlFor="bookNowText">Button Text</Label>
+                <Input
+                    id="bookNowText"
+                    value={bookNowText}
+                    onChange={(e) => setBookNowText(e.target.value)}
+                    placeholder="e.g., Book Now"
+                />
+                </div>
+                <div>
+                <Label htmlFor="bookNowLink">Button Link</Label>
+                <Input
+                    id="bookNowLink"
+                    value={bookNowLink}
+                    onChange={(e) => setBookNowLink(e.target.value)}
+                    placeholder="e.g., /booking"
+                />
+                </div>
+            </CardContent>
+            </Card>
       </div>
+
+      <Card>
+        <CardHeader>
+            <CardTitle>Navigation Menu</CardTitle>
+        </CardHeader>
+        <CardContent>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                <div>
+                    <Label htmlFor="menuHome">Home</Label>
+                    <Input id="menuHome" value={menuHome} onChange={(e) => setMenuHome(e.target.value)} />
+                </div>
+                <div>
+                    <Label htmlFor="menuAbout">About Us</Label>
+                    <Input id="menuAbout" value={menuAbout} onChange={(e) => setMenuAbout(e.target.value)} />
+                </div>
+                <div>
+                    <Label htmlFor="menuProjects">Projects</Label>
+                    <Input id="menuProjects" value={menuProjects} onChange={(e) => setMenuProjects(e.target.value)} />
+                </div>
+                <div>
+                    <Label htmlFor="menuPortfolio">Portfolio</Label>
+                    <Input id="menuPortfolio" value={menuPortfolio} onChange={(e) => setMenuPortfolio(e.target.value)} />
+                </div>
+                <div>
+                    <Label htmlFor="menuArticles">Articles</Label>
+                    <Input id="menuArticles" value={menuArticles} onChange={(e) => setMenuArticles(e.target.value)} />
+                </div>
+                <div>
+                    <Label htmlFor="menuContact">Contact Us</Label>
+                    <Input id="menuContact" value={menuContact} onChange={(e) => setMenuContact(e.target.value)} />
+                </div>
+            </div>
+            <p className="text-muted-foreground text-sm mt-4">Note: Sub-menu items are not editable here. To change sub-menus, the application code must be updated.</p>
+        </CardContent>
+      </Card>
+
 
       <div className="mt-8">
         <Button onClick={handleSave} disabled={isSaving} size="lg">

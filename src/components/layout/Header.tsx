@@ -24,35 +24,6 @@ import {
 import { useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc } from 'firebase/firestore';
 
-
-const navLinks = [
-  { href: '/', label: 'Home' },
-  { href: '/about', label: 'About Us' },
-  { 
-    href: '/projects', 
-    label: 'Projects',
-    submenu: [
-        { href: '/projects/construction', label: 'Construction' },
-        { href: '/projects/developer', label: 'Developer' },
-        { href: '/projects/interior-installation', label: 'Interior Installation' },
-        { href: '/projects/landscaping', label: 'Landscaping' },
-    ]
-  },
-  { 
-    href: '/portfolio', 
-    label: 'Portfolio',
-    submenu: [
-        { href: '/portfolio/commercial-building', label: 'Commercial Building' },
-        { href: '/portfolio/residential-building', label: 'Residential Building' },
-        { href: '/portfolio/religious-building', label: 'Religious Building' },
-        { href: '/portfolio/interior-design', label: 'Interior Design' },
-        { href: '/portfolio/landscaping', label: 'Landscaping' },
-    ]
-  },
-  { href: '/articles', label: 'Articles' },
-  { href: '/contact', label: 'Contact Us' },
-];
-
 export default function Header() {
   const pathname = usePathname();
   const firestore = useFirestore();
@@ -64,8 +35,37 @@ export default function Header() {
 
   const { data: headerData } = useDoc(headerDocRef);
 
+  const logoUrl = headerData?.logoUrl;
   const bookNowText = headerData?.bookNowText || 'Book now';
   const bookNowLink = headerData?.bookNowLink || '/booking';
+
+  const navLinks = [
+    { href: '/', label: headerData?.menuHome || 'Home' },
+    { href: '/about', label: headerData?.menuAbout || 'About Us' },
+    { 
+      href: '/projects', 
+      label: headerData?.menuProjects || 'Projects',
+      submenu: [
+          { href: '/projects/construction', label: 'Construction' },
+          { href: '/projects/developer', label: 'Developer' },
+          { href: '/projects/interior-installation', label: 'Interior Installation' },
+          { href: '/projects/landscaping', label: 'Landscaping' },
+      ]
+    },
+    { 
+      href: '/portfolio', 
+      label: headerData?.menuPortfolio || 'Portfolio',
+      submenu: [
+          { href: '/portfolio/commercial-building', label: 'Commercial Building' },
+          { href: '/portfolio/residential-building', label: 'Residential Building' },
+          { href: '/portfolio/religious-building', label: 'Religious Building' },
+          { href: '/portfolio/interior-design', label: 'Interior Design' },
+          { href: '/portfolio/landscaping', label: 'Landscaping' },
+      ]
+    },
+    { href: '/articles', label: headerData?.menuArticles || 'Articles' },
+    { href: '/contact', label: headerData?.menuContact || 'Contact Us' },
+  ];
 
   return (
     <div className="sticky top-0 z-50 w-full">
@@ -74,7 +74,7 @@ export default function Header() {
         <div className="container flex h-14 items-center">
           <div className="mr-4 flex md:mr-6">
             <Link href="/" className="flex items-center space-x-2">
-              <Logo className="h-8 w-auto" />
+              <Logo className="h-8 w-auto" logoUrl={logoUrl} />
             </Link>
           </div>
 
@@ -126,7 +126,7 @@ export default function Header() {
               </SheetTrigger>
               <SheetContent side="left">
                 <Link href="/" className="mr-6 flex items-center space-x-2">
-                  <Logo className="h-8 w-auto" />
+                  <Logo className="h-8 w-auto" logoUrl={logoUrl} />
                 </Link>
                 <div className="mt-6 flex flex-col space-y-2">
                   {navLinks.map((link) => link.submenu ? (

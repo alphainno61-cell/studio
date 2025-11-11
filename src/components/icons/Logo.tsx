@@ -1,7 +1,26 @@
 
 import { cn } from "@/lib/utils"
+import Image from "next/image"
 
-export function Logo({ className, ...props }: React.ComponentProps<"svg">) {
+interface LogoProps extends React.ComponentProps<"svg"> {
+  logoUrl?: string;
+}
+
+export function Logo({ className, logoUrl, ...props }: LogoProps) {
+  if (logoUrl) {
+    return (
+      <div className={cn("relative", className)} style={{height: '2rem', width: 'auto', aspectRatio: '4/1'}}>
+         <Image
+            src={logoUrl}
+            alt="Space Engineering Logo"
+            fill
+            className="object-contain"
+            sizes="10vw"
+          />
+      </div>
+    );
+  }
+
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
