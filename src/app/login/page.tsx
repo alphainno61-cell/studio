@@ -24,8 +24,9 @@ export default function LoginPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   React.useEffect(() => {
+    if (!auth) return;
     const unsubscribe = onAuthStateChanged(auth, (user) => {
-      if (user && !user.isAnonymous) {
+      if (user) {
         setIsSubmitting(false);
         localStorage.setItem('isLoggedIn', 'true');
         toast({
@@ -33,6 +34,9 @@ export default function LoginPage() {
           description: 'Welcome to your dashboard.',
         });
         router.push('/dashboard');
+      } else {
+        // Handle case where user is not logged in or session expired
+        localStorage.removeItem('isLoggedIn');
       }
     });
 
@@ -41,6 +45,14 @@ export default function LoginPage() {
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!auth) {
+        toast({
+            variant: 'destructive',
+            title: 'Login Failed',
+            description: 'Authentication service not available.',
+        });
+        return;
+    }
     setIsSubmitting(true);
     signInWithEmailAndPassword(auth, email, password)
       .catch((error) => {
