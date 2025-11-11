@@ -25,7 +25,7 @@ const heroSlides = [
   {
     title: "Space Engineering",
     description: "The perfect property is just a click away. Discover homes, apartments, and commercial spaces with Space Engineering.",
-    videoUrl: "https://videos.pexels.com/video-files/3254012/3254012-hd_1920_1080_25fps.mp4",
+    videoUrl: "https://videos.pexels.com/video-files/8254784/8254784-hd_1920_1080_25fps.mp4",
   },
   {
     title: "Innovative Living Spaces",
