@@ -71,10 +71,8 @@ export default function Home() {
               </CarouselItem>
             ))}
           </CarouselContent>
-           <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex gap-4">
-            <CarouselPrevious className="relative translate-y-0 left-0 right-0 top-0 h-12 w-12 text-white bg-white/20 hover:bg-white/30 border-white/50" />
-            <CarouselNext className="relative translate-y-0 left-0 right-0 top-0 h-12 w-12 text-white bg-white/20 hover:bg-white/30 border-white/50" />
-          </div>
+           <CarouselPrevious className="absolute left-4 top-1/2 -translate-y-1/2 z-20 h-12 w-12 text-white bg-white/20 hover:bg-white/30 border-white/50" />
+           <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2 z-20 h-12 w-12 text-white bg-white/20 hover:bg-white/30 border-white/50" />
         </Carousel>
       </section>
 
