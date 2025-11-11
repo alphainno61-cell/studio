@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -14,6 +15,7 @@ export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [showEmail, setShowEmail] = useState(true);
   const router = useRouter();
   const { toast } = useToast();
 
@@ -39,6 +41,10 @@ export default function LoginPage() {
     setShowPassword(!showPassword);
   };
 
+  const toggleEmailVisibility = () => {
+    setShowEmail(!showEmail);
+  };
+
   return (
     <div className="flex items-center justify-center min-h-screen bg-primary/5 py-12">
       <Card className="w-full max-w-md">
@@ -50,14 +56,28 @@ export default function LoginPage() {
           <CardContent className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
-              <Input
-                id="email"
-                type="email"
-                placeholder="you@example.com"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-              />
+              <div className="relative">
+                <Input
+                  id="email"
+                  type={showEmail ? 'email' : 'password'}
+                  placeholder="you@example.com"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="pr-10"
+                />
+                <button
+                  type="button"
+                  className="absolute inset-y-0 right-0 flex items-center pr-3"
+                  onClick={toggleEmailVisibility}
+                >
+                  {showEmail ? (
+                    <EyeOff className="h-5 w-5 text-muted-foreground" />
+                  ) : (
+                    <Eye className="h-5 w-5 text-muted-foreground" />
+                  )}
+                </button>
+              </div>
             </div>
             <div className="space-y-2">
               <Label htmlFor="password">Password</Label>
