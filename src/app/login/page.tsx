@@ -28,15 +28,11 @@ export default function LoginPage() {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       if (user) {
         setIsSubmitting(false);
-        localStorage.setItem('isLoggedIn', 'true');
         toast({
           title: 'Login Successful',
           description: 'Welcome to your dashboard.',
         });
         router.push('/dashboard');
-      } else {
-        // Handle case where user is not logged in or session expired
-        localStorage.removeItem('isLoggedIn');
       }
     });
 
@@ -139,12 +135,6 @@ export default function LoginPage() {
             <Button className="w-full" type="submit" disabled={isSubmitting}>
               {isSubmitting ? 'Logging in...' : 'Login'}
             </Button>
-            <div className="text-center text-sm text-muted-foreground">
-              Don't have an account?{' '}
-              <Link href="/signup" className="font-medium text-primary hover:underline">
-                Sign up
-              </Link>
-            </div>
           </CardFooter>
         </form>
       </Card>
