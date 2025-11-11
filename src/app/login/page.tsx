@@ -11,7 +11,7 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '@/firebase';
-import { signInWithEmailAndPassword } from 'firebase/auth';
+import { signInWithEmailAndPassword, onAuthStateChanged } from 'firebase/auth';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('example@gmail.com');
@@ -21,28 +21,36 @@ export default function LoginPage() {
   const router = useRouter();
   const { toast } = useToast();
   const auth = useAuth();
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleLogin = (e: React.FormEvent) => {
-    e.preventDefault();
-    signInWithEmailAndPassword(auth, email, password)
-      .then((userCredential) => {
-        // Signed in 
-        const user = userCredential.user;
+  React.useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      if (user && !user.isAnonymous) {
+        setIsSubmitting(false);
         localStorage.setItem('isLoggedIn', 'true');
         toast({
           title: 'Login Successful',
           description: 'Welcome to your dashboard.',
         });
         router.push('/dashboard');
-      })
+      }
+    });
+
+    return () => unsubscribe();
+  }, [auth, router, toast]);
+
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    signInWithEmailAndPassword(auth, email, password)
       .catch((error) => {
-        const errorCode = error.code;
         const errorMessage = error.message;
         toast({
           variant: 'destructive',
           title: 'Login Failed',
           description: errorMessage || 'Please check your email and password.',
         });
+        setIsSubmitting(false);
       });
   };
 
@@ -116,7 +124,9 @@ export default function LoginPage() {
             </div>
           </CardContent>
           <CardFooter className="flex flex-col gap-4">
-            <Button className="w-full" type="submit">Login</Button>
+            <Button className="w-full" type="submit" disabled={isSubmitting}>
+              {isSubmitting ? 'Logging in...' : 'Login'}
+            </Button>
             <div className="text-center text-sm text-muted-foreground">
               Don't have an account?{' '}
               <Link href="/signup" className="font-medium text-primary hover:underline">
