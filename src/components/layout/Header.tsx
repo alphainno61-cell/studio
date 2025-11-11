@@ -24,17 +24,50 @@ import {
 import { useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc } from 'firebase/firestore';
 
+export interface HeaderData {
+    logoUrl?: string;
+    bookNowText?: string;
+    bookNowLink?: string;
+    menu?: {
+        home?: string;
+        about?: string;
+        projects?: string;
+        portfolio?: string;
+        articles?: string;
+        contact?: string;
+        projectsSubMenu?: {
+            construction?: string;
+            developer?: string;
+            interior?: string;
+            landscaping?: string;
+        };
+        portfolioSubMenu?: {
+            commercial?: string;
+            residential?: string;
+            religious?: string;
+            interiorDesign?: string;
+            landscaping?: string;
+        };
+    };
+}
 
-export default function Header() {
+interface HeaderProps {
+    previewData?: HeaderData;
+}
+
+export default function Header({ previewData }: HeaderProps) {
   const pathname = usePathname();
   const firestore = useFirestore();
 
   const headerDocRef = useMemoFirebase(() => {
-    if (!firestore) return null;
+    // Do not fetch if preview data is provided
+    if (!firestore || previewData) return null;
     return doc(firestore, 'pages', 'header');
-  }, [firestore]);
+  }, [firestore, previewData]);
 
-  const { data: headerData } = useDoc(headerDocRef);
+  const { data: headerDataFromHook } = useDoc(headerDocRef);
+  
+  const headerData = previewData || headerDataFromHook;
 
   const logoUrl = headerData?.logoUrl;
   const bookNowText = headerData?.bookNowText || 'Book now';

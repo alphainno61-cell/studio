@@ -7,14 +7,30 @@ import Link from 'next/link';
 import { useFirestore, useDoc } from '@/firebase';
 import { doc } from 'firebase/firestore';
 
-export default function TopBar() {
+export interface TopBarData {
+  officeTime?: string;
+  phone?: string;
+  email?: string;
+  facebookUrl?: string;
+  twitterUrl?: string;
+  instagramUrl?: string;
+  linkedinUrl?: string;
+}
+
+interface TopBarProps {
+  previewData?: TopBarData;
+}
+
+export default function TopBar({ previewData }: TopBarProps) {
   const firestore = useFirestore();
   const topBarDocRef = useMemo(() => {
-    if (!firestore) return null;
+    if (!firestore || previewData) return null; // Don't fetch if preview data is provided
     return doc(firestore, 'pages', 'topbar');
-  }, [firestore]);
+  }, [firestore, previewData]);
 
-  const { data: topBarData } = useDoc(topBarDocRef);
+  const { data: topBarDataFromHook } = useDoc(topBarDocRef);
+
+  const topBarData = previewData || topBarDataFromHook;
 
   const officeTime = topBarData?.officeTime || 'Office Time: 10:00 AM - 6:00 PM';
   const phone = topBarData?.phone || '+8801716955035';

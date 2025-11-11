@@ -12,12 +12,13 @@ import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Facebook, Instagram, Linkedin, Twitter, Upload } from 'lucide-react';
 import Image from 'next/image';
+import { HeaderPreview } from '@/components/dashboard/HeaderPreview';
 
 export default function ContentPage() {
   const firestore = useFirestore();
   const { toast } = useToast();
 
-  // TopBar Section State & Refs
+  // TopBar Section State
   const topBarDocRef = useMemo(() => {
     if (!firestore) return null;
     return doc(firestore, 'pages', 'topbar');
@@ -31,7 +32,7 @@ export default function ContentPage() {
   const [instagramUrl, setInstagramUrl] = useState('');
   const [linkedinUrl, setLinkedinUrl] = useState('');
 
-  // Header Section State & Refs
+  // Header Section State
   const headerDocRef = useMemo(() => {
     if (!firestore) return null;
     return doc(firestore, 'pages', 'header');
@@ -64,9 +65,9 @@ export default function ContentPage() {
   const [subMenuInteriorDesign, setSubMenuInteriorDesign] = useState('Interior Design');
   const [subMenuPortfolioLandscaping, setSubMenuPortfolioLandscaping] = useState('Landscaping');
 
-
   const [isSaving, setIsSaving] = useState(false);
 
+  // Populate state from Firestore on initial load
   useEffect(() => {
     if (topBarData) {
       setOfficeTime(topBarData.officeTime || '');
@@ -91,13 +92,10 @@ export default function ContentPage() {
       setMenuPortfolio(headerData.menu?.portfolio || 'Portfolio');
       setMenuArticles(headerData.menu?.articles || 'Articles');
       setMenuContact(headerData.menu?.contact || 'Contact Us');
-
-      // Set sub-menu state from Firestore
       setSubMenuConstruction(headerData.menu?.projectsSubMenu?.construction || 'Construction');
       setSubMenuDeveloper(headerData.menu?.projectsSubMenu?.developer || 'Developer');
       setSubMenuInterior(headerData.menu?.projectsSubMenu?.interior || 'Interior Installation');
       setSubMenuLandscaping(headerData.menu?.projectsSubMenu?.landscaping || 'Landscaping');
-
       setSubMenuCommBuilding(headerData.menu?.portfolioSubMenu?.commercial || 'Commercial Building');
       setSubMenuResiBuilding(headerData.menu?.portfolioSubMenu?.residential || 'Residential Building');
       setSubMenuRelBuilding(headerData.menu?.portfolioSubMenu?.religious || 'Religious Building');
@@ -105,6 +103,35 @@ export default function ContentPage() {
       setSubMenuPortfolioLandscaping(headerData.menu?.portfolioSubMenu?.landscaping || 'Landscaping');
     }
   }, [headerData]);
+
+  // Data for the preview component
+  const previewTopBarData = { officeTime, phone, email, facebookUrl, twitterUrl, instagramUrl, linkedinUrl };
+  const previewHeaderData = {
+    logoUrl: logoPreview || logoUrl,
+    bookNowText,
+    bookNowLink,
+    menu: {
+      home: menuHome,
+      about: menuAbout,
+      projects: menuProjects,
+      portfolio: menuPortfolio,
+      articles: menuArticles,
+      contact: menuContact,
+      projectsSubMenu: {
+        construction: subMenuConstruction,
+        developer: subMenuDeveloper,
+        interior: subMenuInterior,
+        landscaping: subMenuLandscaping
+      },
+      portfolioSubMenu: {
+        commercial: subMenuCommBuilding,
+        residential: subMenuResiBuilding,
+        religious: subMenuRelBuilding,
+        interiorDesign: subMenuInteriorDesign,
+        landscaping: subMenuPortfolioLandscaping
+      }
+    }
+  };
 
   const handleLogoChange = (e: ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
@@ -139,31 +166,10 @@ export default function ContentPage() {
     try {
       const savePromises = [];
       if (topBarDocRef) {
-        savePromises.push(setDoc(topBarDocRef, { officeTime, phone, email, facebookUrl, twitterUrl, instagramUrl, linkedinUrl }, { merge: true }));
+        savePromises.push(setDoc(topBarDocRef, previewTopBarData, { merge: true }));
       }
       if (headerDocRef) {
-        const menuData = {
-          home: menuHome,
-          about: menuAbout,
-          projects: menuProjects,
-          portfolio: menuPortfolio,
-          articles: menuArticles,
-          contact: menuContact,
-          projectsSubMenu: {
-            construction: subMenuConstruction,
-            developer: subMenuDeveloper,
-            interior: subMenuInterior,
-            landscaping: subMenuLandscaping
-          },
-          portfolioSubMenu: {
-            commercial: subMenuCommBuilding,
-            residential: subMenuResiBuilding,
-            religious: subMenuRelBuilding,
-            interiorDesign: subMenuInteriorDesign,
-            landscaping: subMenuPortfolioLandscaping
-          }
-        };
-        savePromises.push(setDoc(headerDocRef, { logoUrl: newLogoUrl, bookNowText, bookNowLink, menu: menuData }, { merge: true }));
+        savePromises.push(setDoc(headerDocRef, { ...previewHeaderData, logoUrl: newLogoUrl }, { merge: true }));
       }
 
       await Promise.all(savePromises);
@@ -184,6 +190,8 @@ export default function ContentPage() {
   
   return (
     <div className="p-8 space-y-8">
+      <HeaderPreview topBarData={previewTopBarData} headerData={previewHeaderData} />
+      
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <Card>
           <CardHeader>
