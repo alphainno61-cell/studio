@@ -74,21 +74,19 @@ const NavMenuItem: React.FC<{ link: any; pathname: string | null }> = ({ link, p
 
   return (
     <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
-      <DropdownMenuTrigger
-        asChild
-        onMouseEnter={() => setIsOpen(true)}
-        onMouseLeave={() => setIsOpen(false)}
-      >
-        <div
-          className={cn(
-            'transition-colors hover:bg-transparent hover:text-foreground/80 flex items-center gap-1 cursor-pointer px-4 py-2 outline-none',
-            pathname.startsWith(link.href) ? 'text-foreground' : 'text-foreground/60'
-          )}
-        >
-          {link.label}
-          <ChevronDown className="h-4 w-4" />
-        </div>
-      </DropdownMenuTrigger>
+      <div onMouseEnter={() => setIsOpen(true)} onMouseLeave={() => setIsOpen(false)}>
+        <DropdownMenuTrigger asChild>
+          <div
+            className={cn(
+              'transition-colors hover:bg-transparent hover:text-foreground/80 flex items-center gap-1 cursor-pointer px-4 py-2 outline-none',
+              pathname.startsWith(link.href) ? 'text-foreground' : 'text-foreground/60'
+            )}
+          >
+            {link.label}
+            <ChevronDown className="h-4 w-4" />
+          </div>
+        </DropdownMenuTrigger>
+      </div>
       <DropdownMenuContent
         onMouseEnter={() => setIsOpen(true)}
         onMouseLeave={() => setIsOpen(false)}
