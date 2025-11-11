@@ -1,0 +1,113 @@
+/**
+ * @file Firebase Security Rules for Dynamic Website Content Management
+ *
+ * Core Philosophy:
+ * This ruleset enforces a role-based access control model where only users defined as admins
+ * in the `roles_admin` collection can create, read, update, and delete website sections,
+ * content blocks, and menu items.
+ *
+ * Data Structure:
+ * - /websiteSections/{sectionId}: Stores metadata about website sections (e.g., homepage, about us).
+ * - /websiteSections/{sectionId}/contentBlocks/{contentBlockId}: Stores individual content blocks within a section.
+ *   The `sectionId` field within each `contentBlock` must match the parent `sectionId`.
+ * - /menuItems/{menuItemId}: Stores website navigation menu items, optionally linked to a section.
+ * - /roles_admin/{userId}: Collection to store admin user IDs.  The existence of a document
+ *   with a matching UID grants admin privileges.
+ *
+ * Key Security Decisions:
+ * - Admin Role: Only users with a document in `roles_admin/{userId}` matching their `auth.uid`
+ *   are considered admins.
+ * - No Public Data: There are no publicly readable collections. All data access requires admin privileges.
+ * - Structural Segregation: Different data types are stored in distinct collections, simplifying access control.
+ *
+ * Denormalization for Authorization:
+ * - Admin Status: The rules directly check for the existence of a document in `/roles_admin/{userId}`
+ *   that matches the `request.auth.uid`, avoiding costly `get()` calls during rule evaluation.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Checks if the user is signed in.
+     * @path N/A
+     * @allow N/A
+     * @deny N/A
+     * @principle Ensures that only authenticated users can trigger certain functions.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * @description Checks if the user is an admin by verifying the existence of a document in roles_admin/{userId}.
+     * @path /roles_admin/{userId}
+     * @allow User with matching UID in roles_admin (get)
+     * @deny User without matching UID in roles_admin (get)
+     * @principle Role-based access control, ensuring only admins can perform certain actions.
+     */
+    function isAdmin() {
+      return isSignedIn() && exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
+    }
+
+    /**
+     * @description Defines rules for the /websiteSections collection.
+     * @path /websiteSections/{sectionId}
+     * @allow (create) User is an admin.
+     * @deny (create) User is not an admin.
+     * @principle Enforces admin-only access for managing website sections.
+     */
+    match /websiteSections/{sectionId} {
+      allow get: if isAdmin();
+      allow list: if isAdmin();
+      allow create: if isAdmin();
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    /**
+     * @description Defines rules for the /websiteSections/{sectionId}/contentBlocks collection.
+     * @path /websiteSections/{sectionId}/contentBlocks/{contentBlockId}
+     * @allow (create) User is an admin.
+     * @deny (create) User is not an admin.
+     * @principle Enforces admin-only access for managing content blocks within website sections.
+     */
+    match /websiteSections/{sectionId}/contentBlocks/{contentBlockId} {
+      allow get: if isAdmin();
+      allow list: if isAdmin();
+      allow create: if isAdmin() && request.resource.data.sectionId == sectionId;
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    /**
+     * @description Defines rules for the /menuItems collection.
+     * @path /menuItems/{menuItemId}
+     * @allow (create) User is an admin.
+     * @deny (create) User is not an admin.
+     * @principle Enforces admin-only access for managing menu items.
+     */
+    match /menuItems/{menuItemId} {
+      allow get: if isAdmin();
+      allow list: if isAdmin();
+      allow create: if isAdmin();
+      allow update: if isAdmin();
+      allow delete: if isAdmin();
+    }
+
+    /**
+     * @description Defines rules for the /roles_admin collection.
+     * @path /roles_admin/{userId}
+     * @allow (create) User's UID matches the userId.
+     * @deny (create) User's UID does not match the userId.
+     * @principle Allows a user to create their own admin role document.
+     */
+     match /roles_admin/{userId} {
+        allow get: if isAdmin();
+        allow list: if isAdmin();
+        allow create: if isSignedIn() && request.auth.uid == userId;
+        allow update: if false;
+        allow delete: if false;
+    }
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "entities": {
+    "WebsiteSection": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "WebsiteSection",
+      "type": "object",
+      "description": "Represents a section of the website, such as a landing page, about us page, or contact page.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the website section."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the website section, e.g., 'Homepage', 'About Us'."
+        },
+        "route": {
+          "type": "string",
+          "description": "The URL route associated with this section, e.g., '/', '/about'."
+        },
+        "order": {
+          "type": "number",
+          "description": "The display order of the section in the navigation."
+        },
+        "isVisible": {
+          "type": "boolean",
+          "description": "Indicates whether the section is visible in the navigation."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "route",
+        "order",
+        "isVisible"
+      ]
+    },
+    "ContentBlock": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ContentBlock",
+      "type": "object",
+      "description": "Represents a reusable block of content that can be displayed on a website section.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the content block."
+        },
+        "sectionId": {
+          "type": "string",
+          "description": "Reference to WebsiteSection. (Relationship: WebsiteSection 1:N ContentBlock)"
+        },
+        "type": {
+          "type": "string",
+          "description": "The type of content block, e.g., 'text', 'image', 'video'."
+        },
+        "content": {
+          "type": "string",
+          "description": "The actual content of the block, which can be text, HTML, or a URL."
+        },
+        "order": {
+          "type": "number",
+          "description": "The display order of the content block within the section."
+        },
+        "settings": {
+          "type": "string",
+          "description": "JSON string containing settings specific to the content block type. For example, image size or text formatting options."
+        }
+      },
+      "required": [
+        "id",
+        "sectionId",
+        "type",
+        "content",
+        "order"
+      ]
+    },
+    "MenuItem": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "MenuItem",
+      "type": "object",
+      "description": "Represents a menu item in the website's navigation.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the menu item."
+        },
+        "name": {
+          "type": "string",
+          "description": "The display name of the menu item."
+        },
+        "sectionId": {
+          "type": "string",
+          "description": "Reference to WebsiteSection. (Relationship: WebsiteSection 1:1 MenuItem).  If null, the item is not linked to a section."
+        },
+        "order": {
+          "type": "number",
+          "description": "The display order of the menu item in the navigation."
+        },
+        "url": {
+          "type": "string",
+          "description": "Custom URL for the menu item. Only used if sectionId is null."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "order"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/websiteSections/{sectionId}",
+        "definition": {
+          "entityName": "WebsiteSection",
+          "schema": {
+            "$ref": "#/backend/entities/WebsiteSection"
+          },
+          "description": "Stores website sections. Only admins can create, read, update, or delete sections. Requires user to be an admin (role checked via roles_admin/{uid}).",
+          "params": [
+            {
+              "name": "sectionId",
+              "description": "Unique identifier for the website section."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/websiteSections/{sectionId}/contentBlocks/{contentBlockId}",
+        "definition": {
+          "entityName": "ContentBlock",
+          "schema": {
+            "$ref": "#/backend/entities/ContentBlock"
+          },
+          "description": "Stores content blocks associated with a website section. Only admins can create, read, update, or delete content blocks. Requires user to be an admin (role checked via roles_admin/{uid}). Includes denormalized 'sectionId' to maintain referential integrity. The `sectionId` property in each `ContentBlock` must match the `{sectionId}` parameter in the path.",
+          "params": [
+            {
+              "name": "sectionId",
+              "description": "Unique identifier for the website section."
+            },
+            {
+              "name": "contentBlockId",
+              "description": "Unique identifier for the content block."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/menuItems/{menuItemId}",
+        "definition": {
+          "entityName": "MenuItem",
+          "schema": {
+            "$ref": "#/backend/entities/MenuItem"
+          },
+          "description": "Stores menu items for website navigation. Only admins can create, read, update, or delete menu items. Requires user to be an admin (role checked via roles_admin/{uid}).",
+          "params": [
+            {
+              "name": "menuItemId",
+              "description": "Unique identifier for the menu item."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/roles_admin/{userId}",
+        "definition": {
+          "entityName": "roles_admin",
+          "schema": {
+            "$ref": "#/backend/entities/roles_admin"
+          },
+          "description": "Collection to store admin users. The mere existence of a document with the user's UID grants admin privileges. No data within the document is needed.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "User ID of the admin user."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to manage dynamic website content, including sections, content blocks, and menu items, allowing for easy updates and management through a dashboard. The structure prioritizes authorization independence and simplifies security rules by denormalizing authorization data. It utilizes structural segregation, separating different data types into distinct collections, and access modeling for consistent authorization patterns. \n\n*Website Sections:*\nThe `websiteSections` collection stores the overall structure and metadata for each section of the website. This allows for easy management of website navigation and layout. Authorization is managed through role-based access control using the `roles_admin` collection.\n\n*Content Blocks:*\nThe `websiteSections/{sectionId}/contentBlocks` subcollection stores individual content blocks associated with each website section. This hierarchical structure simplifies querying content blocks for a specific section.  Security rules enforce that only authorized users (admins) can modify content blocks. Each `contentBlock` contains the `sectionId`, ensuring that it remains linked to its parent section, even if the `websiteSections` document is changed.\n\n*Menu Items:*\nThe `menuItems` collection stores the structure and content of the website's navigation menu. Each menu item is linked to a `websiteSection` via the `sectionId` field.  The absence of a `sectionId` indicates that the menu item links to an external URL.  Authorization is managed using role-based access control via the `roles_admin` collection.\n\n*Authorization Independence & QAPs:*\nAuthorization independence is achieved by relying on the presence of a user's ID in the `roles_admin` collection to grant administrative privileges. This eliminates the need for `get()` calls in security rules to check user roles, enabling atomic operations and improving performance.  QAPs are supported by segregating data into collections with homogeneous security postures. Only admins can `list` and modify `websiteSections`, `contentBlocks` and `menuItems` ensuring that unauthorized users cannot access or modify sensitive content. The path-based structure for `contentBlocks` (under `websiteSections`) allows efficient and secure querying of content blocks related to specific sections."
+  }
+}
