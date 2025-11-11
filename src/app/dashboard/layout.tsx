@@ -49,6 +49,7 @@ export default function DashboardLayout({
   const pathname = usePathname();
   const router = useRouter();
   const { user, isUserLoading } = useUser();
+  const [isHomepageOpen, setIsHomepageOpen] = React.useState(false);
   const [isProjectsOpen, setIsProjectsOpen] = React.useState(false);
   const [isPortfolioOpen, setIsPortfolioOpen] = React.useState(false);
 
@@ -59,6 +60,9 @@ export default function DashboardLayout({
   }, [user, isUserLoading, router]);
 
   React.useEffect(() => {
+    if (pathname.startsWith('/dashboard/content')) {
+      setIsHomepageOpen(true);
+    }
     if (pathname.startsWith('/dashboard/projects')) {
       setIsProjectsOpen(true);
     }
@@ -103,14 +107,27 @@ export default function DashboardLayout({
               </SidebarMenuButton>
             </SidebarMenuItem>
             
-            <SidebarMenuItem>
-                <SidebarMenuButton asChild isActive={pathname === '/dashboard/content'}>
-                    <Link href="/dashboard/content">
-                        <Newspaper />
-                        <span>Homepage</span>
-                    </Link>
-                </SidebarMenuButton>
-            </SidebarMenuItem>
+            <Collapsible open={isHomepageOpen} onOpenChange={setIsHomepageOpen} className="w-full">
+              <SidebarMenuItem>
+                <CollapsibleTrigger asChild>
+                  <SidebarMenuButton isActive={pathname.startsWith('/dashboard/content')} className="w-full">
+                    <Newspaper />
+                    <span>Homepage</span>
+                    <ChevronDown className={cn("ml-auto h-4 w-4 shrink-0 transition-transform", isHomepageOpen && "rotate-180")} />
+                  </SidebarMenuButton>
+                </CollapsibleTrigger>
+              </SidebarMenuItem>
+              <CollapsibleContent asChild>
+                <SidebarMenuSub>
+                  <li>
+                    <SidebarMenuSubButton asChild isActive={pathname === '/dashboard/content'}>
+                      <Link href="/dashboard/content">Header & Top Bar</Link>
+                    </SidebarMenuSubButton>
+                  </li>
+                </SidebarMenuSub>
+              </CollapsibleContent>
+            </Collapsible>
+            
             <SidebarMenuItem>
                 <SidebarMenuButton asChild isActive={pathname === '/dashboard/content/about'}>
                     <Link href="#">
