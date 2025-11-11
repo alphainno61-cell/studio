@@ -11,24 +11,71 @@ import PortfolioCard from "@/components/properties/PortfolioCard";
 import Image from "next/image";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
+import Autoplay from "embla-carousel-autoplay";
+
+
+const heroSlides = [
+  {
+    title: "Space Engineering",
+    description: "The perfect property is just a click away. Discover homes, apartments, and commercial spaces with Space Engineering.",
+    imageUrl: "https://picsum.photos/seed/hero-bg-1/1920/1080",
+  },
+  {
+    title: "Innovative Living Spaces",
+    description: "Experience the future of urban living with our cutting-edge designs and sustainable architecture.",
+    imageUrl: "https://picsum.photos/seed/hero-bg-2/1920/1080",
+  },
+  {
+    title: "Your Trust, Our Foundation",
+    description: "Building relationships and communities with every project we deliver.",
+    imageUrl: "https://picsum.photos/seed/hero-bg-3/1920/1080",
+  },
+];
 
 export default function Home() {
   const featuredProperties = properties.slice(0, 8);
   const portfolioProperties = properties.slice(0, 8);
   const portfolioTitles = ["Commercial Building", "Residential Building", "Religious Building", "Interior Design", "Landscaping"];
 
-  const heroTitle = "Space Engineering";
-  const heroDescription = "The perfect property is just a click away. Discover homes, apartments, and commercial spaces with Space Engineering.";
-
   return (
     <div className="flex flex-col min-h-screen">
       {/* Hero Section */}
-      <section className="relative h-[60vh] md:h-[70vh] flex items-center justify-center text-center bg-cover bg-center" style={{ backgroundImage: "url('https://picsum.photos/seed/hero-bg/1920/1080')" }}>
-        <div className="absolute inset-0 bg-black/50" />
-        <div className="relative z-10 container mx-auto px-4 text-white">
-          <h1 className="font-headline text-4xl md:text-6xl font-bold">{heroTitle}</h1>
-          <p className="mt-4 text-lg md:text-xl max-w-2xl mx-auto">{heroDescription}</p>
-        </div>
+      <section className="relative">
+        <Carousel
+          opts={{ loop: true }}
+          plugins={[
+            Autoplay({
+              delay: 5000,
+              stopOnInteraction: true,
+            }),
+          ]}
+          className="w-full"
+        >
+          <CarouselContent>
+            {heroSlides.map((slide, index) => (
+              <CarouselItem key={index}>
+                <div className="relative h-[60vh] md:h-[70vh] flex items-center justify-center text-center bg-cover bg-center" style={{ backgroundImage: `url('${slide.imageUrl}')` }}>
+                  <div className="absolute inset-0 bg-black/50" />
+                  <div className="relative z-10 container mx-auto px-4 text-white">
+                    <h1 className="font-headline text-4xl md:text-6xl font-bold">{slide.title}</h1>
+                    <p className="mt-4 text-lg md:text-xl max-w-2xl mx-auto">{slide.description}</p>
+                  </div>
+                </div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+           <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex gap-4">
+            <CarouselPrevious className="relative translate-y-0 left-0 right-0 top-0 h-12 w-12 text-white bg-white/20 hover:bg-white/30 border-white/50" />
+            <CarouselNext className="relative translate-y-0 left-0 right-0 top-0 h-12 w-12 text-white bg-white/20 hover:bg-white/30 border-white/50" />
+          </div>
+        </Carousel>
       </section>
 
       {/* Search Filters Section */}
