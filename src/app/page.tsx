@@ -17,7 +17,7 @@ export default function Home() {
   const portfolioProperties = properties.slice(0, 8);
   const portfolioTitles = ["Commercial Building", "Residential Building", "Religious Building", "Interior Design", "Landscaping"];
 
-  const heroTitle = "Find Your Dream Space";
+  const heroTitle = "Space Engineering";
   const heroDescription = "The perfect property is just a click away. Discover homes, apartments, and commercial spaces with Space Engineering.";
 
   return (
