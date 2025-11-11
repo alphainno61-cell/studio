@@ -1,6 +1,7 @@
 
 'use client';
 
+import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
@@ -53,6 +54,54 @@ export interface HeaderData {
 interface HeaderProps {
     previewData?: HeaderData;
 }
+
+const NavMenuItem: React.FC<{ link: any; pathname: string | null }> = ({ link, pathname }) => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  if (!link.submenu) {
+    return (
+      <Link
+        href={link.href}
+        className={cn(
+          'transition-colors hover:text-foreground/80 px-4 py-2',
+          pathname === link.href ? 'text-foreground' : 'text-foreground/60'
+        )}
+      >
+        {link.label}
+      </Link>
+    );
+  }
+
+  return (
+    <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
+      <DropdownMenuTrigger asChild>
+        <div
+          onMouseEnter={() => setIsOpen(true)}
+          onMouseLeave={() => setIsOpen(false)}
+          className={cn(
+            'transition-colors hover:bg-transparent hover:text-foreground/80 flex items-center gap-1 cursor-pointer px-4 py-2',
+            pathname.startsWith(link.href) ? 'text-foreground' : 'text-foreground/60'
+          )}
+        >
+          {link.label}
+          <ChevronDown className="h-4 w-4" />
+        </div>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent
+        onMouseEnter={() => setIsOpen(true)}
+        onMouseLeave={() => setIsOpen(false)}
+        className="w-56"
+      >
+        {link.submenu.map((sublink: any) => (
+          <DropdownMenuItem key={sublink.href} asChild>
+            <Link href={sublink.href}>{sublink.label}</Link>
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+};
+
 
 export default function Header({ previewData }: HeaderProps) {
   const pathname = usePathname();
@@ -133,36 +182,8 @@ export default function Header({ previewData }: HeaderProps) {
 
         <div className="flex flex-1 items-center justify-end space-x-4">
           <nav className="hidden md:flex items-center space-x-1 text-sm font-medium">
-            {navLinks.map((link) => link.submenu ? (
-              <DropdownMenu key={link.href}>
-                <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" className={cn(
-                    'transition-colors hover:bg-transparent hover:text-foreground/80 flex items-center gap-1',
-                    pathname.startsWith(link.href) ? 'text-foreground' : 'text-foreground/60'
-                  )}>
-                    {link.label}
-                    <ChevronDown className="h-4 w-4" />
-                  </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent>
-                  {link.submenu.map((sublink) => (
-                    <DropdownMenuItem key={sublink.href} asChild>
-                      <Link href={sublink.href}>{sublink.label}</Link>
-                    </DropdownMenuItem>
-                  ))}
-                </DropdownMenuContent>
-              </DropdownMenu>
-            ) : (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={cn(
-                  'transition-colors hover:text-foreground/80 px-4 py-2',
-                  pathname === link.href ? 'text-foreground' : 'text-foreground/60'
-                )}
-              >
-                {link.label}
-              </Link>
+             {navLinks.map((link) => (
+              <NavMenuItem key={link.href} link={link} pathname={pathname} />
             ))}
           </nav>
 
