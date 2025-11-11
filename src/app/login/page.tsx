@@ -10,8 +10,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { Eye, EyeOff } from 'lucide-react';
-import { useAuth } from '@/firebase';
-import { signInWithEmailAndPassword, onAuthStateChanged } from 'firebase/auth';
+import { useAuth, useUser } from '@/firebase';
+import { signInWithEmailAndPassword } from 'firebase/auth';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('example@gmail.com');
@@ -21,23 +21,14 @@ export default function LoginPage() {
   const router = useRouter();
   const { toast } = useToast();
   const auth = useAuth();
+  const { user, isUserLoading } = useUser();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   React.useEffect(() => {
-    if (!auth) return;
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      if (user) {
-        setIsSubmitting(false);
-        toast({
-          title: 'Login Successful',
-          description: 'Welcome to your dashboard.',
-        });
-        router.push('/dashboard');
-      }
-    });
-
-    return () => unsubscribe();
-  }, [auth, router, toast]);
+    if (!isUserLoading && user) {
+      router.push('/dashboard');
+    }
+  }, [user, isUserLoading, router]);
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -51,6 +42,13 @@ export default function LoginPage() {
     }
     setIsSubmitting(true);
     signInWithEmailAndPassword(auth, email, password)
+      .then(() => {
+        toast({
+          title: 'Login Successful',
+          description: 'Welcome back to your dashboard.',
+        });
+        // The useEffect will handle the redirect
+      })
       .catch((error) => {
         const errorMessage = error.message;
         toast({
@@ -58,6 +56,8 @@ export default function LoginPage() {
           title: 'Login Failed',
           description: errorMessage || 'Please check your email and password.',
         });
+      })
+      .finally(() => {
         setIsSubmitting(false);
       });
   };
@@ -132,7 +132,7 @@ export default function LoginPage() {
             </div>
           </CardContent>
           <CardFooter className="flex flex-col gap-4">
-            <Button className="w-full" type="submit" disabled={isSubmitting}>
+            <Button className="w-full" type="submit" disabled={isSubmitting || isUserLoading}>
               {isSubmitting ? 'Logging in...' : 'Login'}
             </Button>
           </CardFooter>
