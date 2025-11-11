@@ -32,6 +32,7 @@ import {
   Phone,
   ChevronDown,
   Globe,
+  Navigation,
 } from 'lucide-react';
 import { Logo } from '@/components/icons/Logo';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -101,13 +102,20 @@ export default function DashboardLayout({
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
-
             
             <SidebarMenuItem>
                 <SidebarMenuButton asChild isActive={pathname === '/dashboard/content'}>
                     <Link href="/dashboard/content">
                         <Newspaper />
                         <span>Homepage</span>
+                    </Link>
+                </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+                <SidebarMenuButton asChild isActive={pathname === '/dashboard/header'}>
+                    <Link href="/dashboard/header">
+                        <Navigation />
+                        <span>Header</span>
                     </Link>
                 </SidebarMenuButton>
             </SidebarMenuItem>

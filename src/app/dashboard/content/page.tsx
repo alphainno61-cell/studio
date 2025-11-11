@@ -29,16 +29,6 @@ export default function ContentPage() {
   const [instagramUrl, setInstagramUrl] = useState('');
   const [linkedinUrl, setLinkedinUrl] = useState('');
 
-  // Header Section State & Refs
-  const headerDocRef = useMemoFirebase(() => {
-    if (!firestore) return null;
-    return doc(firestore, 'pages', 'header');
-  }, [firestore]);
-  const { data: headerData, isLoading: isLoadingHeader } = useDoc(headerDocRef);
-  const [bookNowText, setBookNowText] = useState('');
-  const [bookNowLink, setBookNowLink] = useState('');
-
-
   const [isSaving, setIsSaving] = useState(false);
 
   useEffect(() => {
@@ -52,13 +42,6 @@ export default function ContentPage() {
       setLinkedinUrl(topBarData.linkedinUrl || '');
     }
   }, [topBarData]);
-
-  useEffect(() => {
-    if (headerData) {
-        setBookNowText(headerData.bookNowText || '');
-        setBookNowLink(headerData.bookNowLink || '');
-    }
-  }, [headerData]);
 
   const handleSave = async () => {
     if (!firestore) {
@@ -82,12 +65,6 @@ export default function ContentPage() {
           linkedinUrl 
         }, { merge: true });
       }
-      if (headerDocRef) {
-        await setDoc(headerDocRef, { 
-            bookNowText,
-            bookNowLink
-        }, { merge: true });
-      }
       toast({
         title: 'Success!',
         description: 'Content has been updated.',
@@ -104,7 +81,7 @@ export default function ContentPage() {
     }
   };
 
-  const isLoading = isLoadingTopBar || isLoadingHeader;
+  const isLoading = isLoadingTopBar;
 
   if (isLoading) {
     return <div className="p-8">Loading content editor...</div>;
@@ -190,34 +167,6 @@ export default function ContentPage() {
               </div>
             </CardContent>
           </Card>
-        </div>
-
-        <div className="space-y-8">
-            <Card>
-                <CardHeader>
-                    <CardTitle>Header Section</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                    <div>
-                        <Label htmlFor="bookNowText">Button Text</Label>
-                        <Input
-                            id="bookNowText"
-                            value={bookNowText}
-                            onChange={(e) => setBookNowText(e.target.value)}
-                            placeholder="e.g., Book Now"
-                        />
-                    </div>
-                    <div>
-                        <Label htmlFor="bookNowLink">Button Link</Label>
-                        <Input
-                            id="bookNowLink"
-                            value={bookNowLink}
-                            onChange={(e) => setBookNowLink(e.target.value)}
-                            placeholder="e.g., /booking"
-                        />
-                    </div>
-                </CardContent>
-            </Card>
         </div>
       </div>
 
