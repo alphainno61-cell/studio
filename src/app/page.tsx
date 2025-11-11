@@ -11,23 +11,14 @@ import PortfolioCard from "@/components/properties/PortfolioCard";
 import Image from "next/image";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { useFirestore, useDoc } from '@/firebase';
-import { doc } from 'firebase/firestore';
 
 export default function Home() {
   const featuredProperties = properties.slice(0, 8);
   const portfolioProperties = properties.slice(0, 8);
   const portfolioTitles = ["Commercial Building", "Residential Building", "Religious Building", "Interior Design", "Landscaping"];
 
-  const firestore = useFirestore();
-  const heroDocRef = useMemo(() => {
-    if (!firestore) return null;
-    return doc(firestore, 'pages', 'hero');
-  }, [firestore]);
-  const { data: heroData } = useDoc(heroDocRef);
-
-  const heroTitle = heroData?.title || "Find Your Dream Space";
-  const heroDescription = heroData?.description || "The perfect property is just a click away. Discover homes, apartments, and commercial spaces with Space Engineering.";
+  const heroTitle = "Find Your Dream Space";
+  const heroDescription = "The perfect property is just a click away. Discover homes, apartments, and commercial spaces with Space Engineering.";
 
   return (
     <div className="flex flex-col min-h-screen">
