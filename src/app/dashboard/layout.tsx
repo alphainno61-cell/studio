@@ -15,6 +15,8 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarInset,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
 } from '@/components/ui/sidebar';
 import {
   LayoutDashboard,
@@ -28,11 +30,14 @@ import {
   Book,
   Briefcase,
   Phone,
+  ChevronDown,
 } from 'lucide-react';
 import { Logo } from '@/components/icons/Logo';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { useUser } from '@/firebase';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
+import { cn } from '@/lib/utils';
 
 export default function DashboardLayout({
   children,
@@ -42,12 +47,19 @@ export default function DashboardLayout({
   const pathname = usePathname();
   const router = useRouter();
   const { user, isUserLoading } = useUser();
+  const [isProjectsOpen, setIsProjectsOpen] = React.useState(false);
 
   React.useEffect(() => {
     if (!isUserLoading && !user) {
       router.push('/login');
     }
   }, [user, isUserLoading, router]);
+
+  React.useEffect(() => {
+    if (pathname.startsWith('/dashboard/projects')) {
+      setIsProjectsOpen(true);
+    }
+  }, [pathname]);
 
   const handleLogout = () => {
     // In a real app, you'd call your Firebase logout function here
@@ -101,14 +113,43 @@ export default function DashboardLayout({
                     </Link>
                 </SidebarMenuButton>
             </SidebarMenuItem>
-            <SidebarMenuItem>
-                <SidebarMenuButton asChild isActive={pathname.startsWith('/dashboard/projects')}>
-                    <Link href="#">
-                        <Briefcase />
-                        <span>Projects</span>
-                    </Link>
-                </SidebarMenuButton>
-            </SidebarMenuItem>
+
+            <Collapsible open={isProjectsOpen} onOpenChange={setIsProjectsOpen} className="w-full">
+              <SidebarMenuItem>
+                <CollapsibleTrigger asChild>
+                  <SidebarMenuButton isActive={pathname.startsWith('/dashboard/projects')} className="w-full">
+                    <Briefcase />
+                    <span>Projects</span>
+                    <ChevronDown className={cn("ml-auto h-4 w-4 shrink-0 transition-transform", isProjectsOpen && "rotate-180")} />
+                  </SidebarMenuButton>
+                </CollapsibleTrigger>
+              </SidebarMenuItem>
+              <CollapsibleContent asChild>
+                <SidebarMenuSub>
+                  <li>
+                    <SidebarMenuSubButton asChild isActive={pathname === '/dashboard/projects/construction'}>
+                      <Link href="/projects/construction">Construction</Link>
+                    </SidebarMenuSubButton>
+                  </li>
+                  <li>
+                    <SidebarMenuSubButton asChild isActive={pathname === '/dashboard/projects/developer'}>
+                      <Link href="/projects/developer">Developer</Link>
+                    </SidebarMenuSubButton>
+                  </li>
+                  <li>
+                    <SidebarMenuSubButton asChild isActive={pathname === '/dashboard/projects/interior-installation'}>
+                      <Link href="/projects/interior-installation">Interior Installation</Link>
+                    </SidebarMenuSubButton>
+                  </li>
+                  <li>
+                    <SidebarMenuSubButton asChild isActive={pathname === '/dashboard/projects/landscaping'}>
+                      <Link href="/projects/landscaping">Landscaping</Link>
+                    </SidebarMenuSubButton>
+                  </li>
+                </SidebarMenuSub>
+              </CollapsibleContent>
+            </Collapsible>
+
             <SidebarMenuItem>
                 <SidebarMenuButton asChild isActive={pathname.startsWith('/dashboard/portfolio')}>
                     <Link href="#">
