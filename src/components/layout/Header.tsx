@@ -1,4 +1,3 @@
-
 'use client';
 
 import Link from 'next/link';
@@ -79,9 +78,9 @@ export default function Header() {
                       <ChevronDown className="h-4 w-4" />
                     </Button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent className="bg-primary text-primary-foreground">
+                  <DropdownMenuContent>
                     {link.submenu.map((sublink) => (
-                      <DropdownMenuItem key={sublink.href} asChild className="focus:bg-primary/90 focus:text-primary-foreground">
+                      <DropdownMenuItem key={sublink.href} asChild>
                         <Link href={sublink.href}>{sublink.label}</Link>
                       </DropdownMenuItem>
                     ))}
