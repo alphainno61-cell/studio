@@ -26,6 +26,16 @@ const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About Us' },
   { 
+    href: '/projects', 
+    label: 'Projects',
+    submenu: [
+        { href: '/projects/construction', label: 'Construction' },
+        { href: '/projects/developer', label: 'Developer' },
+        { href: '/projects/interior-installation', label: 'Interior Installation' },
+        { href: '/projects/landscaping', label: 'Landscaping' },
+    ]
+  },
+  { 
     href: '/portfolio', 
     label: 'Portfolio',
     submenu: [
@@ -34,16 +44,6 @@ const navLinks = [
         { href: '/portfolio/religious-building', label: 'Religious Building' },
         { href: '/portfolio/interior-design', label: 'Interior Design' },
         { href: '/portfolio/landscaping', label: 'Landscaping' },
-    ]
-  },
-  { 
-    href: '/projects', 
-    label: 'Projects',
-    submenu: [
-        { href: '/projects/construction', label: 'Construction' },
-        { href: '/projects/developer', label: 'Developer' },
-        { href: '/projects/interior-installation', label: 'Interior Installation' },
-        { href: '/projects/landscaping', label: 'Landscaping' },
     ]
   },
   { href: '/articles', label: 'Articles' },
