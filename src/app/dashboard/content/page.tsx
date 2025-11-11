@@ -7,7 +7,6 @@ import { doc, setDoc } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Facebook, Instagram, Linkedin, Twitter } from 'lucide-react';
@@ -30,15 +29,6 @@ export default function ContentPage() {
   const [instagramUrl, setInstagramUrl] = useState('');
   const [linkedinUrl, setLinkedinUrl] = useState('');
 
-  // Hero Section State & Refs
-  const heroDocRef = useMemoFirebase(() => {
-    if (!firestore) return null;
-    return doc(firestore, 'pages', 'hero');
-  }, [firestore]);
-  const { data: heroData, isLoading: isLoadingHero } = useDoc(heroDocRef);
-  const [heroTitle, setHeroTitle] = useState('');
-  const [heroDescription, setHeroDescription] = useState('');
-
   // Filters Section State & Refs
   const filtersDocRef = useMemoFirebase(() => {
     if (!firestore) return null;
@@ -52,13 +42,6 @@ export default function ContentPage() {
 
 
   const [isSaving, setIsSaving] = useState(false);
-
-  useEffect(() => {
-    if (heroData) {
-      setHeroTitle(heroData.title || '');
-      setHeroDescription(heroData.description || '');
-    }
-  }, [heroData]);
 
   useEffect(() => {
     if (topBarData) {
@@ -92,9 +75,6 @@ export default function ContentPage() {
     }
     setIsSaving(true);
     try {
-      if (heroDocRef) {
-        await setDoc(heroDocRef, { title: heroTitle, description: heroDescription }, { merge: true });
-      }
       if (topBarDocRef) {
         await setDoc(topBarDocRef, { 
           officeTime, 
@@ -130,7 +110,7 @@ export default function ContentPage() {
     }
   };
 
-  const isLoading = isLoadingHero || isLoadingTopBar || isLoadingFilters;
+  const isLoading = isLoadingTopBar || isLoadingFilters;
 
   if (isLoading) {
     return <div className="p-8">Loading content editor...</div>;
@@ -219,32 +199,6 @@ export default function ContentPage() {
         </div>
 
         <div className="space-y-8">
-            <Card>
-                <CardHeader>
-                    <CardTitle>Hero Section</CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                    <div>
-                    <Label htmlFor="heroTitle">Title</Label>
-                    <Input
-                        id="heroTitle"
-                        value={heroTitle}
-                        onChange={(e) => setHeroTitle(e.target.value)}
-                        placeholder="e.g., Find Your Dream Space"
-                    />
-                    </div>
-                    <div>
-                    <Label htmlFor="heroDescription">Description</Label>
-                    <Textarea
-                        id="heroDescription"
-                        value={heroDescription}
-                        onChange={(e) => setHeroDescription(e.target.value)}
-                        placeholder="e.g., The perfect property is just a click away."
-                    />
-                    </div>
-                </CardContent>
-            </Card>
-
             <Card>
                 <CardHeader>
                     <CardTitle>Filters Section</CardTitle>
