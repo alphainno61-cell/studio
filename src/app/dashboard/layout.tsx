@@ -25,6 +25,9 @@ import {
   LogOut,
   Newspaper,
   Info,
+  Book,
+  Briefcase,
+  Phone,
 } from 'lucide-react';
 import { Logo } from '@/components/icons/Logo';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -98,7 +101,41 @@ export default function DashboardLayout({
                     </Link>
                 </SidebarMenuButton>
             </SidebarMenuItem>
-
+            <SidebarMenuItem>
+                <SidebarMenuButton asChild isActive={pathname.startsWith('/dashboard/projects')}>
+                    <Link href="#">
+                        <Briefcase />
+                        <span>Projects</span>
+                    </Link>
+                </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+                <SidebarMenuButton asChild isActive={pathname.startsWith('/dashboard/portfolio')}>
+                    <Link href="#">
+                        <Book />
+                        <span>Portfolio</span>
+                    </Link>
+                </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                asChild
+                isActive={pathname.startsWith('/dashboard/articles')}
+              >
+                <Link href="#">
+                  <FileText />
+                  <span>Articles</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+                <SidebarMenuButton asChild isActive={pathname.startsWith('/dashboard/contact')}>
+                    <Link href="#">
+                        <Phone />
+                        <span>Contact Us</span>
+                    </Link>
+                </SidebarMenuButton>
+            </SidebarMenuItem>
             <SidebarMenuItem>
               <SidebarMenuButton
                 asChild
@@ -118,17 +155,6 @@ export default function DashboardLayout({
                 <Link href="#">
                   <Users />
                   <span>Agents</span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                asChild
-                isActive={pathname.startsWith('/dashboard/articles')}
-              >
-                <Link href="#">
-                  <FileText />
-                  <span>Articles</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
