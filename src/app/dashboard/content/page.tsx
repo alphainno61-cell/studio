@@ -138,8 +138,7 @@ export default function ContentPage() {
   
   return (
     <div className="p-8">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {/* Left Column */}
+      <div className="grid grid-cols-1 gap-8">
         <div className="space-y-8">
           <Card>
             <CardHeader>
@@ -215,78 +214,6 @@ export default function ContentPage() {
                       />
                   </div>
               </div>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Right Column */}
-        <div className="space-y-8">
-          <Card>
-            <CardHeader>
-              <CardTitle>Hero Section</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div>
-                <Label htmlFor="heroTitle">Title</Label>
-                <Input
-                  id="heroTitle"
-                  value={heroTitle}
-                  onChange={(e) => setHeroTitle(e.target.value)}
-                  placeholder="Enter hero title"
-                />
-              </div>
-              <div>
-                <Label htmlFor="heroDescription">Description</Label>
-                <Textarea
-                  id="heroDescription"
-                  value={heroDescription}
-                  onChange={(e) => setHeroDescription(e.target.value)}
-                  placeholder="Enter hero description"
-                />
-              </div>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle>Filters Section</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4">
-                <div>
-                    <Label htmlFor="locationLabel">Location Label</Label>
-                    <Input
-                    id="locationLabel"
-                    value={locationLabel}
-                    onChange={(e) => setLocationLabel(e.target.value)}
-                    placeholder="e.g. Location"
-                    />
-                </div>
-                <div>
-                    <Label htmlFor="locationPlaceholder">Location Placeholder</Label>
-                    <Input
-                    id="locationPlaceholder"
-                    value={locationPlaceholder}
-                    onChange={(e) => setLocationPlaceholder(e.target.value)}
-                    placeholder="e.g. Gulshan, Dhaka"
-                    />
-                </div>
-                <div>
-                    <Label htmlFor="propertyTypeLabel">Property Type Label</Label>
-                    <Input
-                    id="propertyTypeLabel"
-                    value={propertyTypeLabel}
-                    onChange={(e) => setPropertyTypeLabel(e.target.value)}
-                    placeholder="e.g. Property Type"
-                    />
-                </div>
-                <div>
-                    <Label htmlFor="propertyTypePlaceholder">Property Type Placeholder</Label>
-                    <Input
-                    id="propertyTypePlaceholder"
-                    value={propertyTypePlaceholder}
-                    onChange={(e) => setPropertyTypePlaceholder(e.target.value)}
-                    placeholder="e.g. Any Type"
-                    />
-                </div>
             </CardContent>
           </Card>
         </div>
