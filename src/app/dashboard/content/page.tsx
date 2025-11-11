@@ -109,110 +109,118 @@ export default function ContentPage() {
   
   return (
     <div className="p-8">
-      <div className="space-y-8 max-w-4xl mx-auto">
-        <Card>
-          <CardHeader>
-            <CardTitle>Top Bar</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div>
-              <Label htmlFor="officeTime">Office Time</Label>
-              <Input
-                id="officeTime"
-                value={officeTime}
-                onChange={(e) => setOfficeTime(e.target.value)}
-                placeholder="e.g., 10:00 AM - 6:00 PM"
-              />
-            </div>
-            <div>
-              <Label htmlFor="phone">Phone Number</Label>
-              <Input
-                id="phone"
-                type="tel"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                placeholder="e.g., +8801716955035"
-              />
-            </div>
-            <div>
-              <Label htmlFor="email">Email</Label>
-              <Input
-                id="email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="e.g., infospaceing@gmail.com"
-              />
-            </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+        {/* Left Column */}
+        <div className="space-y-8">
+          <Card>
+            <CardHeader>
+              <CardTitle>Top Bar</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div>
+                <Label htmlFor="officeTime">Office Time</Label>
+                <Input
+                  id="officeTime"
+                  value={officeTime}
+                  onChange={(e) => setOfficeTime(e.target.value)}
+                  placeholder="e.g., 10:00 AM - 6:00 PM"
+                />
+              </div>
+              <div>
+                <Label htmlFor="phone">Phone Number</Label>
+                <Input
+                  id="phone"
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="e.g., +8801716955035"
+                />
+              </div>
+              <div>
+                <Label htmlFor="email">Email</Label>
+                <Input
+                  id="email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="e.g., infospaceing@gmail.com"
+                />
+              </div>
 
-            <div className="space-y-2 pt-4">
-                <Label>Social Media Links</Label>
-                <div className="flex items-center gap-2">
-                    <Facebook className="h-5 w-5 text-muted-foreground" />
-                    <Input
-                        id="facebookUrl"
-                        value={facebookUrl}
-                        onChange={(e) => setFacebookUrl(e.target.value)}
-                        placeholder="Facebook URL"
-                    />
-                </div>
-                 <div className="flex items-center gap-2">
-                    <Twitter className="h-5 w-5 text-muted-foreground" />
-                    <Input
-                        id="twitterUrl"
-                        value={twitterUrl}
-                        onChange={(e) => setTwitterUrl(e.target.value)}
-                        placeholder="Twitter URL"
-                    />
-                </div>
-                 <div className="flex items-center gap-2">
-                    <Instagram className="h-5 w-5 text-muted-foreground" />
-                    <Input
-                        id="instagramUrl"
-                        value={instagramUrl}
-                        onChange={(e) => setInstagramUrl(e.target.value)}
-                        placeholder="Instagram URL"
-                    />
-                </div>
-                 <div className="flex items-center gap-2">
-                    <Linkedin className="h-5 w-5 text-muted-foreground" />
-                    <Input
-                        id="linkedinUrl"
-                        value={linkedinUrl}
-                        onChange={(e) => setLinkedinUrl(e.target.value)}
-                        placeholder="LinkedIn URL"
-                    />
-                </div>
-            </div>
-          </CardContent>
-        </Card>
+              <div className="space-y-2 pt-4">
+                  <Label>Social Media Links</Label>
+                  <div className="flex items-center gap-2">
+                      <Facebook className="h-5 w-5 text-muted-foreground" />
+                      <Input
+                          id="facebookUrl"
+                          value={facebookUrl}
+                          onChange={(e) => setFacebookUrl(e.target.value)}
+                          placeholder="Facebook URL"
+                      />
+                  </div>
+                  <div className="flex items-center gap-2">
+                      <Twitter className="h-5 w-5 text-muted-foreground" />
+                      <Input
+                          id="twitterUrl"
+                          value={twitterUrl}
+                          onChange={(e) => setTwitterUrl(e.target.value)}
+                          placeholder="Twitter URL"
+                      />
+                  </div>
+                  <div className="flex items-center gap-2">
+                      <Instagram className="h-5 w-5 text-muted-foreground" />
+                      <Input
+                          id="instagramUrl"
+                          value={instagramUrl}
+                          onChange={(e) => setInstagramUrl(e.target.value)}
+                          placeholder="Instagram URL"
+                      />
+                  </div>
+                  <div className="flex items-center gap-2">
+                      <Linkedin className="h-5 w-5 text-muted-foreground" />
+                      <Input
+                          id="linkedinUrl"
+                          value={linkedinUrl}
+                          onChange={(e) => setLinkedinUrl(e.target.value)}
+                          placeholder="LinkedIn URL"
+                      />
+                  </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
 
-        <Card>
-          <CardHeader>
-            <CardTitle>Hero Section</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div>
-              <Label htmlFor="heroTitle">Title</Label>
-              <Input
-                id="heroTitle"
-                value={heroTitle}
-                onChange={(e) => setHeroTitle(e.target.value)}
-                placeholder="Enter hero title"
-              />
-            </div>
-            <div>
-              <Label htmlFor="heroDescription">Description</Label>
-              <Textarea
-                id="heroDescription"
-                value={heroDescription}
-                onChange={(e) => setHeroDescription(e.target.value)}
-                placeholder="Enter hero description"
-              />
-            </div>
-          </CardContent>
-        </Card>
+        {/* Right Column */}
+        <div className="space-y-8">
+          <Card>
+            <CardHeader>
+              <CardTitle>Hero Section</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div>
+                <Label htmlFor="heroTitle">Title</Label>
+                <Input
+                  id="heroTitle"
+                  value={heroTitle}
+                  onChange={(e) => setHeroTitle(e.target.value)}
+                  placeholder="Enter hero title"
+                />
+              </div>
+              <div>
+                <Label htmlFor="heroDescription">Description</Label>
+                <Textarea
+                  id="heroDescription"
+                  value={heroDescription}
+                  onChange={(e) => setHeroDescription(e.target.value)}
+                  placeholder="Enter hero description"
+                />
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
 
+      <div className="mt-8">
         <Button onClick={handleSave} disabled={isSaving} size="lg">
           {isSaving ? 'Saving...' : 'Save All Changes'}
         </Button>
