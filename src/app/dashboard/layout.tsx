@@ -31,6 +31,7 @@ import {
   Briefcase,
   Phone,
   ChevronDown,
+  Globe,
 } from 'lucide-react';
 import { Logo } from '@/components/icons/Logo';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -99,6 +100,15 @@ export default function DashboardLayout({
                   <span>Dashboard</span>
                 </Link>
               </SidebarMenuButton>
+            </SidebarMenuItem>
+
+            <SidebarMenuItem>
+                <SidebarMenuButton asChild isActive={pathname === '/dashboard/header'}>
+                    <Link href="/dashboard/header">
+                        <Globe />
+                        <span>Header</span>
+                    </Link>
+                </SidebarMenuButton>
             </SidebarMenuItem>
             
             <SidebarMenuItem>

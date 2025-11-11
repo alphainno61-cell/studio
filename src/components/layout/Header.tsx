@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -20,6 +21,8 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
+import { useFirestore, useDoc, useMemoFirebase } from '@/firebase';
+import { doc } from 'firebase/firestore';
 
 
 const navLinks = [
@@ -52,6 +55,17 @@ const navLinks = [
 
 export default function Header() {
   const pathname = usePathname();
+  const firestore = useFirestore();
+
+  const headerDocRef = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return doc(firestore, 'pages', 'header');
+  }, [firestore]);
+
+  const { data: headerData } = useDoc(headerDocRef);
+
+  const bookNowText = headerData?.bookNowText || 'Book now';
+  const bookNowLink = headerData?.bookNowLink || '/booking';
 
   return (
     <div className="sticky top-0 z-50 w-full">
@@ -159,7 +173,7 @@ export default function Header() {
             </Sheet>
             
             <Button asChild>
-              <Link href="/booking">Book now</Link>
+              <Link href={bookNowLink}>{bookNowText}</Link>
             </Button>
           </div>
         </div>
