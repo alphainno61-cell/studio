@@ -19,6 +19,10 @@ export default function TopBar() {
   const officeTime = topBarData?.officeTime || 'Office Time: 10:00 AM - 6:00 PM';
   const phone = topBarData?.phone || '+8801716955035';
   const email = topBarData?.email || 'infospaceing@gmail.com';
+  const facebookUrl = topBarData?.facebookUrl || '#';
+  const twitterUrl = topBarData?.twitterUrl || '#';
+  const instagramUrl = topBarData?.instagramUrl || '#';
+  const linkedinUrl = topBarData?.linkedinUrl || '#';
 
   return (
     <div className="bg-primary text-primary-foreground">
@@ -29,10 +33,10 @@ export default function TopBar() {
             <span>{officeTime}</span>
           </div>
           <div className="flex items-center gap-3">
-            <Link href="#" className="hover:opacity-80 transition-opacity"><Facebook className="w-4 h-4" /></Link>
-            <Link href="#" className="hover:opacity-80 transition-opacity"><Twitter className="w-4 h-4" /></Link>
-            <Link href="#" className="hover:opacity-80 transition-opacity"><Instagram className="w-4 h-4" /></Link>
-            <Link href="#" className="hover:opacity-80 transition-opacity"><Linkedin className="w-4 h-4" /></Link>
+            <Link href={facebookUrl} target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-opacity"><Facebook className="w-4 h-4" /></Link>
+            <Link href={twitterUrl} target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-opacity"><Twitter className="w-4 h-4" /></Link>
+            <Link href={instagramUrl} target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-opacity"><Instagram className="w-4 h-4" /></Link>
+            <Link href={linkedinUrl} target="_blank" rel="noopener noreferrer" className="hover:opacity-80 transition-opacity"><Linkedin className="w-4 h-4" /></Link>
           </div>
         </div>
         <div className="flex items-center gap-6">

@@ -10,19 +10,11 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Facebook, Instagram, Linkedin, Twitter } from 'lucide-react';
 
 export default function ContentPage() {
   const firestore = useFirestore();
   const { toast } = useToast();
-
-  // Hero Section State & Refs
-  const heroDocRef = useMemo(() => {
-    if (!firestore) return null;
-    return doc(firestore, 'pages', 'hero');
-  }, [firestore]);
-  const { data: heroData, isLoading: isLoadingHero } = useDoc(heroDocRef);
-  const [heroTitle, setHeroTitle] = useState('');
-  const [heroDescription, setHeroDescription] = useState('');
 
   // TopBar Section State & Refs
   const topBarDocRef = useMemo(() => {
@@ -33,6 +25,19 @@ export default function ContentPage() {
   const [officeTime, setOfficeTime] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
+  const [facebookUrl, setFacebookUrl] = useState('');
+  const [twitterUrl, setTwitterUrl] = useState('');
+  const [instagramUrl, setInstagramUrl] = useState('');
+  const [linkedinUrl, setLinkedinUrl] = useState('');
+
+  // Hero Section State & Refs
+  const heroDocRef = useMemo(() => {
+    if (!firestore) return null;
+    return doc(firestore, 'pages', 'hero');
+  }, [firestore]);
+  const { data: heroData, isLoading: isLoadingHero } = useDoc(heroDocRef);
+  const [heroTitle, setHeroTitle] = useState('');
+  const [heroDescription, setHeroDescription] = useState('');
 
   const [isSaving, setIsSaving] = useState(false);
 
@@ -48,6 +53,10 @@ export default function ContentPage() {
       setOfficeTime(topBarData.officeTime || '');
       setPhone(topBarData.phone || '');
       setEmail(topBarData.email || '');
+      setFacebookUrl(topBarData.facebookUrl || '');
+      setTwitterUrl(topBarData.twitterUrl || '');
+      setInstagramUrl(topBarData.instagramUrl || '');
+      setLinkedinUrl(topBarData.linkedinUrl || '');
     }
   }, [topBarData]);
 
@@ -66,7 +75,15 @@ export default function ContentPage() {
         await setDoc(heroDocRef, { title: heroTitle, description: heroDescription }, { merge: true });
       }
       if (topBarDocRef) {
-        await setDoc(topBarDocRef, { officeTime, phone, email }, { merge: true });
+        await setDoc(topBarDocRef, { 
+          officeTime, 
+          phone, 
+          email,
+          facebookUrl,
+          twitterUrl,
+          instagramUrl,
+          linkedinUrl 
+        }, { merge: true });
       }
       toast({
         title: 'Success!',
@@ -126,6 +143,46 @@ export default function ContentPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="e.g., infospaceing@gmail.com"
               />
+            </div>
+
+            <div className="space-y-2 pt-4">
+                <Label>Social Media Links</Label>
+                <div className="flex items-center gap-2">
+                    <Facebook className="h-5 w-5 text-muted-foreground" />
+                    <Input
+                        id="facebookUrl"
+                        value={facebookUrl}
+                        onChange={(e) => setFacebookUrl(e.target.value)}
+                        placeholder="Facebook URL"
+                    />
+                </div>
+                 <div className="flex items-center gap-2">
+                    <Twitter className="h-5 w-5 text-muted-foreground" />
+                    <Input
+                        id="twitterUrl"
+                        value={twitterUrl}
+                        onChange={(e) => setTwitterUrl(e.target.value)}
+                        placeholder="Twitter URL"
+                    />
+                </div>
+                 <div className="flex items-center gap-2">
+                    <Instagram className="h-5 w-5 text-muted-foreground" />
+                    <Input
+                        id="instagramUrl"
+                        value={instagramUrl}
+                        onChange={(e) => setInstagramUrl(e.target.value)}
+                        placeholder="Instagram URL"
+                    />
+                </div>
+                 <div className="flex items-center gap-2">
+                    <Linkedin className="h-5 w-5 text-muted-foreground" />
+                    <Input
+                        id="linkedinUrl"
+                        value={linkedinUrl}
+                        onChange={(e) => setLinkedinUrl(e.target.value)}
+                        placeholder="LinkedIn URL"
+                    />
+                </div>
             </div>
           </CardContent>
         </Card>
