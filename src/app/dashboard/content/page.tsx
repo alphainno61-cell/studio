@@ -1,15 +1,17 @@
 
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, ChangeEvent } from 'react';
 import { useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc, setDoc } from 'firebase/firestore';
+import { getStorage, ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Facebook, Instagram, Linkedin, Twitter } from 'lucide-react';
+import { Facebook, Instagram, Linkedin, Twitter, Upload } from 'lucide-react';
+import Image from 'next/image';
 
 export default function ContentPage() {
   const firestore = useFirestore();
@@ -36,6 +38,8 @@ export default function ContentPage() {
   }, [firestore]);
   const { data: headerData, isLoading: isLoadingHeader } = useDoc(headerDocRef);
   const [logoUrl, setLogoUrl] = useState('');
+  const [logoFile, setLogoFile] = useState<File | null>(null);
+  const [logoPreview, setLogoPreview] = useState<string>('');
   const [bookNowText, setBookNowText] = useState('');
   const [bookNowLink, setBookNowLink] = useState('');
   const [menuHome, setMenuHome] = useState('');
@@ -62,6 +66,7 @@ export default function ContentPage() {
   useEffect(() => {
     if (headerData) {
       setLogoUrl(headerData.logoUrl || '');
+      setLogoPreview(headerData.logoUrl || '');
       setBookNowText(headerData.bookNowText || '');
       setBookNowLink(headerData.bookNowLink || '');
       setMenuHome(headerData.menuHome || 'Home');
@@ -73,6 +78,14 @@ export default function ContentPage() {
     }
   }, [headerData]);
 
+  const handleLogoChange = (e: ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files[0]) {
+      const file = e.target.files[0];
+      setLogoFile(file);
+      setLogoPreview(URL.createObjectURL(file));
+    }
+  };
+  
   const handleSave = async () => {
     if (!firestore) {
       toast({
@@ -83,6 +96,28 @@ export default function ContentPage() {
       return;
     }
     setIsSaving(true);
+    
+    let newLogoUrl = logoUrl;
+
+    if (logoFile) {
+      const storage = getStorage();
+      const logoStorageRef = ref(storage, `logos/${Date.now()}_${logoFile.name}`);
+      try {
+        const snapshot = await uploadBytes(logoStorageRef, logoFile);
+        newLogoUrl = await getDownloadURL(snapshot.ref);
+      } catch (error: any) {
+        console.error("Error uploading logo:", error);
+        toast({
+          variant: "destructive",
+          title: "Logo Upload Failed",
+          description: error.message || "Could not upload the new logo.",
+        });
+        setIsSaving(false);
+        return;
+      }
+    }
+
+
     try {
       const savePromises = [];
       if (topBarDocRef) {
@@ -98,7 +133,7 @@ export default function ContentPage() {
       }
       if (headerDocRef) {
         savePromises.push(setDoc(headerDocRef, { 
-          logoUrl,
+          logoUrl: newLogoUrl,
           bookNowText,
           bookNowLink,
           menuHome,
@@ -114,6 +149,7 @@ export default function ContentPage() {
         title: 'Success!',
         description: 'Content has been updated.',
       });
+      setLogoFile(null); // Reset file input after successful save
     } catch (error: any) {
       console.error('Error updating document:', error);
       toast({
@@ -218,14 +254,22 @@ export default function ContentPage() {
             </CardHeader>
             <CardContent className="space-y-4">
                 <div>
-                    <Label htmlFor="logoUrl">Logo Image URL</Label>
-                    <Input
-                        id="logoUrl"
-                        value={logoUrl}
-                        onChange={(e) => setLogoUrl(e.target.value)}
-                        placeholder="https://example.com/logo.png"
-                    />
-                     <p className="text-xs text-muted-foreground mt-1">Paste the URL of your hosted logo image.</p>
+                    <Label>Logo Image</Label>
+                    <div className="flex items-center gap-4 mt-2">
+                        {logoPreview && (
+                            <div className="relative w-24 h-16 rounded-md border p-1 bg-muted">
+                                <Image src={logoPreview} alt="Logo Preview" layout="fill" objectFit="contain" />
+                            </div>
+                        )}
+                        <Button asChild variant="outline">
+                            <label htmlFor="logoUpload" className="cursor-pointer">
+                                <Upload className="mr-2 h-4 w-4" />
+                                {logoFile ? "Change Logo" : "Upload Logo"}
+                            </label>
+                        </Button>
+                        <Input id="logoUpload" type="file" className="hidden" onChange={handleLogoChange} accept="image/png, image/jpeg, image/svg+xml" />
+                    </div>
+                    <p className="text-xs text-muted-foreground mt-2">Upload your company logo. PNG, JPG, or SVG recommended.</p>
                 </div>
                 <div>
                 <Label htmlFor="bookNowText">Button Text</Label>
