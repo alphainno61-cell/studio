@@ -26,7 +26,17 @@ import {
 const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About Us' },
-  { href: '/portfolio', label: 'Portfolio' },
+  { 
+    href: '/portfolio', 
+    label: 'Portfolio',
+    submenu: [
+        { href: '/portfolio/commercial-building', label: 'Commercial Building' },
+        { href: '/portfolio/residential-building', label: 'Residential Building' },
+        { href: '/portfolio/hotel-resort', label: 'Hotel & Resort' },
+        { href: '/portfolio/interior-design', label: 'Interior Design' },
+        { href: '/portfolio/landscaping', label: 'Landscaping' },
+    ]
+  },
   { 
     href: '/projects', 
     label: 'Projects',
