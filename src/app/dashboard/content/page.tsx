@@ -39,6 +39,18 @@ export default function ContentPage() {
   const [heroTitle, setHeroTitle] = useState('');
   const [heroDescription, setHeroDescription] = useState('');
 
+  // Filters Section State & Refs
+  const filtersDocRef = useMemo(() => {
+    if (!firestore) return null;
+    return doc(firestore, 'pages', 'filters');
+  }, [firestore]);
+  const { data: filtersData, isLoading: isLoadingFilters } = useDoc(filtersDocRef);
+  const [locationLabel, setLocationLabel] = useState('');
+  const [locationPlaceholder, setLocationPlaceholder] = useState('');
+  const [propertyTypeLabel, setPropertyTypeLabel] = useState('');
+  const [propertyTypePlaceholder, setPropertyTypePlaceholder] = useState('');
+
+
   const [isSaving, setIsSaving] = useState(false);
 
   useEffect(() => {
@@ -59,6 +71,15 @@ export default function ContentPage() {
       setLinkedinUrl(topBarData.linkedinUrl || '');
     }
   }, [topBarData]);
+
+  useEffect(() => {
+    if (filtersData) {
+        setLocationLabel(filtersData.locationLabel || '');
+        setLocationPlaceholder(filtersData.locationPlaceholder || '');
+        setPropertyTypeLabel(filtersData.propertyTypeLabel || '');
+        setPropertyTypePlaceholder(filtersData.propertyTypePlaceholder || '');
+    }
+  }, [filtersData]);
 
   const handleSave = async () => {
     if (!firestore) {
@@ -85,6 +106,14 @@ export default function ContentPage() {
           linkedinUrl 
         }, { merge: true });
       }
+      if (filtersDocRef) {
+        await setDoc(filtersDocRef, { 
+            locationLabel, 
+            locationPlaceholder, 
+            propertyTypeLabel, 
+            propertyTypePlaceholder 
+        }, { merge: true });
+      }
       toast({
         title: 'Success!',
         description: 'Content has been updated.',
@@ -101,7 +130,7 @@ export default function ContentPage() {
     }
   };
 
-  const isLoading = isLoadingHero || isLoadingTopBar;
+  const isLoading = isLoadingHero || isLoadingTopBar || isLoadingFilters;
 
   if (isLoading) {
     return <div className="p-8">Loading content editor...</div>;
@@ -215,6 +244,49 @@ export default function ContentPage() {
                   placeholder="Enter hero description"
                 />
               </div>
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle>Filters Section</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+                <div>
+                    <Label htmlFor="locationLabel">Location Label</Label>
+                    <Input
+                    id="locationLabel"
+                    value={locationLabel}
+                    onChange={(e) => setLocationLabel(e.target.value)}
+                    placeholder="e.g. Location"
+                    />
+                </div>
+                <div>
+                    <Label htmlFor="locationPlaceholder">Location Placeholder</Label>
+                    <Input
+                    id="locationPlaceholder"
+                    value={locationPlaceholder}
+                    onChange={(e) => setLocationPlaceholder(e.target.value)}
+                    placeholder="e.g. Gulshan, Dhaka"
+                    />
+                </div>
+                <div>
+                    <Label htmlFor="propertyTypeLabel">Property Type Label</Label>
+                    <Input
+                    id="propertyTypeLabel"
+                    value={propertyTypeLabel}
+                    onChange={(e) => setPropertyTypeLabel(e.target.value)}
+                    placeholder="e.g. Property Type"
+                    />
+                </div>
+                <div>
+                    <Label htmlFor="propertyTypePlaceholder">Property Type Placeholder</Label>
+                    <Input
+                    id="propertyTypePlaceholder"
+                    value={propertyTypePlaceholder}
+                    onChange={(e) => setPropertyTypePlaceholder(e.target.value)}
+                    placeholder="e.g. Any Type"
+                    />
+                </div>
             </CardContent>
           </Card>
         </div>
