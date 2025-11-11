@@ -31,7 +31,7 @@ export default function AboutPage() {
       <section className="relative h-[50vh] flex items-center justify-center text-center bg-cover bg-center" style={{ backgroundImage: "url('https://picsum.photos/seed/about-hero/1920/1080')" }}>
         <div className="absolute inset-0 bg-black/60" />
         <div className="relative z-10 container mx-auto px-4 text-white">
-          <h1 className="font-headline text-4xl md:text-6xl font-bold">About Space Engineering</h1>
+          <h1 className="font-headline text-4xl md:text-6xl font-bold">Space Engineering</h1>
           <p className="mt-4 text-lg md:text-xl max-w-3xl mx-auto">Building the future of Bangladesh, one project at a time, with precision, passion, and integrity.</p>
         </div>
       </section>
