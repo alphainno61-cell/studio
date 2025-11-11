@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -10,6 +11,13 @@ import { Dialog, DialogContent, DialogClose, DialogDescription } from '@/compone
 import { Layers, Home, CheckCircle, MapPin, X } from 'lucide-react';
 import Link from 'next/link';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
 
 type GalleryImage = {
     id: string;
@@ -228,27 +236,38 @@ export default function PropertyDetailPage() {
       <section className="py-16 md:py-24 bg-[#e3e3e3]">
         <div className="container mx-auto px-4">
           <h2 className="font-headline text-3xl font-bold text-center mb-8">Gallery</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-            {galleryImages.map((image, index) => (
-              <div 
-                key={`${image.id}-${index}`} 
-                className="relative aspect-video w-full rounded-lg overflow-hidden shadow-lg group cursor-pointer"
-                onClick={() => setSelectedImage(image)}
-              >
-                <Image
-                  src={image.url}
-                  alt={image.alt}
-                  fill
-                  className="object-cover transition-transform duration-300 ease-smooth group-hover:scale-105"
-                  data-ai-hint={image.hint}
-                />
-                <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-smooth" />
-              </div>
-            ))}
+          <Carousel
+            opts={{
+              align: "start",
+              loop: true,
+            }}
+            className="w-full"
+          >
+            <CarouselContent>
+              {galleryImages.map((image, index) => (
+                <CarouselItem key={`${image.id}-${index}`} className="md:basis-1/2 lg:basis-1/3">
+                  <div
+                    className="relative aspect-video w-full rounded-lg overflow-hidden shadow-lg group cursor-pointer"
+                    onClick={() => setSelectedImage(image)}
+                  >
+                    <Image
+                      src={image.url}
+                      alt={image.alt}
+                      fill
+                      className="object-cover transition-transform duration-300 ease-smooth group-hover:scale-105"
+                      data-ai-hint={image.hint}
+                    />
+                    <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-smooth" />
+                  </div>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious />
+            <CarouselNext />
             {galleryImages.length === 0 && (
                 <p className='text-center col-span-full'>No additional images available.</p>
             )}
-          </div>
+          </Carousel>
         </div>
       </section>
 
@@ -314,5 +333,7 @@ export default function PropertyDetailPage() {
     </div>
   );
 }
+
+    
 
     
