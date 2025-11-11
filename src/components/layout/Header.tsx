@@ -40,10 +40,9 @@ const navLinks = [
     href: '/projects', 
     label: 'Projects',
     submenu: [
-        { href: '/projects/commercial-building', label: 'Commercial Building' },
-        { href: '/projects/residential-building', label: 'Residential Building' },
-        { href: '/projects/religious-building', label: 'Religious Building' },
-        { href: '/projects/interior-design', label: 'Interior Design' },
+        { href: '/projects/construction', label: 'Construction' },
+        { href: '/projects/developer', label: 'Developer' },
+        { href: '/projects/interior-installation', label: 'Interior Installation' },
         { href: '/projects/landscaping', label: 'Landscaping' },
     ]
   },
@@ -167,3 +166,4 @@ export default function Header() {
       </header>
     </div>
   );
+}
