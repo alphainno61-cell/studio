@@ -234,7 +234,7 @@ export default function PropertyDetailPage() {
       </div>
       
       {/* Gallery Section */}
-      <section className="py-16 md:py-24 bg-[#e3e3e3]">
+      <section className="py-16 md:py-24 bg-primary/5">
         <div className="container mx-auto px-4">
           <h2 className="font-headline text-3xl font-bold text-center mb-8">Gallery</h2>
           <Carousel
@@ -244,7 +244,8 @@ export default function PropertyDetailPage() {
             }}
             plugins={[
               Autoplay({
-                delay: 2000,
+                delay: 3000,
+                stopOnInteraction: true,
               }),
             ]}
             className="w-full"
@@ -268,8 +269,8 @@ export default function PropertyDetailPage() {
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <CarouselPrevious />
-            <CarouselNext />
+            <CarouselPrevious className="absolute left-4 top-1/2 -translate-y-1/2 z-10 h-10 w-10 text-white bg-black/50 hover:bg-black/75" />
+            <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2 z-10 h-10 w-10 text-white bg-black/50 hover:bg-black/75" />
             {galleryImages.length === 0 && (
                 <p className='text-center col-span-full'>No additional images available.</p>
             )}
@@ -339,3 +340,5 @@ export default function PropertyDetailPage() {
     </div>
   );
 }
+
+    
