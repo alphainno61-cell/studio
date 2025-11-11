@@ -18,6 +18,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
+import Autoplay from "embla-carousel-autoplay";
 
 type GalleryImage = {
     id: string;
@@ -241,6 +242,11 @@ export default function PropertyDetailPage() {
               align: "start",
               loop: true,
             }}
+            plugins={[
+              Autoplay({
+                delay: 2000,
+              }),
+            ]}
             className="w-full"
           >
             <CarouselContent>
@@ -333,7 +339,3 @@ export default function PropertyDetailPage() {
     </div>
   );
 }
-
-    
-
-    
