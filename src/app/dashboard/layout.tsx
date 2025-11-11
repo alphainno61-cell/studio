@@ -87,7 +87,7 @@ export default function DashboardLayout({
               >
                 <Link href="/dashboard/content">
                   <Newspaper />
-                  <span>Pages</span>
+                  <span>Content</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
