@@ -2,13 +2,12 @@
 
 import { useState, useEffect, useMemo } from 'react';
 import { useFirestore, useDoc } from '@/firebase';
-import { doc } from 'firebase/firestore';
+import { doc, setDoc } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-import { setDoc } from 'firebase/firestore';
 
 export default function ContentPage() {
   const firestore = useFirestore();
@@ -65,40 +64,35 @@ export default function ContentPage() {
   }
   
   return (
-    <div className="flex h-full">
-      <div className="w-1/3 p-8 border-r overflow-y-auto">
-        <div className="space-y-6">
-          <div>
-            <h2 className="text-xl font-bold mb-4">Hero Section</h2>
-            <div className="space-y-4">
-              <div>
-                <Label htmlFor="heroTitle">Title</Label>
-                <Input
-                  id="heroTitle"
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
-                  placeholder="Enter hero title"
-                />
-              </div>
-              <div>
-                <Label htmlFor="heroDescription">Description</Label>
-                <Textarea
-                  id="heroDescription"
-                  value={description}
-                  onChange={(e) => setDescription(e.target.value)}
-                  placeholder="Enter hero description"
-                />
-              </div>
+    <div className="p-8">
+      <div className="space-y-6 max-w-2xl">
+        <div>
+          <h2 className="text-xl font-bold mb-4">Hero Section</h2>
+          <div className="space-y-4">
+            <div>
+              <Label htmlFor="heroTitle">Title</Label>
+              <Input
+                id="heroTitle"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                placeholder="Enter hero title"
+              />
+            </div>
+            <div>
+              <Label htmlFor="heroDescription">Description</Label>
+              <Textarea
+                id="heroDescription"
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                placeholder="Enter hero description"
+              />
             </div>
           </div>
-
-          <Button onClick={handleSave} disabled={isSaving}>
-            {isSaving ? 'Saving...' : 'Save Changes'}
-          </Button>
         </div>
-      </div>
-      <div className="w-2/3">
-        <iframe src="/" className="w-full h-full border-0" title="Homepage Preview" />
+
+        <Button onClick={handleSave} disabled={isSaving}>
+          {isSaving ? 'Saving...' : 'Save Changes'}
+        </Button>
       </div>
     </div>
   );
