@@ -21,16 +21,9 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
-import { useFirestore, useDoc, useCollection, useMemoFirebase } from '@/firebase';
-import { doc, collection, query, orderBy } from 'firebase/firestore';
+import { useFirestore, useDoc, useMemoFirebase } from '@/firebase';
+import { doc } from 'firebase/firestore';
 
-interface MenuItem {
-    id: string;
-    name: string;
-    url: string;
-    order: number;
-    // For simplicity, submenus are not supported in this dynamic implementation
-}
 
 export default function Header() {
   const pathname = usePathname();
@@ -43,35 +36,46 @@ export default function Header() {
 
   const { data: headerData } = useDoc(headerDocRef);
 
-  const menuItemsQuery = useMemoFirebase(() => {
-    if (!firestore) return null;
-    return query(collection(firestore, 'menuItems'), orderBy('order'));
-  }, [firestore]);
-
-  const { data: menuItems } = useCollection<MenuItem>(menuItemsQuery);
-
   const logoUrl = headerData?.logoUrl;
   const bookNowText = headerData?.bookNowText || 'Book now';
   const bookNowLink = headerData?.bookNowLink || '/booking';
+  
+  const menuLabels = {
+    home: headerData?.menu?.home || 'Home',
+    about: headerData?.menu?.about || 'About Us',
+    projects: headerData?.menu?.projects || 'Projects',
+    portfolio: headerData?.menu?.portfolio || 'Portfolio',
+    articles: headerData?.menu?.articles || 'Articles',
+    contact: headerData?.menu?.contact || 'Contact Us',
+  };
 
-  const navLinks = menuItems?.map(item => ({
-    href: item.url,
-    label: item.name,
-    // Note: submenus are hardcoded here for demo purposes. A more robust solution
-    // would involve modeling this in Firestore as well.
-    submenu: item.name.toLowerCase() === 'projects' ? [
+  const navLinks = [
+    { href: '/', label: menuLabels.home },
+    { href: '/about', label: menuLabels.about },
+    {
+      href: '/projects',
+      label: menuLabels.projects,
+      submenu: [
         { href: '/projects/construction', label: 'Construction' },
         { href: '/projects/developer', label: 'Developer' },
         { href: '/projects/interior-installation', label: 'Interior Installation' },
         { href: '/projects/landscaping', label: 'Landscaping' },
-    ] : item.name.toLowerCase() === 'portfolio' ? [
+      ],
+    },
+    {
+      href: '/portfolio',
+      label: menuLabels.portfolio,
+      submenu: [
         { href: '/portfolio/commercial-building', label: 'Commercial Building' },
         { href: '/portfolio/residential-building', label: 'Residential Building' },
         { href: '/portfolio/religious-building', label: 'Religious Building' },
         { href: '/portfolio/interior-design', label: 'Interior Design' },
         { href: '/portfolio/landscaping', label: 'Landscaping' },
-    ] : undefined,
-  })) || [];
+      ],
+    },
+    { href: '/articles', label: menuLabels.articles },
+    { href: '/contact', label: menuLabels.contact },
+  ];
 
   return (
     <div className="sticky top-0 z-50 w-full">
