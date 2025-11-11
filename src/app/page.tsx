@@ -6,6 +6,8 @@ import Link from "next/link";
 import ProjectCard from "@/components/properties/ProjectCard";
 import PortfolioCard from "@/components/properties/PortfolioCard";
 import Image from "next/image";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 
 export default function Home() {
   const featuredProperties = properties.slice(0, 8);
@@ -92,6 +94,38 @@ export default function Home() {
             <Button asChild size="lg" variant="outline">
               <Link href="/portfolio">View Full Portfolio</Link>
             </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* New Booking Banner */}
+      <section className="py-16 md:py-24 bg-background">
+        <div className="container mx-auto px-4">
+          <div className="bg-card rounded-lg shadow-lg p-8 md:p-12 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div>
+              <h2 className="font-headline text-3xl md:text-4xl font-bold">Book a Consultation</h2>
+              <p className="text-muted-foreground mt-4">
+                Have questions about a property or our services? Fill out the form to schedule a free consultation with one of our real estate experts. We're here to help you every step of the way, from finding the perfect property to navigating the buying process.
+              </p>
+              <p className="text-muted-foreground mt-4">
+                Our team is dedicated to providing you with personalized advice and insights to make your real estate journey seamless and successful.
+              </p>
+            </div>
+            <form className="space-y-4">
+              <div>
+                <label htmlFor="name" className="sr-only">Name</label>
+                <Input id="name" placeholder="Your Name" className="bg-background" />
+              </div>
+              <div>
+                <label htmlFor="email" className="sr-only">Email</label>
+                <Input id="email" type="email" placeholder="Your Email" className="bg-background" />
+              </div>
+              <div>
+                <label htmlFor="message" className="sr-only">Message</label>
+                <Textarea id="message" placeholder="Your Message or Inquiry" className="bg-background" />
+              </div>
+              <Button type="submit" className="w-full" size="lg">Book Now</Button>
+            </form>
           </div>
         </div>
       </section>
