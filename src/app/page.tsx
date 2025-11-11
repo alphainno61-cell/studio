@@ -25,7 +25,7 @@ const heroSlides = [
   {
     title: "Space Engineering",
     description: "The perfect property is just a click away. Discover homes, apartments, and commercial spaces with Space Engineering.",
-    imageUrl: "https://picsum.photos/seed/hero-bg-1/1920/1080",
+    videoUrl: "https://videos.pexels.com/video-files/3254012/3254012-hd_1920_1080_25fps.mp4",
   },
   {
     title: "Innovative Living Spaces",
@@ -61,7 +61,19 @@ export default function Home() {
           <CarouselContent>
             {heroSlides.map((slide, index) => (
               <CarouselItem key={index}>
-                <div className="relative h-[60vh] md:h-[70vh] flex items-center justify-center text-center bg-cover bg-center" style={{ backgroundImage: `url('${slide.imageUrl}')` }}>
+                <div className="relative h-[60vh] md:h-[70vh] flex items-center justify-center text-center overflow-hidden" >
+                   {slide.videoUrl ? (
+                    <video
+                      src={slide.videoUrl}
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      className="absolute top-0 left-0 w-full h-full object-cover"
+                    />
+                  ) : (
+                     <div className="absolute top-0 left-0 w-full h-full bg-cover bg-center" style={{ backgroundImage: `url('${slide.imageUrl}')` }}></div>
+                  )}
                   <div className="absolute inset-0 bg-black/50" />
                   <div className="relative z-10 container mx-auto px-4 text-white">
                     <h1 className="font-headline text-4xl md:text-6xl font-bold">{slide.title}</h1>
@@ -71,10 +83,8 @@ export default function Home() {
               </CarouselItem>
             ))}
           </CarouselContent>
-          <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex gap-4">
-            <CarouselPrevious className="relative h-12 w-12 text-white bg-white/20 hover:bg-white/30 border-white/50" />
-            <CarouselNext className="relative h-12 w-12 text-white bg-white/20 hover:bg-white/30 border-white/50" />
-          </div>
+          <CarouselPrevious className="absolute left-4 top-1/2 -translate-y-1/2 z-10 h-12 w-12 text-white bg-white/20 hover:bg-white/30 border-white/50" />
+          <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2 z-10 h-12 w-12 text-white bg-white/20 hover:bg-white/30 border-white/50" />
         </Carousel>
       </section>
 
