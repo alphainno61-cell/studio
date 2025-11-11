@@ -2,7 +2,7 @@
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
-import { useFirestore, useDoc } from '@/firebase';
+import { useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc, setDoc } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -17,7 +17,7 @@ export default function ContentPage() {
   const { toast } = useToast();
 
   // TopBar Section State & Refs
-  const topBarDocRef = useMemo(() => {
+  const topBarDocRef = useMemoFirebase(() => {
     if (!firestore) return null;
     return doc(firestore, 'pages', 'topbar');
   }, [firestore]);
@@ -31,7 +31,7 @@ export default function ContentPage() {
   const [linkedinUrl, setLinkedinUrl] = useState('');
 
   // Hero Section State & Refs
-  const heroDocRef = useMemo(() => {
+  const heroDocRef = useMemoFirebase(() => {
     if (!firestore) return null;
     return doc(firestore, 'pages', 'hero');
   }, [firestore]);
@@ -40,7 +40,7 @@ export default function ContentPage() {
   const [heroDescription, setHeroDescription] = useState('');
 
   // Filters Section State & Refs
-  const filtersDocRef = useMemo(() => {
+  const filtersDocRef = useMemoFirebase(() => {
     if (!firestore) return null;
     return doc(firestore, 'pages', 'filters');
   }, [firestore]);
@@ -138,7 +138,7 @@ export default function ContentPage() {
   
   return (
     <div className="p-8">
-      <div className="grid grid-cols-1 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div className="space-y-8">
           <Card>
             <CardHeader>
@@ -216,6 +216,78 @@ export default function ContentPage() {
               </div>
             </CardContent>
           </Card>
+        </div>
+
+        <div className="space-y-8">
+            <Card>
+                <CardHeader>
+                    <CardTitle>Hero Section</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                    <div>
+                    <Label htmlFor="heroTitle">Title</Label>
+                    <Input
+                        id="heroTitle"
+                        value={heroTitle}
+                        onChange={(e) => setHeroTitle(e.target.value)}
+                        placeholder="e.g., Find Your Dream Space"
+                    />
+                    </div>
+                    <div>
+                    <Label htmlFor="heroDescription">Description</Label>
+                    <Textarea
+                        id="heroDescription"
+                        value={heroDescription}
+                        onChange={(e) => setHeroDescription(e.target.value)}
+                        placeholder="e.g., The perfect property is just a click away."
+                    />
+                    </div>
+                </CardContent>
+            </Card>
+
+            <Card>
+                <CardHeader>
+                    <CardTitle>Filters Section</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                    <div>
+                        <Label htmlFor="locationLabel">Location Label</Label>
+                        <Input
+                            id="locationLabel"
+                            value={locationLabel}
+                            onChange={(e) => setLocationLabel(e.target.value)}
+                            placeholder="e.g., Location"
+                        />
+                    </div>
+                    <div>
+                        <Label htmlFor="locationPlaceholder">Location Placeholder</Label>
+                        <Input
+                            id="locationPlaceholder"
+                            value={locationPlaceholder}
+                            onChange={(e) => setLocationPlaceholder(e.target.value)}
+                            placeholder="e.g., Gulshan, Dhaka"
+                        />
+                    </div>
+                    <div>
+                        <Label htmlFor="propertyTypeLabel">Property Type Label</Label>
+                        <Input
+                            id="propertyTypeLabel"
+                            value={propertyTypeLabel}
+                            onChange={(e) => setPropertyTypeLabel(e.target.value)}
+                            placeholder="e.g., Property Type"
+                        />
+                    </div>
+                    <div>
+                        <Label htmlFor="propertyTypePlaceholder">Property Type Placeholder</Label>
+                        <Input
+                            id="propertyTypePlaceholder"
+                            value={propertyTypePlaceholder}
+                            onChange={(e) => setPropertyTypePlaceholder(e.target.value)}
+                            placeholder="e.g., Any Type"
+                        />
+                    </div>
+                </CardContent>
+            </Card>
         </div>
       </div>
 
