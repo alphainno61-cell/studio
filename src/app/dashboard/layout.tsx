@@ -23,15 +23,12 @@ import {
   FileText,
   Settings,
   LogOut,
-  Home,
-  Briefcase,
-  Mails,
-  PenSquare,
-  BookUser,
+  Newspaper,
 } from 'lucide-react';
 import { Logo } from '@/components/icons/Logo';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
+import { useUser } from '@/firebase';
 
 export default function DashboardLayout({
   children,
@@ -40,23 +37,21 @@ export default function DashboardLayout({
 }) {
   const pathname = usePathname();
   const router = useRouter();
-  const [isAuthenticated, setIsAuthenticated] = React.useState<boolean | null>(null);
+  const { user, isUserLoading } = useUser();
 
   React.useEffect(() => {
-    const loggedIn = localStorage.getItem('isLoggedIn');
-    if (loggedIn === 'true') {
-      setIsAuthenticated(true);
-    } else {
+    if (!isUserLoading && !user) {
       router.push('/login');
     }
-  }, [router]);
+  }, [user, isUserLoading, router]);
 
   const handleLogout = () => {
-    localStorage.removeItem('isLoggedIn');
+    // In a real app, you'd call your Firebase logout function here
+    localStorage.removeItem('isLoggedIn'); // This is temporary
     router.push('/login');
   };
 
-  if (isAuthenticated === null) {
+  if (isUserLoading || !user) {
     return (
         <div className="flex items-center justify-center min-h-screen">
             <p>Loading...</p>
@@ -82,6 +77,17 @@ export default function DashboardLayout({
                 <Link href="/dashboard">
                   <LayoutDashboard />
                   <span>Dashboard</span>
+                </Link>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton
+                asChild
+                isActive={pathname.startsWith('/dashboard/content')}
+              >
+                <Link href="/dashboard/content">
+                  <Newspaper />
+                  <span>Content</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -144,15 +150,15 @@ export default function DashboardLayout({
           </SidebarMenu>
           <div className="flex items-center gap-2 border-t border-sidebar-border pt-2 mt-2">
             <Avatar className="h-8 w-8">
-              <AvatarImage src="https://i.pravatar.cc/150?u=admin" />
-              <AvatarFallback>A</AvatarFallback>
+              <AvatarImage src={user.photoURL ?? "https://i.pravatar.cc/150?u=admin"} />
+              <AvatarFallback>{user.email?.[0].toUpperCase() ?? 'A'}</AvatarFallback>
             </Avatar>
             <div className="flex flex-col text-sm group-data-[collapsible=icon]:hidden">
               <span className="font-semibold text-sidebar-foreground">
-                Admin User
+                {user.displayName ?? 'Admin User'}
               </span>
               <span className="text-xs text-sidebar-foreground/70">
-                admin@example.com
+                {user.email ?? 'admin@example.com'}
               </span>
             </div>
           </div>

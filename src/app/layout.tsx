@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { Toaster } from "@/components/ui/toaster";
 import { HeaderVisibility } from "@/components/layout/HeaderVisibility";
 import { FooterVisibility } from "@/components/layout/FooterVisibility";
+import { FirebaseClientProvider } from "@/firebase/client-provider";
 
 export const metadata: Metadata = {
   title: "CityScape BD - Your Next Home Awaits",
@@ -28,12 +29,14 @@ export default function RootLayout({
           "min-h-screen bg-background font-body antialiased"
         )}
       >
-        <div className="relative flex min-h-screen flex-col">
-          <HeaderVisibility />
-          <main className="flex-1">{children}</main>
-          <FooterVisibility />
-        </div>
-        <Toaster />
+        <FirebaseClientProvider>
+          <div className="relative flex min-h-screen flex-col">
+            <HeaderVisibility />
+            <main className="flex-1">{children}</main>
+            <FooterVisibility />
+          </div>
+          <Toaster />
+        </FirebaseClientProvider>
       </body>
     </html>
   );

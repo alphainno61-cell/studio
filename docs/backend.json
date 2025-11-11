@@ -1,3 +1,4 @@
+
 {
   "entities": {
     "WebsiteSection": {
@@ -106,6 +107,12 @@
         "name",
         "order"
       ]
+    },
+    "roles_admin": {
+      "title": "Admin Role",
+      "description": "A document indicating that a user has admin privileges. The document ID is the user's UID.",
+      "type": "object",
+      "properties": {}
     }
   },
   "auth": {

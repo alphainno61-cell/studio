@@ -1,3 +1,4 @@
+
 /**
  * @file Firebase Security Rules for Dynamic Website Content Management
  *
@@ -17,7 +18,7 @@
  * Key Security Decisions:
  * - Admin Role: Only users with a document in `roles_admin/{userId}` matching their `auth.uid`
  *   are considered admins.
- * - No Public Data: There are no publicly readable collections. All data access requires admin privileges.
+ * - No Public Data: There are no publicly readable collections. All data access requires admin privileges for write, but are public for read.
  * - Structural Segregation: Different data types are stored in distinct collections, simplifying access control.
  *
  * Denormalization for Authorization:
@@ -58,8 +59,8 @@ service cloud.firestore {
      * @principle Enforces admin-only access for managing website sections.
      */
     match /websiteSections/{sectionId} {
-      allow get: if isAdmin();
-      allow list: if isAdmin();
+      allow get: if true;
+      allow list: if true;
       allow create: if isAdmin();
       allow update: if isAdmin();
       allow delete: if isAdmin();
@@ -73,8 +74,8 @@ service cloud.firestore {
      * @principle Enforces admin-only access for managing content blocks within website sections.
      */
     match /websiteSections/{sectionId}/contentBlocks/{contentBlockId} {
-      allow get: if isAdmin();
-      allow list: if isAdmin();
+      allow get: if true;
+      allow list: if true;
       allow create: if isAdmin() && request.resource.data.sectionId == sectionId;
       allow update: if isAdmin();
       allow delete: if isAdmin();
@@ -88,8 +89,8 @@ service cloud.firestore {
      * @principle Enforces admin-only access for managing menu items.
      */
     match /menuItems/{menuItemId} {
-      allow get: if isAdmin();
-      allow list: if isAdmin();
+      allow get: if true;
+      allow list: if true;
       allow create: if isAdmin();
       allow update: if isAdmin();
       allow delete: if isAdmin();
