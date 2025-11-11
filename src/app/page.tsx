@@ -1,4 +1,7 @@
 
+'use client';
+
+import { useMemo } from 'react';
 import { Button } from "@/components/ui/button";
 import { properties } from "@/lib/data";
 import SearchFilters from "@/components/properties/SearchFilters";
@@ -8,11 +11,23 @@ import PortfolioCard from "@/components/properties/PortfolioCard";
 import Image from "next/image";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { useFirestore, useDoc } from '@/firebase';
+import { doc } from 'firebase/firestore';
 
 export default function Home() {
   const featuredProperties = properties.slice(0, 8);
   const portfolioProperties = properties.slice(0, 8);
   const portfolioTitles = ["Commercial Building", "Residential Building", "Religious Building", "Interior Design", "Landscaping"];
+
+  const firestore = useFirestore();
+  const heroDocRef = useMemo(() => {
+    if (!firestore) return null;
+    return doc(firestore, 'pages', 'hero');
+  }, [firestore]);
+  const { data: heroData } = useDoc(heroDocRef);
+
+  const heroTitle = heroData?.title || "Find Your Dream Space";
+  const heroDescription = heroData?.description || "The perfect property is just a click away. Discover homes, apartments, and commercial spaces with Space Engineering.";
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -20,8 +35,8 @@ export default function Home() {
       <section className="relative h-[60vh] md:h-[70vh] flex items-center justify-center text-center bg-cover bg-center" style={{ backgroundImage: "url('https://picsum.photos/seed/hero-bg/1920/1080')" }}>
         <div className="absolute inset-0 bg-black/50" />
         <div className="relative z-10 container mx-auto px-4 text-white">
-          <h1 className="font-headline text-4xl md:text-6xl font-bold">Find Your Dream Space</h1>
-          <p className="mt-4 text-lg md:text-xl max-w-2xl mx-auto">The perfect property is just a click away. Discover homes, apartments, and commercial spaces with Space Engineering.</p>
+          <h1 className="font-headline text-4xl md:text-6xl font-bold">{heroTitle}</h1>
+          <p className="mt-4 text-lg md:text-xl max-w-2xl mx-auto">{heroDescription}</p>
         </div>
       </section>
 
