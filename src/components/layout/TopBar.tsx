@@ -1,15 +1,32 @@
 
+'use client';
+
+import { useMemo } from 'react';
 import { Clock, Mail, Phone, Facebook, Twitter, Instagram, Linkedin } from 'lucide-react';
 import Link from 'next/link';
+import { useFirestore, useDoc } from '@/firebase';
+import { doc } from 'firebase/firestore';
 
 export default function TopBar() {
+  const firestore = useFirestore();
+  const topBarDocRef = useMemo(() => {
+    if (!firestore) return null;
+    return doc(firestore, 'pages', 'topbar');
+  }, [firestore]);
+
+  const { data: topBarData } = useDoc(topBarDocRef);
+
+  const officeTime = topBarData?.officeTime || 'Office Time: 10:00 AM - 6:00 PM';
+  const phone = topBarData?.phone || '+8801716955035';
+  const email = topBarData?.email || 'infospaceing@gmail.com';
+
   return (
     <div className="bg-primary text-primary-foreground">
       <div className="container flex justify-between items-center text-sm py-2">
         <div className="flex items-center gap-6">
           <div className="flex items-center gap-2">
             <Clock className="w-4 h-4" />
-            <span>Office Time: 10:00 AM - 6:00 PM</span>
+            <span>{officeTime}</span>
           </div>
           <div className="flex items-center gap-3">
             <Link href="#" className="hover:opacity-80 transition-opacity"><Facebook className="w-4 h-4" /></Link>
@@ -19,13 +36,13 @@ export default function TopBar() {
           </div>
         </div>
         <div className="flex items-center gap-6">
-          <a href="tel:+8801716955035" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+          <a href={`tel:${phone}`} className="flex items-center gap-2 hover:opacity-80 transition-opacity">
             <Phone className="w-4 h-4" />
-            <span>+8801716955035</span>
+            <span>{phone}</span>
           </a>
-          <a href="mailto:infospaceing@gmail.com" className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+          <a href={`mailto:${email}`} className="flex items-center gap-2 hover:opacity-80 transition-opacity">
             <Mail className="w-4 h-4" />
-            <span>infospaceing@gmail.com</span>
+            <span>{email}</span>
           </a>
         </div>
       </div>

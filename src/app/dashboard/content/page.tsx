@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
@@ -8,31 +9,50 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 export default function ContentPage() {
   const firestore = useFirestore();
   const { toast } = useToast();
 
+  // Hero Section State & Refs
   const heroDocRef = useMemo(() => {
     if (!firestore) return null;
     return doc(firestore, 'pages', 'hero');
   }, [firestore]);
+  const { data: heroData, isLoading: isLoadingHero } = useDoc(heroDocRef);
+  const [heroTitle, setHeroTitle] = useState('');
+  const [heroDescription, setHeroDescription] = useState('');
 
-  const { data: heroData, isLoading } = useDoc(heroDocRef);
+  // TopBar Section State & Refs
+  const topBarDocRef = useMemo(() => {
+    if (!firestore) return null;
+    return doc(firestore, 'pages', 'topbar');
+  }, [firestore]);
+  const { data: topBarData, isLoading: isLoadingTopBar } = useDoc(topBarDocRef);
+  const [officeTime, setOfficeTime] = useState('');
+  const [phone, setPhone] = useState('');
+  const [email, setEmail] = useState('');
 
-  const [title, setTitle] = useState('');
-  const [description, setDescription] = useState('');
   const [isSaving, setIsSaving] = useState(false);
 
   useEffect(() => {
     if (heroData) {
-      setTitle(heroData.title || '');
-      setDescription(heroData.description || '');
+      setHeroTitle(heroData.title || '');
+      setHeroDescription(heroData.description || '');
     }
   }, [heroData]);
 
+  useEffect(() => {
+    if (topBarData) {
+      setOfficeTime(topBarData.officeTime || '');
+      setPhone(topBarData.phone || '');
+      setEmail(topBarData.email || '');
+    }
+  }, [topBarData]);
+
   const handleSave = async () => {
-    if (!firestore || !heroDocRef) {
+    if (!firestore) {
       toast({
         variant: 'destructive',
         title: 'Error',
@@ -42,10 +62,15 @@ export default function ContentPage() {
     }
     setIsSaving(true);
     try {
-      await setDoc(heroDocRef, { title, description }, { merge: true });
+      if (heroDocRef) {
+        await setDoc(heroDocRef, { title: heroTitle, description: heroDescription }, { merge: true });
+      }
+      if (topBarDocRef) {
+        await setDoc(topBarDocRef, { officeTime, phone, email }, { merge: true });
+      }
       toast({
         title: 'Success!',
-        description: 'Hero section has been updated.',
+        description: 'Content has been updated.',
       });
     } catch (error: any) {
       console.error('Error updating document:', error);
@@ -59,22 +84,63 @@ export default function ContentPage() {
     }
   };
 
+  const isLoading = isLoadingHero || isLoadingTopBar;
+
   if (isLoading) {
     return <div className="p-8">Loading content editor...</div>;
   }
   
   return (
     <div className="p-8">
-      <div className="space-y-6 max-w-2xl">
-        <div>
-          <h2 className="text-xl font-bold mb-4">Hero Section</h2>
-          <div className="space-y-4">
+      <div className="space-y-8 max-w-4xl mx-auto">
+        <Card>
+          <CardHeader>
+            <CardTitle>Top Bar</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div>
+              <Label htmlFor="officeTime">Office Time</Label>
+              <Input
+                id="officeTime"
+                value={officeTime}
+                onChange={(e) => setOfficeTime(e.target.value)}
+                placeholder="e.g., 10:00 AM - 6:00 PM"
+              />
+            </div>
+            <div>
+              <Label htmlFor="phone">Phone Number</Label>
+              <Input
+                id="phone"
+                type="tel"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder="e.g., +8801716955035"
+              />
+            </div>
+            <div>
+              <Label htmlFor="email">Email</Label>
+              <Input
+                id="email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="e.g., infospaceing@gmail.com"
+              />
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Hero Section</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
             <div>
               <Label htmlFor="heroTitle">Title</Label>
               <Input
                 id="heroTitle"
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
+                value={heroTitle}
+                onChange={(e) => setHeroTitle(e.target.value)}
                 placeholder="Enter hero title"
               />
             </div>
@@ -82,16 +148,16 @@ export default function ContentPage() {
               <Label htmlFor="heroDescription">Description</Label>
               <Textarea
                 id="heroDescription"
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
+                value={heroDescription}
+                onChange={(e) => setHeroDescription(e.target.value)}
                 placeholder="Enter hero description"
               />
             </div>
-          </div>
-        </div>
+          </CardContent>
+        </Card>
 
-        <Button onClick={handleSave} disabled={isSaving}>
-          {isSaving ? 'Saving...' : 'Save Changes'}
+        <Button onClick={handleSave} disabled={isSaving} size="lg">
+          {isSaving ? 'Saving...' : 'Save All Changes'}
         </Button>
       </div>
     </div>
