@@ -33,6 +33,7 @@ import {
   ChevronDown,
   Globe,
   Navigation,
+  Pencil,
 } from 'lucide-react';
 import { Logo } from '@/components/icons/Logo';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -172,6 +173,11 @@ export default function DashboardLayout({
               </SidebarMenuItem>
               <CollapsibleContent asChild>
                 <SidebarMenuSub>
+                   <li>
+                    <SidebarMenuSubButton asChild isActive={pathname === '/dashboard/portfolio/content'}>
+                      <Link href="/dashboard/portfolio/content"><Pencil />Content</Link>
+                    </SidebarMenuSubButton>
+                  </li>
                   <li>
                     <SidebarMenuSubButton asChild isActive={pathname === '/dashboard/portfolio/commercial-building'}>
                       <Link href="#">Commercial Building</Link>
