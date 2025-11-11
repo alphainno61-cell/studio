@@ -31,7 +31,7 @@ const navLinks = [
     submenu: [
         { href: '/portfolio/commercial-building', label: 'Commercial Building' },
         { href: '/portfolio/residential-building', label: 'Residential Building' },
-        { href: '/portfolio/hotel-resort', label: 'Hotel & Resort' },
+        { href: '/portfolio/religious-building', label: 'Religious Building' },
         { href: '/portfolio/interior-design', label: 'Interior Design' },
         { href: '/portfolio/landscaping', label: 'Landscaping' },
     ]
@@ -42,7 +42,7 @@ const navLinks = [
     submenu: [
         { href: '/projects/commercial-building', label: 'Commercial Building' },
         { href: '/projects/residential-building', label: 'Residential Building' },
-        { href: '/projects/hotel-resort', label: 'Hotel & Resort' },
+        { href: '/projects/religious-building', label: 'Religious Building' },
         { href: '/projects/interior-design', label: 'Interior Design' },
         { href: '/projects/landscaping', label: 'Landscaping' },
     ]

@@ -12,7 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 export default function Home() {
   const featuredProperties = properties.slice(0, 8);
   const portfolioProperties = properties.slice(0, 8);
-  const portfolioTitles = ["Commercial Building", "Residential Building", "Hotel & Resort", "Interior Design", "Landscaping"];
+  const portfolioTitles = ["Commercial Building", "Residential Building", "Religious Building", "Interior Design", "Landscaping"];
 
   return (
     <div className="flex flex-col min-h-screen">
