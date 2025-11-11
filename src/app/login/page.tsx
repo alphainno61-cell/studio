@@ -135,6 +135,12 @@ export default function LoginPage() {
             <Button className="w-full" type="submit" disabled={isSubmitting || isUserLoading}>
               {isSubmitting ? 'Logging in...' : 'Login'}
             </Button>
+            <div className="text-center text-sm text-muted-foreground">
+              Don't have an account?{' '}
+              <Link href="/signup" className="font-medium text-primary hover:underline">
+                Sign up
+              </Link>
+            </div>
           </CardFooter>
         </form>
       </Card>

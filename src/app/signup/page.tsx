@@ -9,8 +9,9 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
-import { useAuth } from '@/firebase';
+import { useAuth, useFirestore, setDocumentNonBlocking } from '@/firebase';
 import { createUserWithEmailAndPassword } from 'firebase/auth';
+import { doc } from 'firebase/firestore';
 
 export default function SignupPage() {
   const [name, setName] = useState('');
@@ -20,10 +21,11 @@ export default function SignupPage() {
   const router = useRouter();
   const { toast } = useToast();
   const auth = useAuth();
+  const firestore = useFirestore();
 
   const handleSignup = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!auth) {
+    if (!auth || !firestore) {
       toast({
         variant: 'destructive',
         title: 'Signup Failed',
@@ -36,6 +38,11 @@ export default function SignupPage() {
       .then((userCredential) => {
         // Signed in 
         const user = userCredential.user;
+        
+        // Create admin role document
+        const adminRoleRef = doc(firestore, 'roles_admin', user.uid);
+        setDocumentNonBlocking(adminRoleRef, {}, {});
+
         toast({
           title: 'Signup Successful',
           description: 'Your account has been created. Please log in.',
