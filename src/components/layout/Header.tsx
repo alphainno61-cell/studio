@@ -47,6 +47,19 @@ export default function Header() {
     portfolio: headerData?.menu?.portfolio || 'Portfolio',
     articles: headerData?.menu?.articles || 'Articles',
     contact: headerData?.menu?.contact || 'Contact Us',
+    projectsSubMenu: {
+      construction: headerData?.menu?.projectsSubMenu?.construction || 'Construction',
+      developer: headerData?.menu?.projectsSubMenu?.developer || 'Developer',
+      interior: headerData?.menu?.projectsSubMenu?.interior || 'Interior Installation',
+      landscaping: headerData?.menu?.projectsSubMenu?.landscaping || 'Landscaping',
+    },
+    portfolioSubMenu: {
+      commercial: headerData?.menu?.portfolioSubMenu?.commercial || 'Commercial Building',
+      residential: headerData?.menu?.portfolioSubMenu?.residential || 'Residential Building',
+      religious: headerData?.menu?.portfolioSubMenu?.religious || 'Religious Building',
+      interiorDesign: headerData?.menu?.portfolioSubMenu?.interiorDesign || 'Interior Design',
+      landscaping: headerData?.menu?.portfolioSubMenu?.landscaping || 'Landscaping',
+    }
   };
 
   const navLinks = [
@@ -56,21 +69,21 @@ export default function Header() {
       href: '/projects',
       label: menuLabels.projects,
       submenu: [
-        { href: '/projects/construction', label: 'Construction' },
-        { href: '/projects/developer', label: 'Developer' },
-        { href: '/projects/interior-installation', label: 'Interior Installation' },
-        { href: '/projects/landscaping', label: 'Landscaping' },
+        { href: '/projects/construction', label: menuLabels.projectsSubMenu.construction },
+        { href: '/projects/developer', label: menuLabels.projectsSubMenu.developer },
+        { href: '/projects/interior-installation', label: menuLabels.projectsSubMenu.interior },
+        { href: '/projects/landscaping', label: menuLabels.projectsSubMenu.landscaping },
       ],
     },
     {
       href: '/portfolio',
       label: menuLabels.portfolio,
       submenu: [
-        { href: '/portfolio/commercial-building', label: 'Commercial Building' },
-        { href: '/portfolio/residential-building', label: 'Residential Building' },
-        { href: '/portfolio/religious-building', label: 'Religious Building' },
-        { href: '/portfolio/interior-design', label: 'Interior Design' },
-        { href: '/portfolio/landscaping', label: 'Landscaping' },
+        { href: '/portfolio/commercial-building', label: menuLabels.portfolioSubMenu.commercial },
+        { href: '/portfolio/residential-building', label: menuLabels.portfolioSubMenu.residential },
+        { href: '/portfolio/religious-building', label: menuLabels.portfolioSubMenu.religious },
+        { href: '/portfolio/interior-design', label: menuLabels.portfolioSubMenu.interiorDesign },
+        { href: '/portfolio/landscaping', label: menuLabels.portfolioSubMenu.landscaping },
       ],
     },
     { href: '/articles', label: menuLabels.articles },

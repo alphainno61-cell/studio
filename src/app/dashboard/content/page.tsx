@@ -51,6 +51,20 @@ export default function ContentPage() {
   const [menuArticles, setMenuArticles] = useState('Articles');
   const [menuContact, setMenuContact] = useState('Contact Us');
   
+  // Projects Sub-menu State
+  const [subMenuConstruction, setSubMenuConstruction] = useState('Construction');
+  const [subMenuDeveloper, setSubMenuDeveloper] = useState('Developer');
+  const [subMenuInterior, setSubMenuInterior] = useState('Interior Installation');
+  const [subMenuLandscaping, setSubMenuLandscaping] = useState('Landscaping');
+
+  // Portfolio Sub-menu State
+  const [subMenuCommBuilding, setSubMenuCommBuilding] = useState('Commercial Building');
+  const [subMenuResiBuilding, setSubMenuResiBuilding] = useState('Residential Building');
+  const [subMenuRelBuilding, setSubMenuRelBuilding] = useState('Religious Building');
+  const [subMenuInteriorDesign, setSubMenuInteriorDesign] = useState('Interior Design');
+  const [subMenuPortfolioLandscaping, setSubMenuPortfolioLandscaping] = useState('Landscaping');
+
+
   const [isSaving, setIsSaving] = useState(false);
 
   useEffect(() => {
@@ -77,6 +91,18 @@ export default function ContentPage() {
       setMenuPortfolio(headerData.menu?.portfolio || 'Portfolio');
       setMenuArticles(headerData.menu?.articles || 'Articles');
       setMenuContact(headerData.menu?.contact || 'Contact Us');
+
+      // Set sub-menu state from Firestore
+      setSubMenuConstruction(headerData.menu?.projectsSubMenu?.construction || 'Construction');
+      setSubMenuDeveloper(headerData.menu?.projectsSubMenu?.developer || 'Developer');
+      setSubMenuInterior(headerData.menu?.projectsSubMenu?.interior || 'Interior Installation');
+      setSubMenuLandscaping(headerData.menu?.projectsSubMenu?.landscaping || 'Landscaping');
+
+      setSubMenuCommBuilding(headerData.menu?.portfolioSubMenu?.commercial || 'Commercial Building');
+      setSubMenuResiBuilding(headerData.menu?.portfolioSubMenu?.residential || 'Residential Building');
+      setSubMenuRelBuilding(headerData.menu?.portfolioSubMenu?.religious || 'Religious Building');
+      setSubMenuInteriorDesign(headerData.menu?.portfolioSubMenu?.interiorDesign || 'Interior Design');
+      setSubMenuPortfolioLandscaping(headerData.menu?.portfolioSubMenu?.landscaping || 'Landscaping');
     }
   }, [headerData]);
 
@@ -123,6 +149,19 @@ export default function ContentPage() {
           portfolio: menuPortfolio,
           articles: menuArticles,
           contact: menuContact,
+          projectsSubMenu: {
+            construction: subMenuConstruction,
+            developer: subMenuDeveloper,
+            interior: subMenuInterior,
+            landscaping: subMenuLandscaping
+          },
+          portfolioSubMenu: {
+            commercial: subMenuCommBuilding,
+            residential: subMenuResiBuilding,
+            religious: subMenuRelBuilding,
+            interiorDesign: subMenuInteriorDesign,
+            landscaping: subMenuPortfolioLandscaping
+          }
         };
         savePromises.push(setDoc(headerDocRef, { logoUrl: newLogoUrl, bookNowText, bookNowLink, menu: menuData }, { merge: true }));
       }
@@ -224,16 +263,39 @@ export default function ContentPage() {
         <CardHeader>
           <CardTitle>Navigation Menu</CardTitle>
         </CardHeader>
-        <CardContent>
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                <div> <Label htmlFor="menuHome">Home</Label> <Input id="menuHome" value={menuHome} onChange={e => setMenuHome(e.target.value)} /> </div>
-                <div> <Label htmlFor="menuAbout">About Us</Label> <Input id="menuAbout" value={menuAbout} onChange={e => setMenuAbout(e.target.value)} /> </div>
-                <div> <Label htmlFor="menuProjects">Projects</Label> <Input id="menuProjects" value={menuProjects} onChange={e => setMenuProjects(e.target.value)} /> </div>
-                <div> <Label htmlFor="menuPortfolio">Portfolio</Label> <Input id="menuPortfolio" value={menuPortfolio} onChange={e => setMenuPortfolio(e.target.value)} /> </div>
-                <div> <Label htmlFor="menuArticles">Articles</Label> <Input id="menuArticles" value={menuArticles} onChange={e => setMenuArticles(e.target.value)} /> </div>
-                <div> <Label htmlFor="menuContact">Contact Us</Label> <Input id="menuContact" value={menuContact} onChange={e => setMenuContact(e.target.value)} /> </div>
+        <CardContent className="space-y-6">
+            <div>
+              <Label className="text-lg font-semibold">Main Menu</Label>
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-2">
+                  <div> <Label htmlFor="menuHome">Home</Label> <Input id="menuHome" value={menuHome} onChange={e => setMenuHome(e.target.value)} /> </div>
+                  <div> <Label htmlFor="menuAbout">About Us</Label> <Input id="menuAbout" value={menuAbout} onChange={e => setMenuAbout(e.target.value)} /> </div>
+                  <div> <Label htmlFor="menuProjects">Projects</Label> <Input id="menuProjects" value={menuProjects} onChange={e => setMenuProjects(e.target.value)} /> </div>
+                  <div> <Label htmlFor="menuPortfolio">Portfolio</Label> <Input id="menuPortfolio" value={menuPortfolio} onChange={e => setMenuPortfolio(e.target.value)} /> </div>
+                  <div> <Label htmlFor="menuArticles">Articles</Label> <Input id="menuArticles" value={menuArticles} onChange={e => setMenuArticles(e.target.value)} /> </div>
+                  <div> <Label htmlFor="menuContact">Contact Us</Label> <Input id="menuContact" value={menuContact} onChange={e => setMenuContact(e.target.value)} /> </div>
+              </div>
             </div>
-            <p className="text-xs text-muted-foreground mt-4">Note: Sub-menu items are not editable here. To change sub-menus, the application code must be updated.</p>
+
+            <div>
+              <Label className="text-lg font-semibold">"Projects" Sub-Menu</Label>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-2">
+                  <div> <Label htmlFor="subMenuConstruction">Construction</Label> <Input id="subMenuConstruction" value={subMenuConstruction} onChange={e => setSubMenuConstruction(e.target.value)} /> </div>
+                  <div> <Label htmlFor="subMenuDeveloper">Developer</Label> <Input id="subMenuDeveloper" value={subMenuDeveloper} onChange={e => setSubMenuDeveloper(e.target.value)} /> </div>
+                  <div> <Label htmlFor="subMenuInterior">Interior Installation</Label> <Input id="subMenuInterior" value={subMenuInterior} onChange={e => setSubMenuInterior(e.target.value)} /> </div>
+                  <div> <Label htmlFor="subMenuLandscaping">Landscaping</Label> <Input id="subMenuLandscaping" value={subMenuLandscaping} onChange={e => setSubMenuLandscaping(e.target.value)} /> </div>
+              </div>
+            </div>
+
+            <div>
+              <Label className="text-lg font-semibold">"Portfolio" Sub-Menu</Label>
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mt-2">
+                  <div> <Label htmlFor="subMenuCommBuilding">Commercial Building</Label> <Input id="subMenuCommBuilding" value={subMenuCommBuilding} onChange={e => setSubMenuCommBuilding(e.target.value)} /> </div>
+                  <div> <Label htmlFor="subMenuResiBuilding">Residential Building</Label> <Input id="subMenuResiBuilding" value={subMenuResiBuilding} onChange={e => setSubMenuResiBuilding(e.target.value)} /> </div>
+                  <div> <Label htmlFor="subMenuRelBuilding">Religious Building</Label> <Input id="subMenuRelBuilding" value={subMenuRelBuilding} onChange={e => setSubMenuRelBuilding(e.target.value)} /> </div>
+                  <div> <Label htmlFor="subMenuInteriorDesign">Interior Design</Label> <Input id="subMenuInteriorDesign" value={subMenuInteriorDesign} onChange={e => setSubMenuInteriorDesign(e.target.value)} /> </div>
+                  <div> <Label htmlFor="subMenuPortfolioLandscaping">Landscaping</Label> <Input id="subMenuPortfolioLandscaping" value={subMenuPortfolioLandscaping} onChange={e => setSubMenuPortfolioLandscaping(e.target.value)} /> </div>
+              </div>
+            </div>
         </CardContent>
       </Card>
 
