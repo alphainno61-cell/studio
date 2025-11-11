@@ -8,10 +8,11 @@ import { cn } from "@/lib/utils";
 
 type PortfolioCardProps = {
   property: Property;
+  title: string;
   className?: string;
 };
 
-export default function PortfolioCard({ property, className }: PortfolioCardProps) {
+export default function PortfolioCard({ property, title, className }: PortfolioCardProps) {
   return (
     <Link href={`/properties/${property.id}`} className="block group">
       <Card className={cn("overflow-hidden transition-all duration-300 ease-smooth hover:shadow-xl hover:-translate-y-1", className)}>
@@ -26,7 +27,7 @@ export default function PortfolioCard({ property, className }: PortfolioCardProp
         </div>
         <CardContent className="p-4 text-left">
           <h3 className="font-headline text-lg font-semibold leading-tight truncate group-hover:text-primary transition-colors">
-            {property.type}
+            {title}
           </h3>
         </CardContent>
       </Card>

@@ -12,6 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 export default function Home() {
   const featuredProperties = properties.slice(0, 8);
   const portfolioProperties = properties.slice(0, 8);
+  const portfolioTitles = ["Commercial Building", "Residential Building", "Hotel & Resort", "Interior Design", "Landscaping"];
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -86,8 +87,8 @@ export default function Home() {
             <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">Explore our portfolio of successfully completed and sold properties, a testament to our expertise and client satisfaction.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {portfolioProperties.map((property) => (
-              <PortfolioCard key={property.id} property={property} />
+            {portfolioProperties.map((property, index) => (
+              <PortfolioCard key={property.id} property={property} title={portfolioTitles[index % portfolioTitles.length]} />
             ))}
           </div>
           <div className="text-center mt-12">
