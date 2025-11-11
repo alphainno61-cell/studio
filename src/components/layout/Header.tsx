@@ -79,9 +79,9 @@ export default function Header() {
                       <ChevronDown className="h-4 w-4" />
                     </Button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent>
+                  <DropdownMenuContent className="bg-primary text-primary-foreground">
                     {link.submenu.map((sublink) => (
-                      <DropdownMenuItem key={sublink.href} asChild>
+                      <DropdownMenuItem key={sublink.href} asChild className="focus:bg-primary/90 focus:text-primary-foreground">
                         <Link href={sublink.href}>{sublink.label}</Link>
                       </DropdownMenuItem>
                     ))}
