@@ -6,51 +6,7 @@ import { Check, ChevronRight, Circle } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
-const DropdownMenu = (props: React.ComponentProps<typeof DropdownMenuPrimitive.Root>) => {
-  const [open, setOpen] = React.useState(false);
-  const handleOpenChange = (open: boolean) => {
-    // For touch devices, we want to use the default click behavior.
-    if (window.matchMedia("(pointer: coarse)").matches) {
-      setOpen(open);
-    } else {
-      // For mouse devices, we want to use hover behavior.
-      if (open) {
-        setOpen(true);
-      } else {
-        // Debounce closing to allow moving mouse to the content.
-        setTimeout(() => setOpen(false), 100);
-      }
-    }
-  };
-
-  const handlePointerEnter = () => {
-    if (!window.matchMedia("(pointer: coarse)").matches) {
-      setOpen(true);
-    }
-  };
-  
-  const handlePointerLeave = () => {
-    if (!window.matchMedia("(pointer: coarse)").matches) {
-      setTimeout(() => setOpen(false), 100);
-    }
-  };
-
-  return (
-    <DropdownMenuPrimitive.Root 
-      open={open} 
-      onOpenChange={handleOpenChange}
-      {...props}
-    >
-      <div 
-        onPointerEnter={handlePointerEnter}
-        onPointerLeave={handlePointerLeave}
-        className="relative"
-      >
-        {props.children}
-      </div>
-    </DropdownMenuPrimitive.Root>
-  )
-}
+const DropdownMenu = DropdownMenuPrimitive.Root
 
 const DropdownMenuTrigger = DropdownMenuPrimitive.Trigger
 
