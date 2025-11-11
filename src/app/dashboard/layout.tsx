@@ -48,6 +48,7 @@ export default function DashboardLayout({
   const router = useRouter();
   const { user, isUserLoading } = useUser();
   const [isProjectsOpen, setIsProjectsOpen] = React.useState(false);
+  const [isPortfolioOpen, setIsPortfolioOpen] = React.useState(false);
 
   React.useEffect(() => {
     if (!isUserLoading && !user) {
@@ -58,6 +59,9 @@ export default function DashboardLayout({
   React.useEffect(() => {
     if (pathname.startsWith('/dashboard/projects')) {
       setIsProjectsOpen(true);
+    }
+    if (pathname.startsWith('/dashboard/portfolio')) {
+      setIsPortfolioOpen(true);
     }
   }, [pathname]);
 
@@ -150,14 +154,47 @@ export default function DashboardLayout({
               </CollapsibleContent>
             </Collapsible>
 
-            <SidebarMenuItem>
-                <SidebarMenuButton asChild isActive={pathname.startsWith('/dashboard/portfolio')}>
-                    <Link href="#">
-                        <Book />
-                        <span>Portfolio</span>
-                    </Link>
-                </SidebarMenuButton>
-            </SidebarMenuItem>
+            <Collapsible open={isPortfolioOpen} onOpenChange={setIsPortfolioOpen} className="w-full">
+              <SidebarMenuItem>
+                <CollapsibleTrigger asChild>
+                  <SidebarMenuButton isActive={pathname.startsWith('/dashboard/portfolio')} className="w-full">
+                    <Book />
+                    <span>Portfolio</span>
+                    <ChevronDown className={cn("ml-auto h-4 w-4 shrink-0 transition-transform", isPortfolioOpen && "rotate-180")} />
+                  </SidebarMenuButton>
+                </CollapsibleTrigger>
+              </SidebarMenuItem>
+              <CollapsibleContent asChild>
+                <SidebarMenuSub>
+                  <li>
+                    <SidebarMenuSubButton asChild isActive={pathname === '/dashboard/portfolio/commercial-building'}>
+                      <Link href="#">Commercial Building</Link>
+                    </SidebarMenuSubButton>
+                  </li>
+                  <li>
+                    <SidebarMenuSubButton asChild isActive={pathname === '/dashboard/portfolio/residential-building'}>
+                      <Link href="#">Residential Building</Link>
+                    </SidebarMenuSubButton>
+                  </li>
+                  <li>
+                    <SidebarMenuSubButton asChild isActive={pathname === '/dashboard/portfolio/religious-building'}>
+                      <Link href="#">Religious Building</Link>
+                    </SidebarMenuSubButton>
+                  </li>
+                   <li>
+                    <SidebarMenuSubButton asChild isActive={pathname === '/dashboard/portfolio/interior-design'}>
+                      <Link href="#">Interior Design</Link>
+                    </SidebarMenuSubButton>
+                  </li>
+                  <li>
+                    <SidebarMenuSubButton asChild isActive={pathname === '/dashboard/portfolio/landscaping'}>
+                      <Link href="#">Landscaping</Link>
+                    </SidebarMenuSubButton>
+                  </li>
+                </SidebarMenuSub>
+              </CollapsibleContent>
+            </Collapsible>
+
             <SidebarMenuItem>
               <SidebarMenuButton
                 asChild
