@@ -21,8 +21,16 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion"
-import { useFirestore, useDoc, useMemoFirebase } from '@/firebase';
-import { doc } from 'firebase/firestore';
+import { useFirestore, useDoc, useCollection, useMemoFirebase } from '@/firebase';
+import { doc, collection, query, orderBy } from 'firebase/firestore';
+
+interface MenuItem {
+    id: string;
+    name: string;
+    url: string;
+    order: number;
+    // For simplicity, submenus are not supported in this dynamic implementation
+}
 
 export default function Header() {
   const pathname = usePathname();
@@ -35,37 +43,35 @@ export default function Header() {
 
   const { data: headerData } = useDoc(headerDocRef);
 
+  const menuItemsQuery = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return query(collection(firestore, 'menuItems'), orderBy('order'));
+  }, [firestore]);
+
+  const { data: menuItems } = useCollection<MenuItem>(menuItemsQuery);
+
   const logoUrl = headerData?.logoUrl;
   const bookNowText = headerData?.bookNowText || 'Book now';
   const bookNowLink = headerData?.bookNowLink || '/booking';
 
-  const navLinks = [
-    { href: '/', label: headerData?.menuHome || 'Home' },
-    { href: '/about', label: headerData?.menuAbout || 'About Us' },
-    { 
-      href: '/projects', 
-      label: headerData?.menuProjects || 'Projects',
-      submenu: [
-          { href: '/projects/construction', label: 'Construction' },
-          { href: '/projects/developer', label: 'Developer' },
-          { href: '/projects/interior-installation', label: 'Interior Installation' },
-          { href: '/projects/landscaping', label: 'Landscaping' },
-      ]
-    },
-    { 
-      href: '/portfolio', 
-      label: headerData?.menuPortfolio || 'Portfolio',
-      submenu: [
-          { href: '/portfolio/commercial-building', label: 'Commercial Building' },
-          { href: '/portfolio/residential-building', label: 'Residential Building' },
-          { href: '/portfolio/religious-building', label: 'Religious Building' },
-          { href: '/portfolio/interior-design', label: 'Interior Design' },
-          { href: '/portfolio/landscaping', label: 'Landscaping' },
-      ]
-    },
-    { href: '/articles', label: headerData?.menuArticles || 'Articles' },
-    { href: '/contact', label: headerData?.menuContact || 'Contact Us' },
-  ];
+  const navLinks = menuItems?.map(item => ({
+    href: item.url,
+    label: item.name,
+    // Note: submenus are hardcoded here for demo purposes. A more robust solution
+    // would involve modeling this in Firestore as well.
+    submenu: item.name.toLowerCase() === 'projects' ? [
+        { href: '/projects/construction', label: 'Construction' },
+        { href: '/projects/developer', label: 'Developer' },
+        { href: '/projects/interior-installation', label: 'Interior Installation' },
+        { href: '/projects/landscaping', label: 'Landscaping' },
+    ] : item.name.toLowerCase() === 'portfolio' ? [
+        { href: '/portfolio/commercial-building', label: 'Commercial Building' },
+        { href: '/portfolio/residential-building', label: 'Residential Building' },
+        { href: '/portfolio/religious-building', label: 'Religious Building' },
+        { href: '/portfolio/interior-design', label: 'Interior Design' },
+        { href: '/portfolio/landscaping', label: 'Landscaping' },
+    ] : undefined,
+  })) || [];
 
   return (
     <div className="sticky top-0 z-50 w-full">
