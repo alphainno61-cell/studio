@@ -8,10 +8,10 @@ export default function ContentPage() {
   return (
     <div className="p-8">
       <div className="flex justify-between items-center mb-8">
-        <h1 className="text-3xl font-bold">Content Management</h1>
+        <h1 className="text-3xl font-bold">Page Management</h1>
         <Button>
           <PlusCircle className="mr-2 h-4 w-4" />
-          New Section
+          New Page
         </Button>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

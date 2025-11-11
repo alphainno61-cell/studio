@@ -87,7 +87,7 @@ export default function DashboardLayout({
               >
                 <Link href="/dashboard/content">
                   <Newspaper />
-                  <span>Content</span>
+                  <span>Pages</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -170,7 +170,7 @@ export default function DashboardLayout({
             <SidebarTrigger />
           </div>
           <div className='hidden md:block'>
-            <h2 className='font-semibold'>Content Management</h2>
+            <h2 className='font-semibold'>Page Management</h2>
           </div>
           <div>
             {/* Future header content */}
