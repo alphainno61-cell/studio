@@ -112,14 +112,6 @@ export default function DashboardLayout({
                 </SidebarMenuButton>
             </SidebarMenuItem>
             <SidebarMenuItem>
-                <SidebarMenuButton asChild isActive={pathname === '/dashboard/header'}>
-                    <Link href="/dashboard/header">
-                        <Navigation />
-                        <span>Header</span>
-                    </Link>
-                </SidebarMenuButton>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
                 <SidebarMenuButton asChild isActive={pathname === '/dashboard/content/about'}>
                     <Link href="#">
                         <Info />
