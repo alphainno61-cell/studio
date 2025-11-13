@@ -61,7 +61,7 @@ export function Logo({ className, logoUrl, ...props }: LogoProps) {
       </g>
       
       <text x="110" y="48" fontFamily="Poppins, sans-serif" fontSize="38" fontWeight="bold" fill="#000000" className="group-data-[collapsible=icon]:hidden">Space</text>
-      <text x="110" y="82" fontFamily="Poppins, sans-serif" fontSize="38" fontWeight="bold" fill="#000000" className="group-data-[collapsible=icon]:hidden">Engineering</text>
+      <text x="110" y="82" fontFamily="Poppins, sans-serif" fontSize="38" fontWeight="bold" fill="#ffffff" className="group-data-[collapsible=icon]:hidden">Engineering</text>
     </svg>
   )
 }
