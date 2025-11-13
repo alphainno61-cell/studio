@@ -36,19 +36,19 @@ export interface HeaderData {
         portfolio?: string;
         articles?: string;
         contact?: string;
-        projectsSubMenu?: {
-            construction?: string;
-            developer?: string;
-            interior?: string;
-            landscaping?: string;
-        };
-        portfolioSubMenu?: {
-            commercial?: string;
-            residential?: string;
-            religious?: string;
-            interiorDesign?: string;
-            landscaping?: string;
-        };
+    };
+    projectsSubMenu?: {
+        construction?: string;
+        developer?: string;
+        interior?: string;
+        landscaping?: string;
+    };
+    portfolioSubMenu?: {
+        commercial?: string;
+        residential?: string;
+        religious?: string;
+        interiorDesign?: string;
+        landscaping?: string;
     };
 }
 
@@ -110,7 +110,6 @@ export default function Header({ previewData }: HeaderProps) {
 
   const logoUrl = headerData?.logoUrl;
   const bookNowText = headerData?.bookNowText || 'Book now';
-  const bookNowLink = headerData?.bookNowLink || '/booking';
   
   const menuLabels = {
     home: headerData?.menu?.home || 'Home',
@@ -120,17 +119,17 @@ export default function Header({ previewData }: HeaderProps) {
     articles: headerData?.menu?.articles || 'Articles',
     contact: headerData?.menu?.contact || 'Contact Us',
     projectsSubMenu: {
-      construction: headerData?.menu?.projectsSubMenu?.construction || 'Construction',
-      developer: headerData?.menu?.projectsSubMenu?.developer || 'Developer',
-      interior: headerData?.menu?.projectsSubMenu?.interior || 'Interior Installation',
-      landscaping: headerData?.menu?.projectsSubMenu?.landscaping || 'Landscaping',
+      construction: headerData?.projectsSubMenu?.construction || 'Construction',
+      developer: headerData?.projectsSubMenu?.developer || 'Developer',
+      interior: headerData?.projectsSubMenu?.interior || 'Interior Installation',
+      landscaping: headerData?.projectsSubMenu?.landscaping || 'Landscaping',
     },
     portfolioSubMenu: {
-      commercial: headerData?.menu?.portfolioSubMenu?.commercial || 'Commercial Building',
-      residential: headerData?.menu?.portfolioSubMenu?.residential || 'Residential Building',
-      religious: headerData?.menu?.portfolioSubMenu?.religious || 'Religious Building',
-      interiorDesign: headerData?.menu?.portfolioSubMenu?.interiorDesign || 'Interior Design',
-      landscaping: headerData?.menu?.portfolioSubMenu?.landscaping || 'Landscaping',
+      commercial: headerData?.portfolioSubMenu?.commercial || 'Commercial Building',
+      residential: headerData?.portfolioSubMenu?.residential || 'Residential Building',
+      religious: headerData?.portfolioSubMenu?.religious || 'Religious Building',
+      interiorDesign: headerData?.portfolioSubMenu?.interiorDesign || 'Interior Design',
+      landscaping: headerData?.portfolioSubMenu?.landscaping || 'Landscaping',
     }
   };
 

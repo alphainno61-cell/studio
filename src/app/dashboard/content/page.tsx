@@ -92,15 +92,15 @@ export default function ContentPage() {
       setMenuPortfolio(headerData.menu?.portfolio || 'Portfolio');
       setMenuArticles(headerData.menu?.articles || 'Articles');
       setMenuContact(headerData.menu?.contact || 'Contact Us');
-      setSubMenuConstruction(headerData.menu?.projectsSubMenu?.construction || 'Construction');
-      setSubMenuDeveloper(headerData.menu?.projectsSubMenu?.developer || 'Developer');
-      setSubMenuInterior(headerData.menu?.projectsSubMenu?.interior || 'Interior Installation');
-      setSubMenuLandscaping(headerData.menu?.projectsSubMenu?.landscaping || 'Landscaping');
-      setSubMenuCommBuilding(headerData.menu?.portfolioSubMenu?.commercial || 'Commercial Building');
-      setSubMenuResiBuilding(headerData.menu?.portfolioSubMenu?.residential || 'Residential Building');
-      setSubMenuRelBuilding(headerData.menu?.portfolioSubMenu?.religious || 'Religious Building');
-      setSubMenuInteriorDesign(headerData.menu?.portfolioSubMenu?.interiorDesign || 'Interior Design');
-      setSubMenuPortfolioLandscaping(headerData.menu?.portfolioSubMenu?.landscaping || 'Landscaping');
+      setSubMenuConstruction(headerData.projectsSubMenu?.construction || 'Construction');
+      setSubMenuDeveloper(headerData.projectsSubMenu?.developer || 'Developer');
+      setSubMenuInterior(headerData.projectsSubMenu?.interior || 'Interior Installation');
+      setSubMenuLandscaping(headerData.projectsSubMenu?.landscaping || 'Landscaping');
+      setSubMenuCommBuilding(headerData.portfolioSubMenu?.commercial || 'Commercial Building');
+      setSubMenuResiBuilding(headerData.portfolioSubMenu?.residential || 'Residential Building');
+      setSubMenuRelBuilding(headerData.portfolioSubMenu?.religious || 'Religious Building');
+      setSubMenuInteriorDesign(headerData.portfolioSubMenu?.interiorDesign || 'Interior Design');
+      setSubMenuPortfolioLandscaping(headerData.portfolioSubMenu?.landscaping || 'Landscaping');
     }
   }, [headerData]);
 
@@ -117,19 +117,19 @@ export default function ContentPage() {
       portfolio: menuPortfolio,
       articles: menuArticles,
       contact: menuContact,
-      projectsSubMenu: {
+    },
+    projectsSubMenu: {
         construction: subMenuConstruction,
         developer: subMenuDeveloper,
         interior: subMenuInterior,
         landscaping: subMenuLandscaping
-      },
-      portfolioSubMenu: {
+    },
+    portfolioSubMenu: {
         commercial: subMenuCommBuilding,
         residential: subMenuResiBuilding,
         religious: subMenuRelBuilding,
         interiorDesign: subMenuInteriorDesign,
         landscaping: subMenuPortfolioLandscaping
-      }
     }
   };
 
@@ -148,22 +148,23 @@ export default function ContentPage() {
     }
     setIsSaving(true);
     
-    let uploadedLogoUrl = logoUrl;
+    let finalLogoUrl = logoUrl;
 
     try {
         if (logoFile) {
             const storage = getStorage();
             const logoStorageRef = ref(storage, `logos/${Date.now()}_${logoFile.name}`);
             const snapshot = await uploadBytes(logoStorageRef, logoFile);
-            uploadedLogoUrl = await getDownloadURL(snapshot.ref);
+            finalLogoUrl = await getDownloadURL(snapshot.ref);
+            setLogoUrl(finalLogoUrl); // Update state with the final URL
         }
         
         const topBarSavePromise = setDoc(topBarDocRef, {
             officeTime, phone, email, facebookUrl, twitterUrl, instagramUrl, linkedinUrl
         }, { merge: true });
         
-        const headerSavePromise = setDoc(headerDocRef, {
-            logoUrl: uploadedLogoUrl,
+        const headerDataToSave = {
+            logoUrl: finalLogoUrl,
             bookNowText,
             bookNowLink,
             menu: {
@@ -187,13 +188,13 @@ export default function ContentPage() {
                 interiorDesign: subMenuInteriorDesign,
                 landscaping: subMenuPortfolioLandscaping
             }
-        }, { merge: true });
+        };
+
+        const headerSavePromise = setDoc(headerDocRef, headerDataToSave, { merge: true });
 
         await Promise.all([topBarSavePromise, headerSavePromise]);
       
         toast({ title: 'Success!', description: 'Global content has been updated.' });
-        setLogoUrl(uploadedLogoUrl);
-        setLogoPreview(uploadedLogoUrl); // Update preview to permanent URL
         setLogoFile(null); // Reset file input after successful upload
     } catch (error: any) {
         console.error("Save error: ", error);
