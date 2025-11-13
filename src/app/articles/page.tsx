@@ -33,12 +33,13 @@ export default function ArticlesPage() {
   return (
     <div className="bg-primary/5">
       {/* Hero Section */}
-      <section className="py-16 md:py-20 bg-background">
-        <div className="container mx-auto px-4 text-center">
-            <h1 className="font-headline text-4xl md:text-5xl font-bold">Our Articles</h1>
-            <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
-              Insights, trends, and stories from the world of real estate, construction, and design.
-            </p>
+      <section className="relative h-[40vh] flex items-center justify-center text-center bg-cover bg-center" style={{ backgroundImage: "url('https://picsum.photos/seed/articles-hero/1920/1080')" }}>
+        <div className="absolute inset-0 bg-black/60" />
+        <div className="relative z-10 container mx-auto px-4 text-white">
+          <h1 className="font-headline text-4xl md:text-5xl font-bold">Our Articles</h1>
+          <p className="mt-4 text-lg md:text-xl max-w-2xl mx-auto">
+            Insights, trends, and stories from the world of real estate, construction, and design.
+          </p>
         </div>
       </section>
       
