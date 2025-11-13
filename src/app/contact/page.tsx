@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
-import { Mail, Phone, MapPin, Facebook, Twitter, Instagram, Linkedin } from 'lucide-react';
+import { Mail, Phone, MapPin, Facebook, Twitter, Instagram, Linkedin, Clock } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 
 export default function ContactPage() {
@@ -55,6 +55,15 @@ export default function ContactPage() {
                   <div>
                     <h3 className="font-semibold">Address</h3>
                     <p className="text-muted-foreground">74/E, Matikata Bazar Road (Near ECB Circle),<br />Dhaka Cantonment, Dhaka, Bangladesh</p>
+                  </div>
+                </div>
+                 <div className="flex items-start gap-4">
+                  <div className="bg-primary/10 p-3 rounded-full text-primary">
+                    <Clock className="h-6 w-6" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold">Opening Hours</h3>
+                    <p className="text-muted-foreground">Saturday - Thursday: 10 AM - 6 PM</p>
                   </div>
                 </div>
               </div>
