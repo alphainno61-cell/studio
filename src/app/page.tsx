@@ -83,6 +83,28 @@ const projectCategories = [
   }
 ];
 
+const defaultHeroSlides = [
+    {
+      title: "Space Engineering",
+      description: "The perfect property is just a click away. Discover homes, apartments, and commercial spaces with Space Engineering.",
+      videoUrl: "https://videos.pexels.com/video-files/8254784/8254784-hd_1920_1080_25fps.mp4",
+      imageUrl: "",
+    },
+    {
+      title: "Innovative Living Spaces",
+      description: "Experience the future of urban living with our cutting-edge designs and sustainable architecture.",
+      imageUrl: "https://picsum.photos/seed/hero-bg-2/1920/1080",
+      videoUrl: "",
+    },
+    {
+      title: "Your Trust, Our Foundation",
+      description: "Building relationships and communities with every project we deliver.",
+      imageUrl: "https://picsum.photos/seed/hero-bg-3/1920/1080",
+      videoUrl: "",
+    },
+];
+
+
 export default function Home() {
   const portfolioProperties = properties.slice(0, 8);
   const portfolioTitles = ["Commercial Building", "Residential Building", "Religious Building", "Interior Design", "Landscaping"];
@@ -94,23 +116,7 @@ export default function Home() {
   }, [firestore]);
   const { data: homeData, isLoading } = useDoc(homeDocRef);
 
-  const heroSlides = homeData?.heroSlides || [
-    {
-      title: "Space Engineering",
-      description: "The perfect property is just a click away. Discover homes, apartments, and commercial spaces with Space Engineering.",
-      videoUrl: "https://videos.pexels.com/video-files/8254784/8254784-hd_1920_1080_25fps.mp4",
-    },
-    {
-      title: "Innovative Living Spaces",
-      description: "Experience the future of urban living with our cutting-edge designs and sustainable architecture.",
-      imageUrl: "https://picsum.photos/seed/hero-bg-2/1920/1080",
-    },
-    {
-      title: "Your Trust, Our Foundation",
-      description: "Building relationships and communities with every project we deliver.",
-      imageUrl: "https://picsum.photos/seed/hero-bg-3/1920/1080",
-    },
-  ];
+  const heroSlides = homeData?.heroSlides && homeData.heroSlides.length > 0 ? homeData.heroSlides : defaultHeroSlides;
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -138,6 +144,7 @@ export default function Home() {
                 <div className="relative h-[60vh] md:h-[70vh] flex items-center justify-center text-center overflow-hidden" >
                    {slide.videoUrl ? (
                     <video
+                      key={slide.videoUrl}
                       src={slide.videoUrl}
                       autoPlay
                       loop
@@ -289,5 +296,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
