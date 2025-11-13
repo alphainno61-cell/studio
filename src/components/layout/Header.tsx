@@ -23,6 +23,7 @@ import {
 } from "@/components/ui/accordion"
 import { useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc } from 'firebase/firestore';
+import { BookingDialog } from '../shared/BookingDialog';
 
 export interface HeaderData {
     logoUrl?: string;
@@ -236,9 +237,9 @@ export default function Header({ previewData }: HeaderProps) {
             </SheetContent>
           </Sheet>
           
-          <Button asChild>
-            <Link href={bookNowLink}>{bookNowText}</Link>
-          </Button>
+          <BookingDialog>
+              <Button>{bookNowText}</Button>
+          </BookingDialog>
         </div>
       </div>
     </header>

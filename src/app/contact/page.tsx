@@ -6,6 +6,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Mail, Phone, MapPin, Facebook, Twitter, Instagram, Linkedin, Clock } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
+import { ContactForm } from '@/components/shared/ContactForm';
 
 export default function ContactPage() {
   return (
@@ -81,37 +82,9 @@ export default function ContactPage() {
             </div>
             
             {/* Contact Form */}
-            <Card className="p-8 shadow-lg">
-              <CardContent className="p-0">
-                <form className="space-y-6">
-                  <div className="grid sm:grid-cols-2 gap-6">
-                    <div className="space-y-2">
-                      <Label htmlFor="firstName">First Name</Label>
-                      <Input id="firstName" placeholder="John" />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="lastName">Last Name</Label>
-                      <Input id="lastName" placeholder="Doe" />
-                    </div>
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="email">Email</Label>
-                    <Input id="email" type="email" placeholder="john.doe@example.com" />
-                  </div>
-                   <div className="space-y-2">
-                    <Label htmlFor="subject">Subject</Label>
-                    <Input id="subject" placeholder="Question about a property" />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="message">Message</Label>
-                    <Textarea id="message" placeholder="Your message..." rows={5} />
-                  </div>
-                  <div>
-                    <Button type="submit" size="lg" className="w-full">Send Message</Button>
-                  </div>
-                </form>
-              </CardContent>
-            </Card>
+            <div className='p-8 -m-8'>
+              <ContactForm />
+            </div>
           </div>
         </div>
       </section>

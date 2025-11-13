@@ -20,6 +20,7 @@ import {
 } from "@/components/ui/carousel";
 import Autoplay from "embla-carousel-autoplay";
 import { Card, CardContent } from '@/components/ui/card';
+import { BookingDialog } from '@/components/shared/BookingDialog';
 
 
 const heroSlides = [
@@ -210,9 +211,9 @@ export default function Home() {
               <h2 className="font-headline text-3xl md:text-4xl font-bold">Ready to Find Your Space?</h2>
               <p className="text-muted-foreground mt-4 max-w-lg mx-auto md:mx-0">Schedule a consultation with one of our expert agents to discuss your real estate needs, or book a viewing for a property you're interested in.</p>
               <div className="mt-6">
-                <Button size="lg" asChild>
-                  <Link href="/booking">Book Now</Link>
-                </Button>
+                <BookingDialog>
+                  <Button size="lg">Book Now</Button>
+                </BookingDialog>
               </div>
             </div>
           </div>
