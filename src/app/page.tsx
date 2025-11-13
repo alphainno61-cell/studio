@@ -85,18 +85,21 @@ const projectCategories = [
 
 const defaultHeroSlides = [
     {
+      id: 'default-1',
       title: "Space Engineering",
       description: "The perfect property is just a click away. Discover homes, apartments, and commercial spaces with Space Engineering.",
       videoUrl: "https://videos.pexels.com/video-files/8254784/8254784-hd_1920_1080_25fps.mp4",
       imageUrl: "",
     },
     {
+      id: 'default-2',
       title: "Innovative Living Spaces",
       description: "Experience the future of urban living with our cutting-edge designs and sustainable architecture.",
       imageUrl: "https://picsum.photos/seed/hero-bg-2/1920/1080",
       videoUrl: "",
     },
     {
+      id: 'default-3',
       title: "Your Trust, Our Foundation",
       description: "Building relationships and communities with every project we deliver.",
       imageUrl: "https://picsum.photos/seed/hero-bg-3/1920/1080",
@@ -116,7 +119,7 @@ export default function Home() {
   }, [firestore]);
   const { data: homeData, isLoading } = useDoc(homeDocRef);
 
-  const heroSlides = homeData?.heroSlides && homeData.heroSlides.length > 0 ? homeData.heroSlides : defaultHeroSlides;
+  const heroSlides = (homeData?.heroSlides && homeData.heroSlides.length > 0) ? homeData.heroSlides : defaultHeroSlides;
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -133,7 +136,7 @@ export default function Home() {
           className="w-full"
         >
           <CarouselContent>
-            {isLoading || !homeData ? (
+            {isLoading ? (
               <CarouselItem>
                 <div className="relative h-[60vh] md:h-[70vh] w-full bg-muted">
                   <Skeleton className="w-full h-full" />

@@ -169,7 +169,7 @@ export default function HomepageEditorPage() {
                     {slide.videoUrl && (
                       <div className="mt-4 relative aspect-video w-full max-w-sm rounded-md overflow-hidden border">
                           <video
-                              key={slide.videoUrl}
+                              key={`${slide.id}-${index}`}
                               src={slide.videoUrl}
                               autoPlay
                               loop
