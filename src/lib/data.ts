@@ -52,7 +52,7 @@ export const properties: Property[] = [
     },
     amenities: ['Swimming Pool', 'Gym', '24/7 Security', 'Parking', 'Elevator', 'Generator'],
     images: [
-      { id: 'prop1', url: 'https://picsum.photos/seed/building1/800/600', alt: 'Modern real estate building', hint: 'real estate' },
+      { id: 'prop1', url: 'https://storage.googleapis.com/gcs-public-prod.appspot.com/blobs/2c114f6b-cb79-4d92-9653-e962a71d187b/image.png', alt: 'Modern apartment entryway with wood paneling and marble floors', hint: 'apartment entryway' },
       { id: 'prop1_int1', url: 'https://picsum.photos/seed/prop1int1/800/600', alt: 'Modern apartment kitchen', hint: 'apartment kitchen' },
       { id: 'prop1_int2', url: 'https://picsum.photos/seed/prop1int2/800/600', alt: 'Modern apartment bedroom', hint: 'apartment bedroom' }
     ],
