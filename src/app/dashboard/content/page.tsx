@@ -148,15 +148,14 @@ export default function ContentPage() {
     }
     setIsSaving(true);
     
-    let newLogoUrl = logoUrl;
+    let finalLogoUrl = logoUrl;
 
     if (logoFile) {
       const storage = getStorage();
       const logoStorageRef = ref(storage, `logos/${Date.now()}_${logoFile.name}`);
       try {
         const snapshot = await uploadBytes(logoStorageRef, logoFile);
-        newLogoUrl = await getDownloadURL(snapshot.ref);
-        setLogoUrl(newLogoUrl);
+        finalLogoUrl = await getDownloadURL(snapshot.ref);
       } catch (error: any) {
         toast({ variant: "destructive", title: "Logo Upload Failed", description: error.message });
         setIsSaving(false);
@@ -166,22 +165,21 @@ export default function ContentPage() {
 
     try {
       const savePromises = [];
+      
+      const finalTopBarData = { ...previewTopBarData };
       if (topBarDocRef) {
-        savePromises.push(setDoc(topBarDocRef, previewTopBarData, { merge: true }));
+        savePromises.push(setDoc(topBarDocRef, finalTopBarData, { merge: true }));
       }
+      
+      const finalHeaderData = { ...previewHeaderData, logoUrl: finalLogoUrl };
       if (headerDocRef) {
-        // Create a clean data object for saving, excluding the temporary preview URL
-        const dataToSave = {
-            ...previewHeaderData,
-            logoUrl: newLogoUrl, // Ensure the final URL is used
-        };
-        // The previewHeaderData contains `logoUrl` which is the temporary blob URL from `logoPreview`.
-        // We must use `newLogoUrl` which is the final URL from Firebase Storage.
-        savePromises.push(setDoc(headerDocRef, dataToSave, { merge: true }));
+        savePromises.push(setDoc(headerDocRef, finalHeaderData, { merge: true }));
       }
 
       await Promise.all(savePromises);
+      
       toast({ title: 'Success!', description: 'Global content has been updated.' });
+      setLogoUrl(finalLogoUrl);
       setLogoFile(null); // Reset file input after successful upload
     } catch (error: any) {
       console.error("Save error: ", error);
@@ -334,5 +332,3 @@ export default function ContentPage() {
     </div>
   );
 }
-
-    
