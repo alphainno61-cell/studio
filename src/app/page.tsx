@@ -19,6 +19,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import Autoplay from "embla-carousel-autoplay";
+import { Card, CardContent } from '@/components/ui/card';
 
 
 const heroSlides = [
@@ -39,8 +40,34 @@ const heroSlides = [
   },
 ];
 
+const projectCategories = [
+  {
+    title: 'Construction',
+    href: '/projects/construction',
+    imageUrl: 'https://picsum.photos/seed/con-proj1/600/400',
+    imageHint: 'construction site building'
+  },
+  {
+    title: 'Developer',
+    href: '/projects/developer',
+    imageUrl: 'https://picsum.photos/seed/dev-proj1/600/400',
+    imageHint: 'modern cityscape development'
+  },
+  {
+    title: 'Interior Installation',
+    href: '/projects/interior-installation',
+    imageUrl: 'https://picsum.photos/seed/int-proj1/600/400',
+    imageHint: 'modern office interior'
+  },
+  {
+    title: 'Landscaping',
+    href: '/projects/landscaping',
+    imageUrl: 'https://picsum.photos/seed/land-proj1/600/400',
+    imageHint: 'serene garden landscape'
+  }
+];
+
 export default function Home() {
-  const featuredProperties = properties.slice(0, 8);
   const portfolioProperties = properties.slice(0, 8);
   const portfolioTitles = ["Commercial Building", "Residential Building", "Religious Building", "Interior Design", "Landscaping"];
 
@@ -101,8 +128,25 @@ export default function Home() {
             <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">Discover our exceptional real estate projects, showcasing our commitment to quality and innovation.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {featuredProperties.map((property) => (
-              <ProjectCard key={property.id} property={property} />
+            {projectCategories.map((category) => (
+               <Link key={category.href} href={category.href} className="block group">
+                <Card className="overflow-hidden transition-all duration-300 ease-smooth hover:shadow-xl hover:-translate-y-1">
+                  <div className="relative h-80">
+                    <Image
+                      src={category.imageUrl}
+                      alt={category.title}
+                      fill
+                      className="object-cover transition-transform duration-300 ease-smooth group-hover:scale-105"
+                      data-ai-hint={category.imageHint}
+                    />
+                  </div>
+                  <CardContent className="p-4 text-left">
+                    <h3 className="font-headline text-lg font-semibold leading-tight truncate group-hover:text-primary transition-colors">
+                      {category.title}
+                    </h3>
+                  </CardContent>
+                </Card>
+              </Link>
             ))}
           </div>
           <div className="text-center mt-12">
@@ -197,3 +241,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
