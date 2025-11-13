@@ -142,50 +142,64 @@ export default function ContentPage() {
   };
 
   const handleSave = async () => {
-    if (!firestore) {
-      toast({ variant: 'destructive', title: 'Error', description: 'Firestore is not available.' });
-      return;
+    if (!firestore || !topBarDocRef || !headerDocRef) {
+        toast({ variant: 'destructive', title: 'Error', description: 'Firestore is not available.' });
+        return;
     }
     setIsSaving(true);
     
-    let finalLogoUrl = logoUrl;
-
-    if (logoFile) {
-      const storage = getStorage();
-      const logoStorageRef = ref(storage, `logos/${Date.now()}_${logoFile.name}`);
-      try {
-        const snapshot = await uploadBytes(logoStorageRef, logoFile);
-        finalLogoUrl = await getDownloadURL(snapshot.ref);
-      } catch (error: any) {
-        toast({ variant: "destructive", title: "Logo Upload Failed", description: error.message });
-        setIsSaving(false);
-        return;
-      }
-    }
+    let uploadedLogoUrl = logoUrl;
 
     try {
-      const savePromises = [];
-      
-      const finalTopBarData = { ...previewTopBarData };
-      if (topBarDocRef) {
-        savePromises.push(setDoc(topBarDocRef, finalTopBarData, { merge: true }));
-      }
-      
-      const finalHeaderData = { ...previewHeaderData, logoUrl: finalLogoUrl };
-      if (headerDocRef) {
-        savePromises.push(setDoc(headerDocRef, finalHeaderData, { merge: true }));
-      }
+        if (logoFile) {
+            const storage = getStorage();
+            const logoStorageRef = ref(storage, `logos/${Date.now()}_${logoFile.name}`);
+            const snapshot = await uploadBytes(logoStorageRef, logoFile);
+            uploadedLogoUrl = await getDownloadURL(snapshot.ref);
+        }
+        
+        const topBarSavePromise = setDoc(topBarDocRef, {
+            officeTime, phone, email, facebookUrl, twitterUrl, instagramUrl, linkedinUrl
+        }, { merge: true });
+        
+        const headerSavePromise = setDoc(headerDocRef, {
+            logoUrl: uploadedLogoUrl,
+            bookNowText,
+            bookNowLink,
+            menu: {
+                home: menuHome,
+                about: menuAbout,
+                projects: menuProjects,
+                portfolio: menuPortfolio,
+                articles: menuArticles,
+                contact: menuContact,
+            },
+            projectsSubMenu: {
+                construction: subMenuConstruction,
+                developer: subMenuDeveloper,
+                interior: subMenuInterior,
+                landscaping: subMenuLandscaping
+            },
+            portfolioSubMenu: {
+                commercial: subMenuCommBuilding,
+                residential: subMenuResiBuilding,
+                religious: subMenuRelBuilding,
+                interiorDesign: subMenuInteriorDesign,
+                landscaping: subMenuPortfolioLandscaping
+            }
+        }, { merge: true });
 
-      await Promise.all(savePromises);
+        await Promise.all([topBarSavePromise, headerSavePromise]);
       
-      toast({ title: 'Success!', description: 'Global content has been updated.' });
-      setLogoUrl(finalLogoUrl);
-      setLogoFile(null); // Reset file input after successful upload
+        toast({ title: 'Success!', description: 'Global content has been updated.' });
+        setLogoUrl(uploadedLogoUrl);
+        setLogoPreview(uploadedLogoUrl); // Update preview to permanent URL
+        setLogoFile(null); // Reset file input after successful upload
     } catch (error: any) {
-      console.error("Save error: ", error);
-      toast({ variant: 'destructive', title: 'Uh oh! Something went wrong.', description: error.message });
+        console.error("Save error: ", error);
+        toast({ variant: 'destructive', title: 'Uh oh! Something went wrong.', description: error.message });
     } finally {
-      setIsSaving(false);
+        setIsSaving(false);
     }
   };
 
