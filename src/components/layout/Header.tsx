@@ -104,9 +104,11 @@ export default function Header({ previewData }: HeaderProps) {
     return doc(firestore, 'pages', 'header');
   }, [firestore, previewData]);
 
-  const { data: headerDataFromHook } = useDoc(headerDocRef);
+  const { data: headerDataFromHook, isLoading: isHeaderLoading } = useDoc(headerDocRef);
   
-  const headerData = previewData || headerDataFromHook;
+  // Use previewData if available, otherwise use data from the hook.
+  // Use a default structure if still loading or data is null.
+  const headerData = previewData ?? headerDataFromHook;
 
   const logoUrl = headerData?.logoUrl;
   const bookNowText = headerData?.bookNowText || 'Book now';
@@ -244,3 +246,5 @@ export default function Header({ previewData }: HeaderProps) {
     </header>
   );
 }
+
+    
