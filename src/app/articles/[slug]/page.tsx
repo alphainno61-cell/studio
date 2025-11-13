@@ -31,7 +31,7 @@ export default function ArticlePage() {
   
   const otherArticles = articles
     .filter(a => a.slug !== slug)
-    .sort(() => 0.5 - Math.random()) // shuffle
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
     .slice(0, 3);
 
 
