@@ -61,9 +61,35 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+      
+      {/* Chairman's Space Section */}
+      <section className="py-16 md:py-24 bg-primary/5">
+        <div className="container mx-auto px-4">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div className="md:order-2">
+              <h2 className="font-headline text-3xl md:text-4xl font-bold">From the Chairman's Desk</h2>
+              <blockquote className="mt-6 border-l-4 border-primary pl-6 italic text-muted-foreground">
+                <p>"Our commitment at Space Engineering is not just to build structures, but to craft environments that inspire and endure. We are dedicated to pushing the boundaries of innovation while upholding the highest standards of quality and integrity, building a better future for Bangladesh."</p>
+              </blockquote>
+              <p className="mt-4 font-semibold text-foreground">Engr. Md. Asadul Islam</p>
+              <p className="text-sm text-muted-foreground">Chairman, Space Engineering</p>
+            </div>
+            <div className="relative w-full h-80 md:h-96 rounded-lg overflow-hidden shadow-lg md:order-1">
+              <Image
+                src="https://picsum.photos/seed/chairman-portrait/800/600"
+                alt="Portrait of the Chairman, Engr. Md. Asadul Islam"
+                fill
+                className="object-cover"
+                data-ai-hint="chairman portrait professional"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
 
       {/* Mission and Vision Section */}
-      <section className="py-16 md:py-24 bg-primary/5">
+      <section className="py-16 md:py-24">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-12">
             <div className="flex flex-col items-center text-center p-8">
@@ -85,7 +111,7 @@ export default function AboutPage() {
       </section>
       
       {/* Our Core Values Section */}
-      <section className="py-16 md:py-24">
+      <section className="py-16 md:py-24 bg-primary/5">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="font-headline text-3xl md:text-4xl font-bold">Our Core Values</h2>
@@ -106,7 +132,7 @@ export default function AboutPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 text-center bg-primary/5">
+      <section className="py-20 text-center">
         <div className="container mx-auto px-4">
           <h2 className="font-headline text-3xl md:text-4xl font-bold">Ready to Start Your Journey?</h2>
           <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
