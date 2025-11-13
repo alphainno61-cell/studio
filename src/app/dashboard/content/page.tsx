@@ -170,8 +170,13 @@ export default function ContentPage() {
         savePromises.push(setDoc(topBarDocRef, previewTopBarData, { merge: true }));
       }
       if (headerDocRef) {
-        const dataToSave = { ...previewHeaderData, logoUrl: newLogoUrl };
-        delete (dataToSave as any).logoPreview;
+        // Create a clean data object for saving, excluding the temporary preview URL
+        const dataToSave = {
+            ...previewHeaderData,
+            logoUrl: newLogoUrl, // Ensure the final URL is used
+        };
+        // The previewHeaderData contains `logoUrl` which is the temporary blob URL from `logoPreview`.
+        // We must use `newLogoUrl` which is the final URL from Firebase Storage.
         savePromises.push(setDoc(headerDocRef, dataToSave, { merge: true }));
       }
 
@@ -179,6 +184,7 @@ export default function ContentPage() {
       toast({ title: 'Success!', description: 'Global content has been updated.' });
       setLogoFile(null); // Reset file input after successful upload
     } catch (error: any) {
+      console.error("Save error: ", error);
       toast({ variant: 'destructive', title: 'Uh oh! Something went wrong.', description: error.message });
     } finally {
       setIsSaving(false);
@@ -328,3 +334,5 @@ export default function ContentPage() {
     </div>
   );
 }
+
+    
