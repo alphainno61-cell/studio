@@ -76,7 +76,7 @@ export default function AboutPage() {
             </div>
             <div className="relative w-full h-80 md:h-96 rounded-lg overflow-hidden shadow-lg md:order-1">
               <Image
-                src="https://picsum.photos/seed/chairman-photo/800/600"
+                src="https://picsum.photos/seed/chairman-person/800/600"
                 alt="Portrait of the Chairman, Engr. Md. Asadul Islam"
                 fill
                 className="object-cover"
