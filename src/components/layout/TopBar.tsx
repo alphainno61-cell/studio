@@ -4,7 +4,7 @@
 import { useMemo } from 'react';
 import { Clock, Mail, Phone, Facebook, Twitter, Instagram, Linkedin } from 'lucide-react';
 import Link from 'next/link';
-import { useFirestore, useDoc } from '@/firebase';
+import { useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc } from 'firebase/firestore';
 
 export interface TopBarData {
@@ -23,7 +23,7 @@ interface TopBarProps {
 
 export default function TopBar({ previewData }: TopBarProps) {
   const firestore = useFirestore();
-  const topBarDocRef = useMemo(() => {
+  const topBarDocRef = useMemoFirebase(() => {
     if (!firestore || previewData) return null; // Don't fetch if preview data is provided
     return doc(firestore, 'pages', 'topbar');
   }, [firestore, previewData]);
