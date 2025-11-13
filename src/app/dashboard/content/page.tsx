@@ -148,26 +148,25 @@ export default function ContentPage() {
     }
     setIsSaving(true);
     
-    let finalLogoUrl = logoUrl;
-  
     try {
+      let finalLogoUrl = logoUrl;
+  
+      // Step 1: If a new logo file is selected, upload it to Storage
       if (logoFile) {
         const storage = getStorage();
         const logoStorageRef = ref(storage, `logos/${Date.now()}_${logoFile.name}`);
         const snapshot = await uploadBytes(logoStorageRef, logoFile);
         finalLogoUrl = await getDownloadURL(snapshot.ref);
-        setLogoUrl(finalLogoUrl); // Update state to ensure consistency
+        setLogoUrl(finalLogoUrl); // Update state for consistency
       }
   
-      // Save Top Bar data
+      // Step 2: Prepare all data for saving
       const topBarSaveData = {
         officeTime, phone, email, facebookUrl, twitterUrl, instagramUrl, linkedinUrl
       };
-      const topBarSavePromise = setDoc(topBarDocRef, topBarSaveData, { merge: true });
   
-      // Save Header data
       const headerDataToSave = {
-        logoUrl: finalLogoUrl,
+        logoUrl: finalLogoUrl, // Use the final URL (either old or newly uploaded)
         bookNowText,
         bookNowLink,
         menu: {
@@ -192,10 +191,14 @@ export default function ContentPage() {
           landscaping: subMenuPortfolioLandscaping
         }
       };
-      const headerSavePromise = setDoc(headerDocRef, headerDataToSave, { merge: true });
+      
+      // Step 3: Execute all Firestore writes concurrently
+      await Promise.all([
+        setDoc(topBarDocRef, topBarSaveData, { merge: true }),
+        setDoc(headerDocRef, headerDataToSave, { merge: true })
+      ]);
   
-      await Promise.all([topBarSavePromise, headerSavePromise]);
-  
+      // Step 4: Finalize
       toast({ title: 'Success!', description: 'Global content has been updated.' });
       setLogoFile(null); // Reset file input after successful upload
   
@@ -350,3 +353,5 @@ export default function ContentPage() {
     </div>
   );
 }
+
+    
