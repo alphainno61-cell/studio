@@ -43,27 +43,59 @@ const heroSlides = [
 const projectCategories = [
   {
     title: 'Construction',
+    location: 'Dhaka',
     href: '/projects/construction',
-    imageUrl: 'https://picsum.photos/seed/con-proj1/600/400',
+    imageUrl: 'https://storage.googleapis.com/gcs-public-prod.appspot.com/blobs/2c114f6b-cb79-4d92-9653-e962a71d187b/image.png',
     imageHint: 'construction site building'
   },
   {
     title: 'Developer',
+    location: 'Chittagong',
     href: '/projects/developer',
     imageUrl: 'https://picsum.photos/seed/dev-proj1/600/400',
     imageHint: 'modern cityscape development'
   },
   {
     title: 'Interior Installation',
+    location: 'Sylhet',
     href: '/projects/interior-installation',
     imageUrl: 'https://picsum.photos/seed/int-proj1/600/400',
     imageHint: 'modern office interior'
   },
   {
     title: 'Landscaping',
+    location: 'Dhaka',
     href: '/projects/landscaping',
     imageUrl: 'https://picsum.photos/seed/land-proj1/600/400',
     imageHint: 'serene garden landscape'
+  },
+  {
+    title: 'Commercial Building',
+    location: 'Dhaka',
+    href: '/portfolio/commercial-building',
+    imageUrl: 'https://picsum.photos/seed/comm-proj1/600/400',
+    imageHint: 'corporate building'
+  },
+  {
+    title: 'Residential Building',
+    location: 'Chittagong',
+    href: '/portfolio/residential-building',
+    imageUrl: 'https://picsum.photos/seed/resi-proj1/600/400',
+    imageHint: 'urban apartment'
+  },
+  {
+    title: 'Religious Building',
+    location: 'Sylhet',
+    href: '/portfolio/religious-building',
+    imageUrl: 'https://picsum.photos/seed/rel-proj1/600/400',
+    imageHint: 'grand mosque'
+  },
+  {
+    title: 'Interior Design',
+    location: 'Dhaka',
+    href: '/portfolio/interior-design',
+    imageUrl: 'https://picsum.photos/seed/idesign-proj1/600/400',
+    imageHint: 'living room'
   }
 ];
 
@@ -144,6 +176,7 @@ export default function Home() {
                     <h3 className="font-headline text-lg font-semibold leading-tight truncate group-hover:text-primary transition-colors">
                       {category.title}
                     </h3>
+                    <p className="text-sm text-muted-foreground mt-1 truncate">{category.location}</p>
                   </CardContent>
                 </Card>
               </Link>
@@ -241,5 +274,7 @@ export default function Home() {
     </div>
   );
 }
+
+    
 
     
