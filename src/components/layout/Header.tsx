@@ -61,7 +61,7 @@ const NavMenuItem: React.FC<{ link: any; pathname: string | null }> = ({ link, p
       <Link
         href={link.href}
         className={cn(
-          'transition-colors hover:text-foreground/80 px-4 py-2',
+          'transition-colors hover:text-foreground/80 px-4 py-2 text-sm font-medium',
           pathname === link.href ? 'text-foreground' : 'text-foreground/60'
         )}
       >
@@ -72,14 +72,14 @@ const NavMenuItem: React.FC<{ link: any; pathname: string | null }> = ({ link, p
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger
+       <DropdownMenuTrigger
         className={cn(
-          'transition-colors hover:bg-transparent hover:text-foreground/80 flex items-center gap-1 cursor-pointer px-4 py-2 outline-none',
-          pathname.startsWith(link.href) ? 'text-foreground' : 'text-foreground/60'
+          'transition-colors hover:bg-transparent hover:text-foreground/80 flex items-center gap-1 cursor-pointer px-4 py-2 outline-none text-sm font-medium',
+          pathname?.startsWith(link.href) ? 'text-foreground' : 'text-foreground/60'
         )}
       >
         {link.label}
-        <ChevronDown className="h-4 w-4 inline-block ml-1" />
+        <ChevronDown className="h-4 w-4" />
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-56">
         {link.submenu.map((sublink: any) => (
@@ -171,7 +171,7 @@ export default function Header({ previewData }: HeaderProps) {
         </div>
 
         <div className="flex flex-1 items-center justify-end space-x-4">
-          <nav className="hidden md:flex items-center space-x-1 text-sm font-medium">
+          <nav className="hidden md:flex items-center space-x-1">
              {navLinks.map((link) => (
               <NavMenuItem key={link.href} link={link} pathname={pathname} />
             ))}
@@ -198,7 +198,7 @@ export default function Header({ previewData }: HeaderProps) {
                     <AccordionItem value="item-1" className="border-b-0">
                       <AccordionTrigger className={cn(
                         'py-2 font-medium transition-colors hover:no-underline hover:text-foreground/80',
-                        pathname.startsWith(link.href) ? 'text-foreground' : 'text-foreground/60'
+                        pathname?.startsWith(link.href) ? 'text-foreground' : 'text-foreground/60'
                       )}>
                         {link.label}
                       </AccordionTrigger>
@@ -225,7 +225,7 @@ export default function Header({ previewData }: HeaderProps) {
                     key={link.href}
                     href={link.href}
                     className={cn(
-                      'py-2 transition-colors hover:text-foreground/80',
+                      'py-2 font-medium transition-colors hover:text-foreground/80',
                       pathname === link.href ? 'text-foreground' : 'text-foreground/60'
                     )}
                   >
