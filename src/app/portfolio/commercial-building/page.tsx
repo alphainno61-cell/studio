@@ -1,18 +1,49 @@
 
 'use client';
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import Image from 'next/image';
 import Link from 'next/link';
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination"
 
 const projects = [
     { id: 1, title: 'Corporate HQ', location: 'Dhaka', imageUrl: 'https://picsum.photos/seed/comm-proj1/600/400', imageHint: 'corporate building' },
     { id: 2, title: 'Shopping Mall', location: 'Chittagong', imageUrl: 'https://picsum.photos/seed/comm-proj2/600/400', imageHint: 'shopping mall' },
     { id: 3, title: 'IT Park', location: 'Sylhet', imageUrl: 'https://picsum.photos/seed/comm-proj3/600/400', imageHint: 'it park' },
     { id: 4, title: 'Business Center', location: 'Dhaka', imageUrl: 'https://picsum.photos/seed/comm-proj4/600/400', imageHint: 'business center' },
+    { id: 5, title: 'Trade Center', location: 'Dhaka', imageUrl: 'https://picsum.photos/seed/comm-proj5/600/400', imageHint: 'trade center' },
+    { id: 6, title: 'Office Complex', location: 'Chittagong', imageUrl: 'https://picsum.photos/seed/comm-proj6/600/400', imageHint: 'office complex' },
+    { id: 7, title: 'Bank Headquarters', location: 'Sylhet', imageUrl: 'https://picsum.photos/seed/comm-proj7/600/400', imageHint: 'bank building' },
+    { id: 8, title: 'Exhibition Hall', location: 'Dhaka', imageUrl: 'https://picsum.photos/seed/comm-proj8/600/400', imageHint: 'exhibition hall' },
+    { id: 9, title: 'Startup Hub', location: 'Dhaka', imageUrl: 'https://picsum.photos/seed/comm-proj9/600/400', imageHint: 'startup hub' },
+    { id: 10, title: 'Retail Center', location: 'Chittagong', imageUrl: 'https://picsum.photos/seed/comm-proj10/600/400', imageHint: 'retail center' },
+    { id: 11, title: 'Tech Campus', location: 'Sylhet', imageUrl: 'https://picsum.photos/seed/comm-proj11/600/400', imageHint: 'tech campus' },
+    { id: 12, title: 'Corporate Tower', location: 'Dhaka', imageUrl: 'https://picsum.photos/seed/comm-proj12/600/400', imageHint: 'corporate tower' },
+    { id: 13, title: 'Financial Center', location: 'Dhaka', imageUrl: 'https://picsum.photos/seed/comm-proj13/600/400', imageHint: 'financial center' },
 ];
 
+const ITEMS_PER_PAGE = 12;
+
 export default function CommercialBuildingPage() {
+    const [currentPage, setCurrentPage] = useState(1);
+  const totalPages = Math.ceil(projects.length / ITEMS_PER_PAGE);
+  const currentProjects = projects.slice(
+    (currentPage - 1) * ITEMS_PER_PAGE,
+    currentPage * ITEMS_PER_PAGE
+  );
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+  }
+
   return (
     <div className="bg-background text-foreground">
       <section className="relative h-[40vh] flex items-center justify-center text-center bg-cover bg-center" style={{ backgroundImage: "url('https://picsum.photos/seed/commercial-hero/1920/1080')" }}>
@@ -30,7 +61,7 @@ export default function CommercialBuildingPage() {
             <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">Explore our portfolio of state-of-the-art commercial buildings, designed for modern businesses.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {projects.map((project) => (
+            {currentProjects.map((project) => (
               <Card key={project.id} className="overflow-hidden group">
                  <Link href={`/properties/${project.id}`}>
                     <div className="relative h-64">
@@ -49,6 +80,25 @@ export default function CommercialBuildingPage() {
                 </Link>
               </Card>
             ))}
+          </div>
+          <div className="mt-12">
+            <Pagination>
+              <PaginationContent>
+                <PaginationItem>
+                  <PaginationPrevious href="#" onClick={(e) => { e.preventDefault(); handlePageChange(Math.max(1, currentPage - 1)); }} />
+                </PaginationItem>
+                {[...Array(totalPages)].map((_, i) => (
+                    <PaginationItem key={i}>
+                        <PaginationLink href="#" onClick={(e) => { e.preventDefault(); handlePageChange(i + 1); }} isActive={currentPage === i + 1}>
+                        {i + 1}
+                        </PaginationLink>
+                    </PaginationItem>
+                ))}
+                <PaginationItem>
+                  <PaginationNext href="#" onClick={(e) => { e.preventDefault(); handlePageChange(Math.min(totalPages, currentPage + 1)); }} />
+                </PaginationItem>
+              </PaginationContent>
+            </Pagination>
           </div>
         </div>
       </section>

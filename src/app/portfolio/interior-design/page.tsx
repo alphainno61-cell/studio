@@ -1,18 +1,49 @@
 
 'use client';
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import Image from 'next/image';
 import Link from 'next/link';
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination"
 
 const projects = [
     { id: 1, title: 'Modern Living Room', location: 'Dhaka', imageUrl: 'https://picsum.photos/seed/idesign-proj1/600/400', imageHint: 'living room' },
     { id: 2, title: 'Elegant Bedroom', location: 'Chittagong', imageUrl: 'https://picsum.photos/seed/idesign-proj2/600/400', imageHint: 'elegant bedroom' },
     { id: 3, title: 'Gourmet Kitchen', location: 'Sylhet', imageUrl: 'https://picsum.photos/seed/idesign-proj3/600/400', imageHint: 'gourmet kitchen' },
     { id: 4, title: 'Executive Office', location: 'Dhaka', imageUrl: 'https://picsum.photos/seed/idesign-proj4/600/400', imageHint: 'executive office' },
+    { id: 5, title: 'Luxury Bathroom', location: 'Dhaka', imageUrl: 'https://picsum.photos/seed/idesign-proj5/600/400', imageHint: 'luxury bathroom' },
+    { id: 6, title: 'Kids Playroom', location: 'Chittagong', imageUrl: 'https://picsum.photos/seed/idesign-proj6/600/400', imageHint: 'kids playroom' },
+    { id: 7, title: 'Home Theater', location: 'Sylhet', imageUrl: 'https://picsum.photos/seed/idesign-proj7/600/400', imageHint: 'home theater' },
+    { id: 8, 'title': 'Restaurant Interior', location: 'Dhaka', imageUrl: 'https://picsum.photos/seed/idesign-proj8/600/400', imageHint: 'restaurant interior' },
+    { id: 9, title: 'Boutique Hotel Room', location: 'Dhaka', imageUrl: 'https://picsum.photos/seed/idesign-proj9/600/400', imageHint: 'hotel room' },
+    { id: 10, title: 'Art Studio', location: 'Chittagong', imageUrl: 'https://picsum.photos/seed/idesign-proj10/600/400', imageHint: 'art studio' },
+    { id: 11, title: 'Library & Study', location: 'Sylhet', imageUrl: 'https://picsum.photos/seed/idesign-proj11/600/400', imageHint: 'library study' },
+    { id: 12, title: 'Cafe & Lounge', location: 'Dhaka', imageUrl: 'https://picsum.photos/seed/idesign-proj12/600/400', imageHint: 'cafe lounge' },
+    { id: 13, title: 'Minimalist Apartment', location: 'Dhaka', imageUrl: 'https://picsum.photos/seed/idesign-proj13/600/400', imageHint: 'minimalist apartment' },
 ];
 
+const ITEMS_PER_PAGE = 12;
+
 export default function InteriorDesignPage() {
+    const [currentPage, setCurrentPage] = useState(1);
+  const totalPages = Math.ceil(projects.length / ITEMS_PER_PAGE);
+  const currentProjects = projects.slice(
+    (currentPage - 1) * ITEMS_PER_PAGE,
+    currentPage * ITEMS_PER_PAGE
+  );
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+  }
+
   return (
     <div className="bg-background text-foreground">
       <section className="relative h-[40vh] flex items-center justify-center text-center bg-cover bg-center" style={{ backgroundImage: "url('https://picsum.photos/seed/interior-design-hero/1920/1080')" }}>
@@ -30,7 +61,7 @@ export default function InteriorDesignPage() {
             <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">Explore a selection of our interior design projects, showcasing our passion for detail and creativity.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {projects.map((project) => (
+            {currentProjects.map((project) => (
               <Card key={project.id} className="overflow-hidden group">
                  <Link href={`/properties/${project.id}`}>
                     <div className="relative h-64">
@@ -49,6 +80,25 @@ export default function InteriorDesignPage() {
                 </Link>
               </Card>
             ))}
+          </div>
+          <div className="mt-12">
+            <Pagination>
+              <PaginationContent>
+                <PaginationItem>
+                  <PaginationPrevious href="#" onClick={(e) => { e.preventDefault(); handlePageChange(Math.max(1, currentPage - 1)); }} />
+                </PaginationItem>
+                {[...Array(totalPages)].map((_, i) => (
+                    <PaginationItem key={i}>
+                        <PaginationLink href="#" onClick={(e) => { e.preventDefault(); handlePageChange(i + 1); }} isActive={currentPage === i + 1}>
+                        {i + 1}
+                        </PaginationLink>
+                    </PaginationItem>
+                ))}
+                <PaginationItem>
+                  <PaginationNext href="#" onClick={(e) => { e.preventDefault(); handlePageChange(Math.min(totalPages, currentPage + 1)); }} />
+                </PaginationItem>
+              </PaginationContent>
+            </Pagination>
           </div>
         </div>
       </section>

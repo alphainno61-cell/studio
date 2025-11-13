@@ -1,18 +1,48 @@
 
 'use client';
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import Image from 'next/image';
 import Link from 'next/link';
+import {
+  Pagination,
+  PaginationContent,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination"
 
 const projects = [
     { id: 1, title: 'Serene Garden', location: 'Dhaka', imageUrl: 'https://picsum.photos/seed/land-proj1/600/400', imageHint: 'serene garden' },
     { id: 2, title: 'Rooftop Oasis', location: 'Chittagong', imageUrl: 'https://picsum.photos/seed/land-proj2/600/400', imageHint: 'rooftop garden' },
     { id: 3, title: 'Public Park Design', location: 'Sylhet', imageUrl: 'https://picsum.photos/seed/land-proj3/600/400', imageHint: 'park design' },
     { id: 4, title: 'Resort Landscaping', location: 'Dhaka', imageUrl: 'https://picsum.photos/seed/land-proj4/600/400', imageHint: 'resort landscape' },
+    { id: 5, title: 'Courtyard Garden', location: 'Dhaka', imageUrl: 'https://picsum.photos/seed/land-proj5/600/400', imageHint: 'courtyard garden' },
+    { id: 6, title: 'Botanical Garden', location: 'Chittagong', imageUrl: 'https://picsum.photos/seed/land-proj6/600/400', imageHint: 'botanical garden' },
+    { id: 7, title: 'Lakefront Park', location: 'Sylhet', imageUrl: 'https://picsum.photos/seed/land-proj7/600/400', imageHint: 'lakefront park' },
+    { id: 8, title: 'Japanese Zen Garden', location: 'Dhaka', imageUrl: 'https://picsum.photos/seed/land-proj8/600/400', imageHint: 'zen garden' },
+    { id: 9, title: 'Vertical Garden', location: 'Dhaka', imageUrl: 'https://picsum.photos/seed/land-proj9/600/400', imageHint: 'vertical garden' },
+    { id: 10, title: 'Golf Course Design', location: 'Chittagong', imageUrl: 'https://picsum.photos/seed/land-proj10/600/400', imageHint: 'golf course' },
+    { id: 11, title: 'Waterfront Promenade', location: 'Sylhet', imageUrl: 'https://picsum.photos/seed/land-proj11/600/400', imageHint: 'waterfront promenade' },
+    { id: 12, 'title': 'Eco Park', location: 'Dhaka', imageUrl: 'https://picsum.photos/seed/land-proj12/600/400', imageHint: 'eco park' },
+    { id: 13, 'title': 'Private Estate Garden', location: 'Dhaka', imageUrl: 'https://picsum.photos/seed/land-proj13/600/400', imageHint: 'estate garden' },
 ];
 
+const ITEMS_PER_PAGE = 12;
+
 export default function LandscapingPage() {
+    const [currentPage, setCurrentPage] = useState(1);
+  const totalPages = Math.ceil(projects.length / ITEMS_PER_PAGE);
+  const currentProjects = projects.slice(
+    (currentPage - 1) * ITEMS_PER_PAGE,
+    currentPage * ITEMS_PER_PAGE
+  );
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+  }
   return (
     <div className="bg-background text-foreground">
       <section className="relative h-[40vh] flex items-center justify-center text-center bg-cover bg-center" style={{ backgroundImage: "url('https://picsum.photos/seed/landscaping-hero/1920/1080')" }}>
@@ -30,7 +60,7 @@ export default function LandscapingPage() {
             <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">From private gardens to public parks, we design landscapes that inspire and rejuvenate.</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {projects.map((project) => (
+            {currentProjects.map((project) => (
               <Card key={project.id} className="overflow-hidden group">
                  <Link href={`/properties/${project.id}`}>
                     <div className="relative h-64">
@@ -49,6 +79,25 @@ export default function LandscapingPage() {
                 </Link>
               </Card>
             ))}
+          </div>
+           <div className="mt-12">
+            <Pagination>
+              <PaginationContent>
+                <PaginationItem>
+                  <PaginationPrevious href="#" onClick={(e) => { e.preventDefault(); handlePageChange(Math.max(1, currentPage - 1)); }} />
+                </PaginationItem>
+                {[...Array(totalPages)].map((_, i) => (
+                    <PaginationItem key={i}>
+                        <PaginationLink href="#" onClick={(e) => { e.preventDefault(); handlePageChange(i + 1); }} isActive={currentPage === i + 1}>
+                        {i + 1}
+                        </PaginationLink>
+                    </PaginationItem>
+                ))}
+                <PaginationItem>
+                  <PaginationNext href="#" onClick={(e) => { e.preventDefault(); handlePageChange(Math.min(totalPages, currentPage + 1)); }} />
+                </PaginationItem>
+              </PaginationContent>
+            </Pagination>
           </div>
         </div>
       </section>
