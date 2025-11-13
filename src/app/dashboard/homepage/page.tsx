@@ -166,6 +166,19 @@ export default function HomepageEditorPage() {
                     <Label htmlFor={`slide-video-${slide.id}`}>Video URL (optional)</Label>
                     <Input id={`slide-video-${slide.id}`} value={slide.videoUrl} onChange={(e) => handleSlideChange(slide.id, 'videoUrl', e.target.value)} placeholder="https://... .mp4" />
                     <p className="text-xs text-muted-foreground mt-1">If a video URL is provided, it will be used instead of the image.</p>
+                    {slide.videoUrl && (
+                      <div className="mt-4 relative aspect-video w-full max-w-sm rounded-md overflow-hidden border">
+                          <video
+                              key={slide.videoUrl}
+                              src={slide.videoUrl}
+                              autoPlay
+                              loop
+                              muted
+                              playsInline
+                              className="w-full h-full object-cover"
+                          />
+                      </div>
+                    )}
                   </div>
                 </AccordionContent>
               </AccordionItem>
