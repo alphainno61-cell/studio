@@ -66,7 +66,7 @@ export default function AboutPage() {
       <section className="py-16 md:py-24 bg-primary/5">
         <div className="container mx-auto px-4">
           <div className="grid md:grid-cols-2 gap-12 items-center">
-            <div className="md:order-2">
+            <div className="md:order-1">
               <h2 className="font-headline text-3xl md:text-4xl font-bold">From the Chairman's Desk</h2>
               <blockquote className="mt-6 border-l-4 border-primary pl-6 italic text-muted-foreground">
                 <p>"Our commitment at Space Engineering is not just to build structures, but to craft environments that inspire and endure. We are dedicated to pushing the boundaries of innovation while upholding the highest standards of quality and integrity, building a better future for Bangladesh."</p>
@@ -74,7 +74,7 @@ export default function AboutPage() {
               <p className="mt-4 font-semibold text-foreground">Engr. Md. Asadul Islam</p>
               <p className="text-sm text-muted-foreground">Chairman, Space Engineering</p>
             </div>
-            <div className="relative w-full h-80 md:h-96 rounded-lg overflow-hidden shadow-lg md:order-1">
+            <div className="relative w-full h-80 md:h-96 rounded-lg overflow-hidden shadow-lg md:order-2">
               <Image
                 src="https://picsum.photos/seed/chairman-person/800/600"
                 alt="Portrait of the Chairman, Engr. Md. Asadul Islam"
