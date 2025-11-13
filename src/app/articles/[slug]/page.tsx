@@ -11,6 +11,7 @@ import { format } from 'date-fns';
 import { Card, CardContent } from '@/components/ui/card';
 import ArticleCard from '@/components/articles/ArticleCard';
 import { Separator } from '@/components/ui/separator';
+import { Facebook, Twitter, Linkedin, Mail, Phone } from 'lucide-react';
 
 export default function ArticlePage() {
   const params = useParams();
@@ -126,6 +127,29 @@ export default function ArticlePage() {
                 </ul>
               </CardContent>
             </Card>
+            
+            <Card>
+              <CardContent className="p-6">
+                <h3 className="font-headline text-xl font-semibold mb-4">Connect With Us</h3>
+                <div className="space-y-4">
+                  <a href="tel:+8801716955035" className="flex items-center gap-3 text-muted-foreground hover:text-primary transition-colors">
+                    <Phone className="h-5 w-5" />
+                    <span>+8801716955035</span>
+                  </a>
+                  <a href="mailto:infospaceing@gmail.com" className="flex items-center gap-3 text-muted-foreground hover:text-primary transition-colors">
+                    <Mail className="h-5 w-5" />
+                    <span>infospaceing@gmail.com</span>
+                  </a>
+                </div>
+                <Separator className="my-4" />
+                <div className="flex items-center justify-center gap-4">
+                    <a href="#" className="text-muted-foreground hover:text-primary transition-colors"><Facebook className="h-6 w-6" /></a>
+                    <a href="#" className="text-muted-foreground hover:text-primary transition-colors"><Twitter className="h-6 w-6" /></a>
+                    <a href="#" className="text-muted-foreground hover:text-primary transition-colors"><Linkedin className="h-6 w-6" /></a>
+                </div>
+              </CardContent>
+            </Card>
+
           </aside>
         </div>
 
