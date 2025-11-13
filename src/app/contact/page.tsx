@@ -36,7 +36,8 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h3 className="font-semibold">Phone</h3>
-                    <a href="tel:+8801716955035" className="text-muted-foreground hover:text-primary transition-colors">+8801716955035</a>
+                    <a href="tel:+8801716955035" className="text-muted-foreground hover:text-primary transition-colors block">+8801716955035</a>
+                    <a href="tel:+8801810000000" className="text-muted-foreground hover:text-primary transition-colors block">+8801810000000</a>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
@@ -45,7 +46,8 @@ export default function ContactPage() {
                   </div>
                   <div>
                     <h3 className="font-semibold">Email</h3>
-                    <a href="mailto:infospaceing@gmail.com" className="text-muted-foreground hover:text-primary transition-colors">infospaceing@gmail.com</a>
+                    <a href="mailto:infospaceing@gmail.com" className="text-muted-foreground hover:text-primary transition-colors block">infospaceing@gmail.com</a>
+                    <a href="mailto:support@spaceengineering.com" className="text-muted-foreground hover:text-primary transition-colors block">support@spaceengineering.com</a>
                   </div>
                 </div>
                 <div className="flex items-start gap-4">
