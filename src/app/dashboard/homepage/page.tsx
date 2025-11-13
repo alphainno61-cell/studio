@@ -13,6 +13,9 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { Newspaper, Trash2 } from 'lucide-react';
 import { Textarea } from '@/components/ui/textarea';
 
+// Helper to generate a simple unique ID
+const generateUniqueId = () => `slide_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+
 export default function HomepageEditorPage() {
   const firestore = useFirestore();
   const { toast } = useToast();
@@ -42,7 +45,12 @@ export default function HomepageEditorPage() {
 
   useEffect(() => {
     if (homepageData) {
-      setHeroSlides(homepageData.heroSlides || []);
+      // Ensure every slide has a unique, stable ID for React keys
+      const slidesWithIds = (homepageData.heroSlides || []).map((slide: any) => ({
+        ...slide,
+        id: slide.id || generateUniqueId(),
+      }));
+      setHeroSlides(slidesWithIds);
       setProjectsTitle(homepageData.projectsTitle || '');
       setProjectsDescription(homepageData.projectsDescription || '');
       setQrTitle(homepageData.qrTitle || '');
@@ -57,20 +65,29 @@ export default function HomepageEditorPage() {
     }
   }, [homepageData]);
 
-  const handleSlideChange = (index: number, field: string, value: string) => {
-    const newSlides = [...heroSlides];
-    newSlides[index] = { ...newSlides[index], [field]: value };
+  const handleSlideChange = (id: string, field: string, value: string) => {
+    const newSlides = heroSlides.map(slide => 
+      slide.id === id ? { ...slide, [field]: value } : slide
+    );
     setHeroSlides(newSlides);
   };
 
   const addSlide = () => {
-    setHeroSlides([...heroSlides, { title: '', description: '', imageUrl: '', videoUrl: '' }]);
+    const newSlide = { 
+      id: generateUniqueId(), 
+      title: '', 
+      description: '', 
+      imageUrl: '', 
+      videoUrl: '' 
+    };
+    setHeroSlides([...heroSlides, newSlide]);
   };
 
-  const removeSlide = (index: number) => {
-    const newSlides = heroSlides.filter((_, i) => i !== index);
+  const removeSlide = (id: string) => {
+    const newSlides = heroSlides.filter(slide => slide.id !== id);
     setHeroSlides(newSlides);
   };
+
 
   const handleSave = async () => {
     if (!homepageDocRef) return;
@@ -123,31 +140,31 @@ export default function HomepageEditorPage() {
         <CardContent>
           <Accordion type="multiple" className="space-y-4">
             {heroSlides.map((slide, index) => (
-              <AccordionItem value={`item-${index}`} key={index} className="border rounded-md">
-                <div className="flex items-center px-4">
+              <AccordionItem value={slide.id} key={slide.id} className="border rounded-md">
+                <div className="flex items-center justify-between px-4">
                   <AccordionTrigger className="hover:no-underline flex-1">
                     <span>Slide {index + 1}: {slide.title || 'New Slide'}</span>
                   </AccordionTrigger>
-                  <Button variant="ghost" size="icon" onClick={() => removeSlide(index)} className="ml-2 shrink-0">
+                  <Button variant="ghost" size="icon" onClick={() => removeSlide(slide.id)} className="ml-2 shrink-0">
                     <Trash2 className="h-4 w-4 text-destructive" />
                   </Button>
                 </div>
                 <AccordionContent className="space-y-4 pt-4 px-4">
                   <div>
-                    <Label htmlFor={`slide-title-${index}`}>Title</Label>
-                    <Input id={`slide-title-${index}`} value={slide.title} onChange={(e) => handleSlideChange(index, 'title', e.target.value)} />
+                    <Label htmlFor={`slide-title-${slide.id}`}>Title</Label>
+                    <Input id={`slide-title-${slide.id}`} value={slide.title} onChange={(e) => handleSlideChange(slide.id, 'title', e.target.value)} />
                   </div>
                   <div>
-                    <Label htmlFor={`slide-desc-${index}`}>Description</Label>
-                    <Textarea id={`slide-desc-${index}`} value={slide.description} onChange={(e) => handleSlideChange(index, 'description', e.target.value)} />
+                    <Label htmlFor={`slide-desc-${slide.id}`}>Description</Label>
+                    <Textarea id={`slide-desc-${slide.id}`} value={slide.description} onChange={(e) => handleSlideChange(slide.id, 'description', e.target.value)} />
                   </div>
                   <div>
-                    <Label htmlFor={`slide-image-${index}`}>Image URL</Label>
-                    <Input id={`slide-image-${index}`} value={slide.imageUrl} onChange={(e) => handleSlideChange(index, 'imageUrl', e.target.value)} placeholder="https://..." />
+                    <Label htmlFor={`slide-image-${slide.id}`}>Image URL</Label>
+                    <Input id={`slide-image-${slide.id}`} value={slide.imageUrl} onChange={(e) => handleSlideChange(slide.id, 'imageUrl', e.target.value)} placeholder="https://..." />
                   </div>
                   <div>
-                    <Label htmlFor={`slide-video-${index}`}>Video URL (optional)</Label>
-                    <Input id={`slide-video-${index}`} value={slide.videoUrl} onChange={(e) => handleSlideChange(index, 'videoUrl', e.target.value)} placeholder="https://... .mp4" />
+                    <Label htmlFor={`slide-video-${slide.id}`}>Video URL (optional)</Label>
+                    <Input id={`slide-video-${slide.id}`} value={slide.videoUrl} onChange={(e) => handleSlideChange(slide.id, 'videoUrl', e.target.value)} placeholder="https://... .mp4" />
                     <p className="text-xs text-muted-foreground mt-1">If a video URL is provided, it will be used instead of the image.</p>
                   </div>
                 </AccordionContent>

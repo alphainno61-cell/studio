@@ -133,18 +133,18 @@ export default function Home() {
           className="w-full"
         >
           <CarouselContent>
-            {isLoading ? (
+            {isLoading || !homeData ? (
               <CarouselItem>
                 <div className="relative h-[60vh] md:h-[70vh] w-full bg-muted">
                   <Skeleton className="w-full h-full" />
                 </div>
               </CarouselItem>
             ) : heroSlides.map((slide: any, index: number) => (
-              <CarouselItem key={index}>
+              <CarouselItem key={slide.id || index}>
                 <div className="relative h-[60vh] md:h-[70vh] flex items-center justify-center text-center overflow-hidden" >
                    {slide.videoUrl ? (
                     <video
-                      key={slide.videoUrl}
+                      key={`${slide.id}-${index}`}
                       src={slide.videoUrl}
                       autoPlay
                       loop
