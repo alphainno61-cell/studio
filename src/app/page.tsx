@@ -2,11 +2,12 @@
 'use client';
 
 import { useMemo } from 'react';
+import { useFirestore, useDoc } from '@/firebase';
+import { doc } from 'firebase/firestore';
 import { Button } from "@/components/ui/button";
 import { properties } from "@/lib/data";
 import SearchFilters from "@/components/properties/SearchFilters";
 import Link from "next/link";
-import ProjectCard from "@/components/properties/ProjectCard";
 import PortfolioCard from "@/components/properties/PortfolioCard";
 import Image from "next/image";
 import { Input } from "@/components/ui/input";
@@ -21,25 +22,7 @@ import {
 import Autoplay from "embla-carousel-autoplay";
 import { Card, CardContent } from '@/components/ui/card';
 import { BookingDialog } from '@/components/shared/BookingDialog';
-
-
-const heroSlides = [
-  {
-    title: "Space Engineering",
-    description: "The perfect property is just a click away. Discover homes, apartments, and commercial spaces with Space Engineering.",
-    videoUrl: "https://videos.pexels.com/video-files/8254784/8254784-hd_1920_1080_25fps.mp4",
-  },
-  {
-    title: "Innovative Living Spaces",
-    description: "Experience the future of urban living with our cutting-edge designs and sustainable architecture.",
-    imageUrl: "https://picsum.photos/seed/hero-bg-2/1920/1080",
-  },
-  {
-    title: "Your Trust, Our Foundation",
-    description: "Building relationships and communities with every project we deliver.",
-    imageUrl: "https://picsum.photos/seed/hero-bg-3/1920/1080",
-  },
-];
+import { Skeleton } from '@/components/ui/skeleton';
 
 const projectCategories = [
   {
@@ -104,6 +87,31 @@ export default function Home() {
   const portfolioProperties = properties.slice(0, 8);
   const portfolioTitles = ["Commercial Building", "Residential Building", "Religious Building", "Interior Design", "Landscaping"];
 
+  const firestore = useFirestore();
+  const homeDocRef = useMemo(() => {
+    if (!firestore) return null;
+    return doc(firestore, 'pages', 'homepage');
+  }, [firestore]);
+  const { data: homeData, isLoading } = useDoc(homeDocRef);
+
+  const heroSlides = homeData?.heroSlides || [
+    {
+      title: "Space Engineering",
+      description: "The perfect property is just a click away. Discover homes, apartments, and commercial spaces with Space Engineering.",
+      videoUrl: "https://videos.pexels.com/video-files/8254784/8254784-hd_1920_1080_25fps.mp4",
+    },
+    {
+      title: "Innovative Living Spaces",
+      description: "Experience the future of urban living with our cutting-edge designs and sustainable architecture.",
+      imageUrl: "https://picsum.photos/seed/hero-bg-2/1920/1080",
+    },
+    {
+      title: "Your Trust, Our Foundation",
+      description: "Building relationships and communities with every project we deliver.",
+      imageUrl: "https://picsum.photos/seed/hero-bg-3/1920/1080",
+    },
+  ];
+
   return (
     <div className="flex flex-col min-h-screen">
       {/* Hero Section */}
@@ -119,7 +127,13 @@ export default function Home() {
           className="w-full"
         >
           <CarouselContent>
-            {heroSlides.map((slide, index) => (
+            {isLoading ? (
+              <CarouselItem>
+                <div className="relative h-[60vh] md:h-[70vh] w-full bg-muted">
+                  <Skeleton className="w-full h-full" />
+                </div>
+              </CarouselItem>
+            ) : heroSlides.map((slide: any, index: number) => (
               <CarouselItem key={index}>
                 <div className="relative h-[60vh] md:h-[70vh] flex items-center justify-center text-center overflow-hidden" >
                    {slide.videoUrl ? (
@@ -157,8 +171,8 @@ export default function Home() {
       <section className="py-16 md:py-24 bg-primary/5">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="font-headline text-3xl md:text-4xl font-bold">Our Projects</h2>
-            <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">Discover our exceptional real estate projects, showcasing our commitment to quality and innovation.</p>
+            <h2 className="font-headline text-3xl md:text-4xl font-bold">{homeData?.projectsTitle || "Our Projects"}</h2>
+            <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">{homeData?.projectsDescription || "Discover our exceptional real estate projects, showcasing our commitment to quality and innovation."}</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {projectCategories.map((category) => (
@@ -204,12 +218,12 @@ export default function Home() {
                 className="rounded-md mb-4"
                 data-ai-hint="QR code"
               />
-              <h3 className="font-headline text-xl font-semibold">Join Now</h3>
-              <p className="text-muted-foreground mt-2">Scan the QR code to join our official Facebook page and stay updated with our latest projects and offers.</p>
+              <h3 className="font-headline text-xl font-semibold">{homeData?.qrTitle || "Join Now"}</h3>
+              <p className="text-muted-foreground mt-2">{homeData?.qrDescription || "Scan the QR code to join our official Facebook page and stay updated with our latest projects and offers."}</p>
             </div>
             <div className="text-center md:text-left">
-              <h2 className="font-headline text-3xl md:text-4xl font-bold">Ready to Find Your Space?</h2>
-              <p className="text-muted-foreground mt-4 max-w-lg mx-auto md:mx-0">Schedule a consultation with one of our expert agents to discuss your real estate needs, or book a viewing for a property you're interested in.</p>
+              <h2 className="font-headline text-3xl md:text-4xl font-bold">{homeData?.bookingTitle || "Ready to Find Your Space?"}</h2>
+              <p className="text-muted-foreground mt-4 max-w-lg mx-auto md:mx-0">{homeData?.bookingDescription || "Schedule a consultation with one of our expert agents to discuss your real estate needs, or book a viewing for a property you're interested in."}</p>
               <div className="mt-6">
                 <BookingDialog>
                   <Button size="lg">Book Now</Button>
@@ -224,8 +238,8 @@ export default function Home() {
       <section className="py-16 md:py-24 bg-primary/5">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="font-headline text-3xl md:text-4xl font-bold">Our Portfolio</h2>
-            <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">Explore our portfolio of successfully completed and sold properties, a testament to our expertise and client satisfaction.</p>
+            <h2 className="font-headline text-3xl md:text-4xl font-bold">{homeData?.portfolioTitle || "Our Portfolio"}</h2>
+            <p className="text-muted-foreground mt-2 max-w-2xl mx-auto">{homeData?.portfolioDescription || "Explore our portfolio of successfully completed and sold properties, a testament to our expertise and client satisfaction."}</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {portfolioProperties.map((property, index) => (
@@ -245,12 +259,12 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <div className="bg-card rounded-lg shadow-lg p-8 md:p-12 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="font-headline text-3xl md:text-4xl font-bold">Book a Consultation</h2>
+              <h2 className="font-headline text-3xl md:text-4xl font-bold">{homeData?.consultationTitle || "Book a Consultation"}</h2>
               <p className="text-muted-foreground mt-4">
-                Have questions about a property or our services? Fill out the form to schedule a free consultation with one of our real estate experts. We're here to help you every step of the way, from finding the perfect property to navigating the buying process.
+                {homeData?.consultationDescription1 || "Have questions about a property or our services? Fill out the form to schedule a free consultation with one of our real estate experts. We're here to help you every step of the way, from finding the perfect property to navigating the buying process."}
               </p>
               <p className="text-muted-foreground mt-4">
-                Our team is dedicated to providing you with personalized advice and insights to make your real estate journey seamless and successful.
+                {homeData?.consultationDescription2 || "Our team is dedicated to providing you with personalized advice and insights to make your real estate journey seamless and successful."}
               </p>
             </div>
             <form className="space-y-4">
@@ -275,9 +289,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
-
-    
-
-    

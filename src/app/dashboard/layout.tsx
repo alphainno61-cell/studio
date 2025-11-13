@@ -14,9 +14,6 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
-  SidebarInset,
-  SidebarMenuSub,
-  SidebarMenuSubButton,
 } from '@/components/ui/sidebar';
 import {
   LayoutDashboard,
@@ -26,21 +23,16 @@ import {
   Settings,
   LogOut,
   Newspaper,
-  Info,
   Book,
   Briefcase,
   Phone,
-  ChevronDown,
-  Globe,
-  Navigation,
-  Pencil,
+  Home,
+  Info,
 } from 'lucide-react';
 import { Logo } from '@/components/icons/Logo';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Button } from '@/components/ui/button';
 import { useUser } from '@/firebase';
-import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
-import { cn } from '@/lib/utils';
 
 export default function DashboardLayout({
   children,
@@ -50,23 +42,12 @@ export default function DashboardLayout({
   const pathname = usePathname();
   const router = useRouter();
   const { user, isUserLoading } = useUser();
-  const [isProjectsOpen, setIsProjectsOpen] = React.useState(false);
-  const [isPortfolioOpen, setIsPortfolioOpen] = React.useState(false);
 
   React.useEffect(() => {
     if (!isUserLoading && !user) {
       router.push('/login');
     }
   }, [user, isUserLoading, router]);
-
-  React.useEffect(() => {
-    if (pathname.startsWith('/dashboard/projects')) {
-      setIsProjectsOpen(true);
-    }
-    if (pathname.startsWith('/dashboard/portfolio')) {
-      setIsPortfolioOpen(true);
-    }
-  }, [pathname]);
 
   const handleLogout = () => {
     // In a real app, you'd call your Firebase logout function here
@@ -104,20 +85,31 @@ export default function DashboardLayout({
               </SidebarMenuButton>
             </SidebarMenuItem>
             
+            <p className="text-xs font-semibold text-muted-foreground px-2 pt-2 pb-1">Content</p>
+
             <SidebarMenuItem>
               <SidebarMenuButton
                 asChild
                 isActive={pathname.startsWith('/dashboard/content')}
               >
                 <Link href="/dashboard/content">
-                  <Newspaper />
-                  <span>Homepage</span>
+                  <Home />
+                  <span>Global Content</span>
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
             
             <SidebarMenuItem>
-                <SidebarMenuButton asChild isActive={pathname === '/dashboard/content/about'}>
+                <SidebarMenuButton asChild isActive={pathname === '/dashboard/homepage'}>
+                    <Link href="/dashboard/homepage">
+                        <Newspaper />
+                        <span>Homepage</span>
+                    </Link>
+                </SidebarMenuButton>
+            </SidebarMenuItem>
+
+            <SidebarMenuItem>
+                <SidebarMenuButton asChild isActive={pathname === '/dashboard/about'}>
                     <Link href="#">
                         <Info />
                         <span>About Us</span>
@@ -125,87 +117,23 @@ export default function DashboardLayout({
                 </SidebarMenuButton>
             </SidebarMenuItem>
 
-            <Collapsible open={isProjectsOpen} onOpenChange={setIsProjectsOpen} className="w-full">
-              <SidebarMenuItem>
-                <CollapsibleTrigger asChild>
-                  <SidebarMenuButton isActive={pathname.startsWith('/dashboard/projects')} className="w-full">
-                    <Briefcase />
-                    <span>Projects</span>
-                    <ChevronDown className={cn("ml-auto h-4 w-4 shrink-0 transition-transform", isProjectsOpen && "rotate-180")} />
-                  </SidebarMenuButton>
-                </CollapsibleTrigger>
-              </SidebarMenuItem>
-              <CollapsibleContent asChild>
-                <SidebarMenuSub>
-                  <li>
-                    <SidebarMenuSubButton asChild isActive={pathname === '/dashboard/projects/construction'}>
-                      <Link href="/projects/construction">Construction</Link>
-                    </SidebarMenuSubButton>
-                  </li>
-                  <li>
-                    <SidebarMenuSubButton asChild isActive={pathname === '/dashboard/projects/developer'}>
-                      <Link href="/projects/developer">Developer</Link>
-                    </SidebarMenuSubButton>
-                  </li>
-                  <li>
-                    <SidebarMenuSubButton asChild isActive={pathname === '/dashboard/projects/interior-installation'}>
-                      <Link href="/projects/interior-installation">Interior Installation</Link>
-                    </SidebarMenuSubButton>
-                  </li>
-                  <li>
-                    <SidebarMenuSubButton asChild isActive={pathname === '/dashboard/projects/landscaping'}>
-                      <Link href="/projects/landscaping">Landscaping</Link>
-                    </SidebarMenuSubButton>
-                  </li>
-                </SidebarMenuSub>
-              </CollapsibleContent>
-            </Collapsible>
+            <SidebarMenuItem>
+                <SidebarMenuButton asChild isActive={pathname.startsWith('/dashboard/projects')}>
+                    <Link href="#">
+                        <Briefcase />
+                        <span>Projects</span>
+                    </Link>
+                </SidebarMenuButton>
+            </SidebarMenuItem>
 
-            <Collapsible open={isPortfolioOpen} onOpenChange={setIsPortfolioOpen} className="w-full">
-              <SidebarMenuItem>
-                <CollapsibleTrigger asChild>
-                  <SidebarMenuButton isActive={pathname.startsWith('/dashboard/portfolio')} className="w-full">
-                    <Book />
-                    <span>Portfolio</span>
-                    <ChevronDown className={cn("ml-auto h-4 w-4 shrink-0 transition-transform", isPortfolioOpen && "rotate-180")} />
-                  </SidebarMenuButton>
-                </CollapsibleTrigger>
-              </SidebarMenuItem>
-              <CollapsibleContent asChild>
-                <SidebarMenuSub>
-                   <li>
-                    <SidebarMenuSubButton asChild isActive={pathname === '/dashboard/portfolio/content'}>
-                      <Link href="/dashboard/portfolio/content"><Pencil />Content</Link>
-                    </SidebarMenuSubButton>
-                  </li>
-                  <li>
-                    <SidebarMenuSubButton asChild isActive={pathname === '/dashboard/portfolio/commercial-building'}>
-                      <Link href="#">Commercial Building</Link>
-                    </SidebarMenuSubButton>
-                  </li>
-                  <li>
-                    <SidebarMenuSubButton asChild isActive={pathname === '/dashboard/portfolio/residential-building'}>
-                      <Link href="#">Residential Building</Link>
-                    </SidebarMenuSubButton>
-                  </li>
-                  <li>
-                    <SidebarMenuSubButton asChild isActive={pathname === '/dashboard/portfolio/religious-building'}>
-                      <Link href="#">Religious Building</Link>
-                    </SidebarMenuSubButton>
-                  </li>
-                   <li>
-                    <SidebarMenuSubButton asChild isActive={pathname === '/dashboard/portfolio/interior-design'}>
-                      <Link href="#">Interior Design</Link>
-                    </SidebarMenuSubButton>
-                  </li>
-                  <li>
-                    <SidebarMenuSubButton asChild isActive={pathname === '/dashboard/portfolio/landscaping'}>
-                      <Link href="#">Landscaping</Link>
-                    </SidebarMenuSubButton>
-                  </li>
-                </SidebarMenuSub>
-              </CollapsibleContent>
-            </Collapsible>
+            <SidebarMenuItem>
+                <SidebarMenuButton asChild isActive={pathname.startsWith('/dashboard/portfolio')}>
+                    <Link href="/dashboard/portfolio/content">
+                        <Book />
+                        <span>Portfolio</span>
+                    </Link>
+                </SidebarMenuButton>
+            </SidebarMenuItem>
 
             <SidebarMenuItem>
               <SidebarMenuButton
@@ -218,6 +146,7 @@ export default function DashboardLayout({
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
+
             <SidebarMenuItem>
                 <SidebarMenuButton asChild isActive={pathname.startsWith('/dashboard/contact')}>
                     <Link href="#">
@@ -226,6 +155,9 @@ export default function DashboardLayout({
                     </Link>
                 </SidebarMenuButton>
             </SidebarMenuItem>
+
+            <p className="text-xs font-semibold text-muted-foreground px-2 pt-4 pb-1">Management</p>
+            
             <SidebarMenuItem>
               <SidebarMenuButton
                 asChild
@@ -237,6 +169,7 @@ export default function DashboardLayout({
                 </Link>
               </SidebarMenuButton>
             </SidebarMenuItem>
+
             <SidebarMenuItem>
               <SidebarMenuButton
                 asChild

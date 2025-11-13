@@ -10,7 +10,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Facebook, Instagram, Linkedin, Twitter, Upload } from 'lucide-react';
+import { Facebook, Instagram, Linkedin, Twitter, Upload, Home } from 'lucide-react';
 import Image from 'next/image';
 import { HeaderPreview } from '@/components/dashboard/HeaderPreview';
 
@@ -156,6 +156,7 @@ export default function ContentPage() {
       try {
         const snapshot = await uploadBytes(logoStorageRef, logoFile);
         newLogoUrl = await getDownloadURL(snapshot.ref);
+        setLogoUrl(newLogoUrl);
       } catch (error: any) {
         toast({ variant: "destructive", title: "Logo Upload Failed", description: error.message });
         setIsSaving(false);
@@ -169,11 +170,13 @@ export default function ContentPage() {
         savePromises.push(setDoc(topBarDocRef, previewTopBarData, { merge: true }));
       }
       if (headerDocRef) {
-        savePromises.push(setDoc(headerDocRef, { ...previewHeaderData, logoUrl: newLogoUrl }, { merge: true }));
+        const dataToSave = { ...previewHeaderData, logoUrl: newLogoUrl };
+        delete (dataToSave as any).logoPreview;
+        savePromises.push(setDoc(headerDocRef, dataToSave, { merge: true }));
       }
 
       await Promise.all(savePromises);
-      toast({ title: 'Success!', description: 'Content has been updated.' });
+      toast({ title: 'Success!', description: 'Global content has been updated.' });
       setLogoFile(null); // Reset file input after successful upload
     } catch (error: any) {
       toast({ variant: 'destructive', title: 'Uh oh! Something went wrong.', description: error.message });
@@ -185,11 +188,21 @@ export default function ContentPage() {
   const isLoading = isLoadingTopBar || isLoadingHeader;
 
   if (isLoading) {
-    return <div className="p-8">Loading content editor...</div>;
+    return <div className="p-8">Loading global content editor...</div>;
   }
   
   return (
     <div className="p-8 space-y-8">
+      <div className="flex items-center gap-4">
+        <div className="bg-primary/10 p-3 rounded-lg text-primary">
+          <Home className="h-8 w-8" />
+        </div>
+        <div>
+          <h1 className="text-2xl font-bold">Global Content</h1>
+          <p className="text-muted-foreground">Manage content that appears across your entire website, like the header and footer.</p>
+        </div>
+      </div>
+
       <HeaderPreview topBarData={previewTopBarData} headerData={previewHeaderData} />
       
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -307,7 +320,7 @@ export default function ContentPage() {
         </CardContent>
       </Card>
 
-      <div className="mt-8">
+      <div className="mt-8 flex justify-end">
         <Button onClick={handleSave} disabled={isSaving} size="lg">
           {isSaving ? 'Saving...' : 'Save All Changes'}
         </Button>
