@@ -123,16 +123,16 @@ export default function HomepageEditorPage() {
         <CardContent>
           <Accordion type="multiple" className="space-y-4">
             {heroSlides.map((slide, index) => (
-              <AccordionItem value={`item-${index}`} key={index} className="border rounded-md px-4">
-                <AccordionTrigger className="hover:no-underline">
-                  <div className="flex justify-between items-center w-full">
+              <AccordionItem value={`item-${index}`} key={index} className="border rounded-md">
+                <div className="flex items-center px-4">
+                  <AccordionTrigger className="hover:no-underline flex-1">
                     <span>Slide {index + 1}: {slide.title || 'New Slide'}</span>
-                    <Button variant="ghost" size="icon" onClick={(e) => { e.stopPropagation(); removeSlide(index); }}>
-                      <Trash2 className="h-4 w-4 text-destructive" />
-                    </Button>
-                  </div>
-                </AccordionTrigger>
-                <AccordionContent className="space-y-4 pt-4">
+                  </AccordionTrigger>
+                  <Button variant="ghost" size="icon" onClick={() => removeSlide(index)} className="ml-2 shrink-0">
+                    <Trash2 className="h-4 w-4 text-destructive" />
+                  </Button>
+                </div>
+                <AccordionContent className="space-y-4 pt-4 px-4">
                   <div>
                     <Label htmlFor={`slide-title-${index}`}>Title</Label>
                     <Input id={`slide-title-${index}`} value={slide.title} onChange={(e) => handleSlideChange(index, 'title', e.target.value)} />
